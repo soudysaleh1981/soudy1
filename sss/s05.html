@@ -1,0 +1,960 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المهارة 5: المتغير والثابت - شرح بالصوت</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #333;
+            line-height: 1.8;
+            min-height: 100vh;
+            padding: 30px;
+            direction: rtl;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+            overflow: hidden;
+            animation: slideIn 1s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .progress-header {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            padding: 25px;
+            color: white;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .badge {
+            background: #e74c3c;
+            padding: 10px 25px;
+            border-radius: 40px;
+            font-weight: bold;
+            animation: pulse 2s infinite;
+            box-shadow: 0 0 20px rgba(231,76,60,0.5);
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .progress-bar {
+            height: 30px;
+            background: #2c3e50;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 3px solid #3498db;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 13.9%;
+            background: linear-gradient(90deg, #27ae60, #2ecc71);
+            transition: width 0.5s ease;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 10px;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .progress-fill::after {
+            content: "5/36";
+            color: white;
+            font-weight: bold;
+            position: absolute;
+            left: 5px;
+            top: 5px;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            padding: 40px;
+            text-align: center;
+            border-bottom: 5px solid #3498db;
+        }
+
+        .page-title {
+            font-size: 3em;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .page-title span {
+            background: #3498db;
+            color: white;
+            padding: 8px 25px;
+            border-radius: 40px;
+            font-size: 0.4em;
+            margin-right: 15px;
+            display: inline-block;
+        }
+
+        .objective {
+            background: white;
+            padding: 25px 40px;
+            border-radius: 60px;
+            display: inline-block;
+            border: 4px solid #3498db;
+            max-width: 900px;
+            margin: 0 auto;
+            box-shadow: 0 10px 30px rgba(52,152,219,0.3);
+        }
+
+        .objective h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .objective p {
+            font-size: 1.5em;
+            color: #34495e;
+            font-weight: bold;
+        }
+
+        .audio-player-section {
+            background: linear-gradient(135deg, #f5f7fa, #e4e8eb);
+            padding: 40px;
+            margin: 30px;
+            border-radius: 25px;
+            border: 4px solid #3498db;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .audio-title {
+            font-size: 2em;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            background: white;
+            padding: 15px;
+            border-radius: 60px;
+        }
+        
+        .audio-methods {
+            display: block;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .audio-method-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            border: 3px solid #3498db;
+        }
+
+        .method-title {
+            font-size: 1.4em;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #e8f4fc;
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        .method-title span {
+            background: #3498db;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 30px;
+            font-size: 0.8em;
+        }
+
+        .drive-player {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 10px;
+            min-height: 100px;
+        }
+
+        .drive-iframe {
+            width: 100%;
+            height: 80px;
+            border: none;
+            border-radius: 10px;
+        }
+
+        .timestamp {
+            color: #3498db;
+            font-weight: bold;
+            margin-left: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+            padding: 5px 15px;
+            background: #f0f7ff;
+            border-radius: 30px;
+            border: 2px solid #3498db;
+        }
+
+        .timestamp:hover {
+            color: #e74c3c;
+            background: #ffe6e6;
+            border-color: #e74c3c;
+            transform: translateX(-5px);
+        }
+
+        .transcript-box {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            margin: 30px 0;
+            border: 3px solid #3498db;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .transcript-title {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #e8f4fc;
+            padding: 15px;
+            border-radius: 10px;
+            position: sticky;
+            top: 0;
+            background: white;
+            z-index: 10;
+        }
+
+        .transcript-text {
+            line-height: 2.2;
+            color: #34495e;
+            font-size: 1.1em;
+        }
+
+        .transcript-text p {
+            margin-bottom: 25px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-right: 5px solid #3498db;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            background: #f8f9fa;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            border-right: 10px solid #3498db;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.05);
+        }
+
+        .section-title {
+            font-size: 2.2em;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: white;
+            padding: 15px 30px;
+            border-radius: 60px;
+            display: inline-block;
+        }
+
+        .code-block {
+            background: #2c3e50;
+            color: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            font-family: 'Courier New', monospace;
+            direction: ltr;
+            text-align: left;
+            margin: 25px 0;
+            overflow-x: auto;
+            border-left: 8px solid #3498db;
+            font-size: 1.2em;
+        }
+
+        .code-comment {
+            color: #27ae60;
+            font-style: italic;
+        }
+
+        .activity {
+            background: linear-gradient(135deg, #e8f4fc, #d6eaf8);
+            border: 4px solid #3498db;
+            border-radius: 20px;
+            padding: 40px;
+            margin: 40px 0;
+        }
+
+        .activity h3 {
+            font-size: 2em;
+            margin-bottom: 25px;
+            color: #2c3e50;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .option {
+            background: white;
+            border: 4px solid #ddd;
+            border-radius: 15px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 1.2em;
+        }
+
+        .option:hover {
+            border-color: #3498db;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(52,152,219,0.3);
+        }
+
+        .option.selected {
+            border-color: #27ae60;
+            background: #d5f4e6;
+        }
+
+        .option-letter {
+            width: 45px;
+            height: 45px;
+            background: #2c3e50;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.3em;
+        }
+
+        .fill-input {
+            width: 100%;
+            padding: 20px;
+            border: 4px solid #3498db;
+            border-radius: 15px;
+            font-size: 1.2em;
+            margin: 20px 0;
+            font-family: inherit;
+        }
+
+        .activity-btn {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            border: none;
+            padding: 20px 50px;
+            border-radius: 60px;
+            font-size: 1.4em;
+            cursor: pointer;
+            margin: 20px 0;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .activity-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(52,152,219,0.5);
+        }
+
+        .activity-btn:disabled {
+            background: #95a5a6;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .feedback {
+            background: linear-gradient(135deg, #d5f4e6, #a3e4d7);
+            border: 5px solid #27ae60;
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px 0;
+            font-size: 1.5em;
+            text-align: center;
+            display: none;
+            font-weight: bold;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            padding: 40px;
+            background: #f8f9fa;
+            border-top: 4px solid #2c3e50;
+        }
+
+        .nav-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            border-radius: 60px;
+            font-size: 1.3em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover:not(:disabled) {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(52,152,219,0.5);
+        }
+
+        .nav-btn:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+        }
+
+        .footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            font-size: 1.1em;
+        }
+
+        .explain-box {
+            background: #e8f4fc;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .explain-box h3 {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+
+        .explain-box p {
+            font-size: 1.2em;
+            line-height: 2;
+        }
+
+        .blue-box {
+            background: #f0f7ff;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .blue-box h3 {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+
+        .blue-box ul {
+            font-size: 1.2em;
+            line-height: 2.5;
+            padding-right: 40px;
+        }
+
+        .yellow-box {
+            background: #fff3cd;
+            border: 4px solid #ffc107;
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+
+        .yellow-box h3 {
+            color: #856404;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+        }
+
+        .yellow-box p {
+            font-size: 1.2em;
+            line-height: 2;
+            color: #856404;
+        }
+
+        .green-box {
+            background: #d4edda;
+            border: 4px solid #28a745;
+            border-radius: 20px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+
+        .green-box h4 {
+            color: #155724;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .green-box ul {
+            color: #155724;
+            font-size: 1.2em;
+            line-height: 2;
+            padding-right: 30px;
+        }
+
+        .red-box {
+            background: #f8d7da;
+            border: 4px solid #dc3545;
+            border-radius: 20px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+
+        .red-box h4 {
+            color: #721c24;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .red-box p {
+            color: #721c24;
+            font-size: 1.2em;
+            line-height: 2;
+        }
+
+        .teal-box {
+            background: #d1ecf1;
+            border: 4px solid #17a2b8;
+            border-radius: 20px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+
+        .teal-box h4 {
+            color: #0c5460;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .teal-box p {
+            color: #0c5460;
+            font-size: 1.2em;
+            line-height: 2;
+        }
+
+        .comparison-table {
+            display: flex;
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .comparison-column {
+            flex: 1;
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .comparison-column h4 {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            text-align: center;
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        .variable-header {
+            background: #3498db;
+            color: white;
+        }
+
+        .constant-header {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .comparison-item {
+            margin: 15px 0;
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="progress-header">
+            <div class="progress-info">
+                <div>
+                    <span class="badge">المهارة 5 من 36</span>
+                    <span style="margin-right: 15px;">🔊 البيئة السردية</span>
+                </div>
+                <div>
+                    <span id="progressPercent">13.9%</span>
+                </div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill">5/36</div>
+            </div>
+        </div>
+
+        <header class="page-header">
+            <h1 class="page-title">
+                المتغير والثابت
+                <span>المهارة 5</span>
+            </h1>
+            <div class="objective">
+                <h3>🎯 الهدف التعليمي</h3>
+                <p>أن يفرق الطالب بين المتغير (Variable) والثابت (Constant) في C++</p>
+            </div>
+        </header>
+
+        <!-- قسم الصوت -->
+        <div class="audio-player-section">
+            <h2 class="audio-title">
+                <span>🔊</span> استمع إلى الشرح الصوتي
+                <span>🔊</span>
+            </h2>
+
+            <div class="audio-methods">
+                <!-- مشغل Google Drive -->
+                <div class="audio-method-card">
+                    <div class="method-title">
+                        <span>1</span>
+                        📀 مشغل جوجل
+                    </div>
+                    <div class="drive-player">
+                        <iframe 
+                            src="https://drive.google.com/file/d/1Gol5H2ShFpTHU9myH5XO8wqbNXwFZZj4/preview" 
+                            class="drive-iframe"
+                            allow="autoplay">
+                        </iframe>
+                        <p style="margin-top: 10px; text-align: center; color: #2c3e50;">
+                            ✅ اضغط على زر التشغيل للاستماع
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- النص المكتوب -->
+            <div class="transcript-box">
+                <div class="transcript-title">
+                    <span>📝</span> النص الكامل للشرح الصوتي
+                </div>
+                <div class="transcript-text">
+                    <p>
+                        <span class="timestamp" onclick="seekToAudio(0)">00:00 ▶️</span>
+                        <strong>مقدمة عن المتغيرات والثوابت</strong><br><br>
+                        في البرمجة، نحتاج إلى تخزين البيانات والتعامل معها. لهذا نستخدم المتغيرات والثوابت.
+                    </p>
+
+                    <p>
+                        <span class="timestamp" onclick="seekToAudio(20)">00:20 ▶️</span>
+                        <strong>المتغير (Variable)</strong><br><br>
+                        المتغير هو وعاء يمكن تغيير قيمته أثناء تشغيل البرنامج. مثلاً: int age = 20; ثم age = 21;. المتغير يشبه صندوقاً مفتوحاً يمكنك إخراج وإدخال ما تريد.
+                    </p>
+
+                    <p>
+                        <span class="timestamp" onclick="seekToAudio(45)">00:45 ▶️</span>
+                        <strong>الثابت (Constant)</strong><br><br>
+                        الثابت هو وعاء تُحفظ قيمته ولا يمكن تغييرها. نستخدم الكلمة const قبل النوع. مثلاً: const float PI = 3.14; ثم لا يمكن كتابة PI = 3.15;. الثابت يشبه صندوقاً مغلقاً بقفل.
+                    </p>
+
+                    <p>
+                        <span class="timestamp" onclick="seekToAudio(70)">01:10 ▶️</span>
+                        <strong>متى نستخدم الثوابت؟</strong><br><br>
+                        نستخدم الثوابت للقيم الثابتة التي لا تتغير مثل: PI (3.14)، أيام الأسبوع (7)، سرعة الضوء، أسماء الشهور. هذا يحمي القيم من التغيير بالخطأ ويجعل الكود أكثر أماناً.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- المحتوى التعليمي -->
+        <main class="content">
+            <!-- شرح المتغير والثابت -->
+            <section class="section">
+                <h2 class="section-title">
+                    <span>📚</span> شرح المتغير والثابت
+                </h2>
+                
+                <div class="explain-box">
+                    <h3>🔍 ما هو المتغير؟</h3>
+                    <p>
+                        <strong>المتغير (Variable)</strong> هو اسم يرمز إلى موقع في الذاكرة يُستخدم لتخزين قيمة يمكن أن تتغير أثناء تنفيذ البرنامج. عند تعريف متغير، تحدد نوع البيانات واسم المتغير، ويمكنك إعطاؤه قيمة أولية أو تغييرها لاحقاً.
+                    </p>
+                    <p style="margin-top: 20px;">
+                        <strong>تشبيه:</strong> المتغير مثل سلة مهملات مكتبك. يمكنك وضع أوراق فيها، وإخراجها، ووضع أوراق أخرى مكانها. المحتوى يتغير لكن السلة ثابتة.
+                    </p>
+                </div>
+
+                <div class="explain-box">
+                    <h3>🔍 ما هو الثابت؟</h3>
+                    <p>
+                        <strong>الثابت (Constant)</strong> هو اسم يرمز إلى قيمة ثابتة لا يمكن تغييرها بعد تعريفها. نستخدم الكلمة المفتاحية const قبل نوع البيانات. يجب إعطاء الثابت قيمة عند تعريفه، وأي محاولة لتغييرها لاحقاً تسبب خطأ.
+                    </p>
+                    <p style="margin-top: 20px;">
+                        <strong>تشبيه:</strong> الثابت مثل صندوق ودائع آمن في البنك. تضع شيئاً ثميناً وتغلقه بمفتاح. لا يمكنك فتحه مرة أخرى (أو لا يجب) لتغيير المحتوى.
+                    </p>
+                </div>
+
+                <!-- مقارنة مفصلة -->
+                <h3 style="font-size: 1.8em; margin: 30px 0 20px;">📊 مقارنة بين المتغير والثابت</h3>
+
+                <div class="comparison-table">
+                    <div class="comparison-column">
+                        <h4 class="variable-header">المتغير (Variable)</h4>
+                        <div class="comparison-item"><strong>قابلية التغيير:</strong> يمكن تغيير قيمته</div>
+                        <div class="comparison-item"><strong>الكلمة المفتاحية:</strong> لا توجد كلمة خاصة</div>
+                        <div class="comparison-item"><strong>التعريف:</strong> int x = 5;</div>
+                        <div class="comparison-item"><strong>التغيير:</strong> x = 10; (مسموح)</div>
+                        <div class="comparison-item"><strong>الاستخدام:</strong> للقيم المتغيرة (عمر المستخدم، درجة الحرارة)</div>
+                        <div class="comparison-item"><strong>الذاكرة:</strong> يمكن الكتابة والقراءة</div>
+                    </div>
+                    <div class="comparison-column">
+                        <h4 class="constant-header">الثابت (Constant)</h4>
+                        <div class="comparison-item"><strong>قابلية التغيير:</strong> لا يمكن تغيير قيمته أبداً</div>
+                        <div class="comparison-item"><strong>الكلمة المفتاحية:</strong> const</div>
+                        <div class="comparison-item"><strong>التعريف:</strong> const int Y = 5;</div>
+                        <div class="comparison-item"><strong>التغيير:</strong> Y = 10; (خطأ)</div>
+                        <div class="comparison-item"><strong>الاستخدام:</strong> للقيم الثابتة (PI، أيام الأسبوع)</div>
+                        <div class="comparison-item"><strong>الذاكرة:</strong> قراءة فقط</div>
+                    </div>
+                </div>
+
+                <!-- كود متكامل -->
+                <h3 style="font-size: 1.8em; margin: 30px 0 20px;">💻 أمثلة على المتغيرات والثوابت</h3>
+                <div class="code-block">
+                    <span class="code-comment">// مثال على المتغيرات</span><br>
+                    #include &lt;iostream&gt;<br>
+                    using namespace std;<br>
+                    <br>
+                    int main() {<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-comment">// تعريف متغيرات</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;int age = 20;<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;float price = 99.99;<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;char grade = 'A';<br>
+                    <br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-comment">// تغيير قيم المتغيرات</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;age = 21;  <span class="code-comment">// مسموح</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;price = 89.99;  <span class="code-comment">// مسموح</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;grade = 'B';  <span class="code-comment">// مسموح</span><br>
+                    <br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-comment">// تعريف ثوابت</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;const float PI = 3.14159;<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;const int DAYS_IN_WEEK = 7;<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;const char GRADE_PASS = 'P';<br>
+                    <br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-comment">// محاولة تغيير ثابت - خطأ!</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;// PI = 3.14;  <span class="code-comment">// هذا السطر لو فككت علامته سيسبب خطأ</span><br>
+                    <br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; "العمر: " &lt;&lt; age &lt;&lt; endl;<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; "PI: " &lt;&lt; PI &lt;&lt; endl;<br>
+                    <br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;return 0;<br>
+                    }
+                </div>
+
+                <!-- أمثلة على الثوابت -->
+                <div class="blue-box">
+                    <h3>📦 أمثلة على ثوابت مفيدة</h3>
+                    <ul>
+                        <li><strong>const float PI = 3.14159;</strong> - قيمة باي الرياضية</li>
+                        <li><strong>const int DAYS_IN_WEEK = 7;</strong> - أيام الأسبوع</li>
+                        <li><strong>const int MONTHS_IN_YEAR = 12;</strong> - شهور السنة</li>
+                        <li><strong>const float SPEED_OF_LIGHT = 299792458;</strong> - سرعة الضوء</li>
+                        <li><strong>const int MAX_STUDENTS = 100;</strong> - الحد الأقصى لعدد الطلاب</li>
+                        <li><strong>const char NEWLINE = '\n';</strong> - حرف السطر الجديد</li>
+                    </ul>
+                </div>
+
+                <!-- فوائد الثوابت -->
+                <div class="yellow-box">
+                    <h3>🔬 لماذا نستخدم الثوابت؟</h3>
+                    <p>
+                        <strong>1. الأمان:</strong> تمنع التغيير العرضي للقيم المهمة<br>
+                        <strong>2. سهولة القراءة:</strong> const int MAX = 100 أفضل من 100 مجردة<br>
+                        <strong>3. سهولة التعديل:</strong> تغيير القيمة في مكان واحد فقط<br>
+                        <strong>4. تحسين الأداء:</strong> قد تساعد المترجم في تحسين الكود<br>
+                        <strong>5. نية واضحة:</strong> تخبر من يقرأ الكود أن هذه القيمة لا يجب أن تتغير
+                    </p>
+                </div>
+
+                <!-- نصائح -->
+                <div class="green-box">
+                    <h4>💡 نصائح مهمة</h4>
+                    <ul>
+                        <li>✅ استخدم const للقيم التي لا تتغير أبداً</li>
+                        <li>✅ اسم الثابت يكتب عادة بحروف كبيرة PI, MAX_VALUE (اتفاقية)</li>
+                        <li>✅ اسم المتغير يكتب بحروف صغيرة age, price (اتفاقية)</li>
+                        <li>✅ يجب إعطاء قيمة للثابت عند تعريفه</li>
+                        <li>✅ الثابت يمنع التعديل، لكن يمكن قراءته</li>
+                    </ul>
+                </div>
+
+                <!-- أخطاء شائعة -->
+                <div class="red-box">
+                    <h4>⚠️ أخطاء شائعة</h4>
+                    <p>
+                        <strong>❌ محاولة تغيير ثابت:</strong> const int x=5; x=10; // خطأ<br>
+                        <strong>❌ نسيان إعطاء قيمة للثابت:</strong> const int x; // خطأ<br>
+                        <strong>❌ استخدام const مع متغير لا يحتاج:</strong> const int age; // إذا كان العمر سيتغير<br>
+                        <strong>❌ الاعتقاد أن الثابت يوفر في الذاكرة:</strong> لا، الثابت يخزن في الذاكرة كالمتغير
+                    </p>
+                </div>
+
+                <!-- تمرين إضافي -->
+                <div class="teal-box">
+                    <h4>📝 تمرين ذهني</h4>
+                    <p>
+                        أي من هذه القيم تصلح أن تكون ثابتاً؟<br><br>
+                        - عمر المستخدم (يتغير كل سنة) ➡ متغير<br>
+                        - قيمة PI (3.14159) ➡ ثابت<br>
+                        - سرعة الضوء (299,792,458 م/ث) ➡ ثابت<br>
+                        - درجة حرارة اليوم (تختلف) ➡ متغير<br>
+                        - أيام الأسبوع (7) ➡ ثابت<br>
+                        - سعر منتج في متجر (يتغير) ➡ متغير
+                    </p>
+                </div>
+            </section>
+
+            <!-- نشاط الطالب -->
+            <section class="activity">
+                <h3>✍️ نشاط تطبيقي</h3>
+                <p style="font-size: 1.4em; margin-bottom: 20px;">📌 إذا أردت تخزين قيمة الباي (π) ولن تتغير، هل تستخدم متغيراً أم ثابتاً؟</p>
+                
+                <div class="options" id="q1Options">
+                    <div class="option" onclick="selectOption(this, 'q1', 'a')">
+                        <div class="option-letter">أ</div>
+                        <div>متغير</div>
+                    </div>
+                    <div class="option" onclick="selectOption(this, 'q1', 'b')">
+                        <div class="option-letter">ب</div>
+                        <div>ثابت</div>
+                    </div>
+                </div>
+                
+                <button class="activity-btn" onclick="checkActivity()" id="activityBtn">تحقق</button>
+                
+                <div class="feedback" id="feedback">
+                    <strong>✅ إجابة صحيحة!</strong><br>
+                    الثابت يحمي القيم المهمة من التغيير العرضي. PI قيمة ثابتة رياضية لا تتغير.
+                </div>
+            </section>
+
+            <!-- التفاعل مع الذكاء الاصطناعي -->
+            <section class="section">
+                <h2 class="section-title">🤖 التفاعل مع الذكاء الاصطناعي</h2>
+                <p style="font-size: 1.3em; margin-bottom: 20px;">
+                    اسأل ChatGPT بهذه الطرق:
+                </p>
+                <div style="background: #2c3e50; color: white; padding: 25px; border-radius: 15px; margin: 20px 0; font-size: 1.2em;">
+                    1️⃣ "ما الفرق بين المتغير والثابت في C++ مع أمثلة؟"
+                </div>
+                <div style="background: #2c3e50; color: white; padding: 25px; border-radius: 15px; margin: 20px 0; font-size: 1.2em;">
+                    2️⃣ "لماذا نستخدم const في البرمجة؟"
+                </div>
+                <div style="background: #2c3e50; color: white; padding: 25px; border-radius: 15px; margin: 20px 0; font-size: 1.2em;">
+                    3️⃣ "هل يمكن تغيير قيمة const باستخدام المؤشرات؟"
+                </div>
+            </section>
+        </main>
+
+        <div class="navigation">
+            <button class="nav-btn" onclick="goToPrevious()">◀ السابق</button>
+            <button class="nav-btn" onclick="window.location.href='index.html'">🏠 الرئيسية</button>
+            <button class="nav-btn" id="nextBtn" onclick="goToNext()">التالي ▶</button>
+        </div>
+
+        <footer class="footer">
+            <p>حقوق النشر محفوظة للدكتور سعودي صالح أستاذ تكنولوجيا التعليم المساعد.</p>
+        </footer>
+    </div>
+
+    <script>
+        function seekToAudio(seconds) {
+            alert('يرجى الضغط على زر التشغيل داخل مشغل جوجل أعلاه للاستماع إلى الشرح.');
+        }
+
+        let selectedAnswer = '';
+        let activityCompleted = false;
+
+        function selectOption(element, questionId, value) {
+            document.querySelectorAll(`#${questionId}Options .option`).forEach(opt => opt.classList.remove('selected'));
+            element.classList.add('selected');
+            selectedAnswer = value;
+        }
+
+        function checkActivity() {
+            let feedback = document.getElementById('feedback');
+            let nextBtn = document.getElementById('nextBtn');
+            
+            if (!selectedAnswer) {
+                alert('اختر إجابة أولاً');
+                return;
+            }
+
+            if (selectedAnswer === 'b') {
+                feedback.style.display = 'block';
+                document.getElementById('activityBtn').disabled = true;
+                activityCompleted = true;
+
+                if (typeof(Storage) !== "undefined") {
+                    let progress = JSON.parse(localStorage.getItem('narrative_env_progress')) || { completedSkills: [], lastSkill: 0 };
+                    if (!progress.completedSkills.includes(5)) {
+                        progress.completedSkills.push(5);
+                        progress.lastSkill = 5;
+                        localStorage.setItem('narrative_env_progress', JSON.stringify(progress));
+                    }
+                }
+            } else {
+                alert('إجابة خاطئة، حاول مرة أخرى');
+            }
+        }
+
+        function goToPrevious() {
+            window.location.href = 's04.html';
+        }
+
+        function goToNext() {
+            window.location.href = 's06.html';
+        }
+    </script>
+</body>
+</html>

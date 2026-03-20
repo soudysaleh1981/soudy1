@@ -1,0 +1,881 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المهارة 1: #include &lt;iostream&gt; - شرح بالصوت</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #333;
+            line-height: 1.8;
+            min-height: 100vh;
+            padding: 30px;
+            direction: rtl;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+            overflow: hidden;
+            animation: slideIn 1s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .progress-header {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            padding: 25px;
+            color: white;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .badge {
+            background: #e74c3c;
+            padding: 10px 25px;
+            border-radius: 40px;
+            font-weight: bold;
+            animation: pulse 2s infinite;
+            box-shadow: 0 0 20px rgba(231,76,60,0.5);
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .progress-bar {
+            height: 30px;
+            background: #2c3e50;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 3px solid #3498db;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 2.78%;
+            background: linear-gradient(90deg, #27ae60, #2ecc71);
+            transition: width 0.5s ease;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 10px;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .progress-fill::after {
+            content: "1/36";
+            color: white;
+            font-weight: bold;
+            position: absolute;
+            left: 5px;
+            top: 5px;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            padding: 40px;
+            text-align: center;
+            border-bottom: 5px solid #3498db;
+        }
+
+        .page-title {
+            font-size: 3em;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .page-title span {
+            background: #3498db;
+            color: white;
+            padding: 8px 25px;
+            border-radius: 40px;
+            font-size: 0.4em;
+            margin-right: 15px;
+            display: inline-block;
+        }
+
+        .objective {
+            background: white;
+            padding: 25px 40px;
+            border-radius: 60px;
+            display: inline-block;
+            border: 4px solid #3498db;
+            max-width: 900px;
+            margin: 0 auto;
+            box-shadow: 0 10px 30px rgba(52,152,219,0.3);
+        }
+
+        .objective h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .objective p {
+            font-size: 1.5em;
+            color: #34495e;
+            font-weight: bold;
+        }
+
+        .audio-player-section {
+            background: linear-gradient(135deg, #f5f7fa, #e4e8eb);
+            padding: 40px;
+            margin: 30px;
+            border-radius: 25px;
+            border: 4px solid #3498db;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .audio-title {
+            font-size: 2em;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            background: white;
+            padding: 15px;
+            border-radius: 60px;
+        }
+        
+        .audio-methods {
+            display: block;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .audio-method-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            border: 3px solid #3498db;
+        }
+
+        .method-title {
+            font-size: 1.4em;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #e8f4fc;
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        .method-title span {
+            background: #3498db;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 30px;
+            font-size: 0.8em;
+        }
+
+        .drive-player {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 10px;
+            min-height: 100px;
+        }
+
+        .drive-iframe {
+            width: 100%;
+            height: 80px;
+            border: none;
+            border-radius: 10px;
+        }
+
+        .timestamp {
+            color: #3498db;
+            font-weight: bold;
+            margin-left: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+            padding: 5px 15px;
+            background: #f0f7ff;
+            border-radius: 30px;
+            border: 2px solid #3498db;
+        }
+
+        .timestamp:hover {
+            color: #e74c3c;
+            background: #ffe6e6;
+            border-color: #e74c3c;
+            transform: translateX(-5px);
+        }
+
+        .transcript-box {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            margin: 30px 0;
+            border: 3px solid #3498db;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .transcript-title {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #e8f4fc;
+            padding: 15px;
+            border-radius: 10px;
+            position: sticky;
+            top: 0;
+            background: white;
+            z-index: 10;
+        }
+
+        .transcript-text {
+            line-height: 2.2;
+            color: #34495e;
+            font-size: 1.1em;
+        }
+
+        .transcript-text p {
+            margin-bottom: 25px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-right: 5px solid #3498db;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            background: #f8f9fa;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            border-right: 10px solid #3498db;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.05);
+        }
+
+        .section-title {
+            font-size: 2.2em;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: white;
+            padding: 15px 30px;
+            border-radius: 60px;
+            display: inline-block;
+        }
+
+        .code-block {
+            background: #2c3e50;
+            color: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            font-family: 'Courier New', monospace;
+            direction: ltr;
+            text-align: left;
+            margin: 25px 0;
+            overflow-x: auto;
+            border-left: 8px solid #3498db;
+            font-size: 1.2em;
+        }
+
+        .code-comment {
+            color: #27ae60;
+            font-style: italic;
+        }
+
+        .activity {
+            background: linear-gradient(135deg, #e8f4fc, #d6eaf8);
+            border: 4px solid #3498db;
+            border-radius: 20px;
+            padding: 40px;
+            margin: 40px 0;
+        }
+
+        .activity h3 {
+            font-size: 2em;
+            margin-bottom: 25px;
+            color: #2c3e50;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .option {
+            background: white;
+            border: 4px solid #ddd;
+            border-radius: 15px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 1.2em;
+        }
+
+        .option:hover {
+            border-color: #3498db;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(52,152,219,0.3);
+        }
+
+        .option.selected {
+            border-color: #27ae60;
+            background: #d5f4e6;
+        }
+
+        .option-letter {
+            width: 45px;
+            height: 45px;
+            background: #2c3e50;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.3em;
+        }
+
+        .fill-input {
+            width: 100%;
+            padding: 20px;
+            border: 4px solid #3498db;
+            border-radius: 15px;
+            font-size: 1.2em;
+            margin: 20px 0;
+            font-family: inherit;
+        }
+
+        .activity-btn {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            border: none;
+            padding: 20px 50px;
+            border-radius: 60px;
+            font-size: 1.4em;
+            cursor: pointer;
+            margin: 20px 0;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .activity-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(52,152,219,0.5);
+        }
+
+        .activity-btn:disabled {
+            background: #95a5a6;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .feedback {
+            background: linear-gradient(135deg, #d5f4e6, #a3e4d7);
+            border: 5px solid #27ae60;
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px 0;
+            font-size: 1.5em;
+            text-align: center;
+            display: none;
+            font-weight: bold;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            padding: 40px;
+            background: #f8f9fa;
+            border-top: 4px solid #2c3e50;
+        }
+
+        .nav-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            border-radius: 60px;
+            font-size: 1.3em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover:not(:disabled) {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(52,152,219,0.5);
+        }
+
+        .nav-btn:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+        }
+
+        .footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            font-size: 1.1em;
+        }
+
+        .explain-box {
+            background: #e8f4fc;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .explain-box h3 {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+
+        .explain-box p {
+            font-size: 1.2em;
+            line-height: 2;
+        }
+
+        .blue-box {
+            background: #f0f7ff;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .blue-box h3 {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+
+        .blue-box ul {
+            font-size: 1.2em;
+            line-height: 2.5;
+            padding-right: 40px;
+        }
+
+        .yellow-box {
+            background: #fff3cd;
+            border: 4px solid #ffc107;
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+
+        .yellow-box h3 {
+            color: #856404;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+        }
+
+        .yellow-box p {
+            font-size: 1.2em;
+            line-height: 2;
+            color: #856404;
+        }
+
+        .green-box {
+            background: #d4edda;
+            border: 4px solid #28a745;
+            border-radius: 20px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+
+        .green-box h4 {
+            color: #155724;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .green-box ul {
+            color: #155724;
+            font-size: 1.2em;
+            line-height: 2;
+            padding-right: 30px;
+        }
+
+        .red-box {
+            background: #f8d7da;
+            border: 4px solid #dc3545;
+            border-radius: 20px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+
+        .red-box h4 {
+            color: #721c24;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .red-box p {
+            color: #721c24;
+            font-size: 1.2em;
+            line-height: 2;
+        }
+
+        .teal-box {
+            background: #d1ecf1;
+            border: 4px solid #17a2b8;
+            border-radius: 20px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+
+        .teal-box h4 {
+            color: #0c5460;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .teal-box p {
+            color: #0c5460;
+            font-size: 1.2em;
+            line-height: 2;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="progress-header">
+            <div class="progress-info">
+                <div>
+                    <span class="badge">المهارة 1 من 36</span>
+                    <span style="margin-right: 15px;">🔊 البيئة السردية</span>
+                </div>
+                <div>
+                    <span id="progressPercent">2.78%</span>
+                </div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill">1/36</div>
+            </div>
+        </div>
+
+        <header class="page-header">
+            <h1 class="page-title">
+                #include &lt;iostream&gt;
+                <span>المهارة 1</span>
+            </h1>
+            <div class="objective">
+                <h3>🎯 الهدف التعليمي</h3>
+                <p>أن يشرح الطالب وظيفة #include &lt;iostream&gt; وأهميتها في برامج C++</p>
+            </div>
+        </header>
+
+        <!-- قسم الصوت -->
+        <div class="audio-player-section">
+            <h2 class="audio-title">
+                <span>🔊</span> استمع إلى الشرح الصوتي
+                <span>🔊</span>
+            </h2>
+
+            <div class="audio-methods">
+                <!-- مشغل Google Drive -->
+                <div class="audio-method-card">
+                    <div class="method-title">
+                        <span>1</span>
+                        📀 مشغل جوجل
+                    </div>
+                    <div class="drive-player">
+                        <iframe 
+                            src="https://drive.google.com/file/d/1ksbV1ker1VTvNrD5vvL4xyPflRLzVupv/preview" 
+                            class="drive-iframe"
+                            allow="autoplay">
+                        </iframe>
+                        <p style="margin-top: 10px; text-align: center; color: #2c3e50;">
+                            ✅ اضغط على زر التشغيل للاستماع
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- النص المكتوب -->
+            <div class="transcript-box">
+                <div class="transcript-title">
+                    <span>📝</span> النص الكامل للشرح الصوتي
+                </div>
+                <div class="transcript-text">
+                    <p>
+                        <span class="timestamp" onclick="seekToAudio(0)">00:00 ▶️</span>
+                        <strong>مقدمة عن #include &lt;iostream&gt;</strong><br><br>
+                        أهلاً بك في أول درس من دورة تعلم C++. أول وأهم سطر في أي برنامج C++ هو: 
+                        <code style="background: #2c3e50; color: white; padding: 2px 8px; border-radius: 5px;">#include &lt;iostream&gt;</code>
+                    </p>
+
+                    <p>
+                        <span class="timestamp" onclick="seekToAudio(25)">00:25 ▶️</span>
+                        <strong>شرح #include</strong><br><br>
+                        #include تعني "تضمين" أو "استيراد". هي توجيه للمعالج الأولي. تخيل أنك في مطبخ وتحتاج أدوات معينة. بدلاً من صنعها بنفسك، تستوردها من محل جاهز. هذا بالضبط ما تفعله #include، تستورد مكتبات جاهزة لتستخدمها في برنامجك.
+                    </p>
+
+                    <p>
+                        <span class="timestamp" onclick="seekToAudio(55)">00:55 ▶️</span>
+                        <strong>شرح iostream</strong><br><br>
+                        iostream هي اختصار لـ Input/Output Stream (تيار الإدخال والإخراج). هذه المكتبة توفر أدوات للتعامل مع:
+                        <br><br>
+                        • الإدخال (Input): قراءة البيانات من المستخدم باستخدام cin
+                        <br>
+                        • الإخراج (Output): عرض البيانات على الشاشة باستخدام cout
+                    </p>
+
+                    <p>
+                        <span class="timestamp" onclick="seekToAudio(85)">01:25 ▶️</span>
+                        <strong>ماذا يحدث عند نسيانها؟</strong><br><br>
+                        إذا نسيت كتابة #include &lt;iostream&gt; وحاولت استخدام cin أو cout، سيظهر لك خطأ. المترجم لن يعرف ما هما cin و cout لأنك لم تخبره بمكان وجودهما.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- المحتوى التعليمي -->
+        <main class="content">
+            <!-- شرح #include -->
+            <section class="section">
+                <h2 class="section-title">
+                    <span>📚</span> شرح #include
+                </h2>
+                
+                <div class="explain-box">
+                    <h3>🔍 ما معنى #include ؟</h3>
+                    <p>
+                        <strong>#include</strong> هي كلمة تستخدم في لغة C++ لاستيراد مكتبات جاهزة. 
+                        تخيل أنك تريد بناء منزل. بدلاً من صنع كل شيء بنفسك (الطوب، الأسمنت، الأبواب)، 
+                        تشتري مواد جاهزة من السوق. #include تفعل نفس الشيء: تجلب لك أدوات جاهزة 
+                        لتستخدمها في برنامجك دون الحاجة لكتابتها من الصفر.
+                    </p>
+                    <p style="margin-top: 20px;">
+                        <strong>الاسم العلمي:</strong> تسمى "توجيه المعالج الأولي" (Preprocessor Directive) 
+                        لأنها تنفذ قبل مرحلة الترجمة الفعلية.
+                    </p>
+                </div>
+
+                <!-- شرح iostream -->
+                <div class="blue-box">
+                    <h3>📦 شرح iostream</h3>
+                    <p>
+                        <strong>iostream</strong> هي اختصار لـ Input/Output Stream. تحتوي هذه المكتبة على:
+                    </p>
+                    <ul>
+                        <li><strong>cin</strong> - للقراءة من لوحة المفاتيح (input)</li>
+                        <li><strong>cout</strong> - للطباعة على الشاشة (output)</li>
+                        <li><strong>cerr</strong> - لعرض الأخطاء</li>
+                        <li><strong>clog</strong> - لتسجيل الأحداث</li>
+                    </ul>
+                </div>
+
+                <!-- تحليل أعمق -->
+                <div class="yellow-box">
+                    <h3>🔬 نظرة أعمق</h3>
+                    <p>
+                        <strong>مراحل الترجمة:</strong> عند تشغيل برنامج C++، يمر الكود بثلاث مراحل:
+                    </p>
+                    <p style="margin-top: 15px;">
+                        1️⃣ <strong>المعالجة الأولية:</strong> يتم فيها تنفيذ أوامر #include و #define<br>
+                        2️⃣ <strong>الترجمة:</strong> تحويل الكود إلى لغة الآلة<br>
+                        3️⃣ <strong>الربط:</strong> ربط الكود مع المكتبات الخارجية
+                    </p>
+                </div>
+
+                <!-- كود متكامل -->
+                <h3 style="font-size: 1.8em; margin: 30px 0 20px;">💻 مثال كامل مع الشرح</h3>
+                <div class="code-block">
+                    <span class="code-comment">// استيراد مكتبة الإدخال والإخراج</span><br>
+                    #include &lt;iostream&gt;<br>
+                    <br>
+                    <span class="code-comment">// استخدام مساحة الأسماء std</span><br>
+                    using namespace std;<br>
+                    <br>
+                    <span class="code-comment">// الدالة الرئيسية</span><br>
+                    int main() {<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-comment">// تعريف متغير</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;int age;<br>
+                    <br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-comment">// طباعة رسالة</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; "أدخل عمرك: ";<br>
+                    <br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-comment">// قراءة العمر</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;cin &gt;&gt; age;<br>
+                    <br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-comment">// طباعة العمر</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; "عمرك هو: " &lt;&lt; age &lt;&lt; " سنة" &lt;&lt; endl;<br>
+                    <br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-comment">// إنهاء البرنامج</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;return 0;<br>
+                    }
+                </div>
+
+                <!-- نصائح -->
+                <div class="green-box">
+                    <h4>💡 نصائح مهمة</h4>
+                    <ul>
+                        <li>✅ اكتب #include &lt;iostream&gt; في أول البرنامج</li>
+                        <li>✅ لا تنسَ الفاصلة المنقوطة ; في نهاية الجمل</li>
+                        <li>✅ استخدم endl لإنشاء سطر جديد</li>
+                        <li>✅ تأكد من كتابة iostream وليس iostream.h</li>
+                    </ul>
+                </div>
+
+                <!-- أخطاء شائعة -->
+                <div class="red-box">
+                    <h4>⚠️ أخطاء شائعة</h4>
+                    <p>
+                        <strong>❌ نسيان #include:</strong> سيظهر خطأ "cout not declared"<br>
+                        <strong>❌ مسافة بين # و include:</strong> يجب أن تكون #include كلمة واحدة<br>
+                        <strong>❌ نسيان using namespace std:</strong> يجب كتابة std::cout<br>
+                    </p>
+                </div>
+
+                <!-- مكتبات أخرى -->
+                <div class="teal-box">
+                    <h4>📋 مكتبات أخرى مفيدة</h4>
+                    <p>
+                        <strong>#include &lt;cmath&gt;</strong> - للعمليات الرياضية (جذر تربيعي، قوى)<br>
+                        <strong>#include &lt;string&gt;</strong> - للتعامل مع النصوص<br>
+                        <strong>#include &lt;vector&gt;</strong> - للمصفوفات الديناميكية<br>
+                        <strong>#include &lt;fstream&gt;</strong> - للتعامل مع الملفات
+                    </p>
+                </div>
+            </section>
+
+            <!-- نشاط الطالب -->
+            <section class="activity">
+                <h3>✍️ نشاط تطبيقي</h3>
+                <p style="font-size: 1.4em; margin-bottom: 20px;">📌 اكتب بجملة واحدة وظيفة السطر #include &lt;iostream&gt; في برنامج C++</p>
+                
+                <textarea id="studentAnswer" class="fill-input" rows="5" placeholder="اكتب إجابتك هنا..."></textarea>
+                
+                <button class="activity-btn" onclick="checkActivity()" id="activityBtn">إرسال</button>
+                
+                <div class="feedback" id="feedback">
+                    <strong>✅ أحسنت!</strong><br>
+                    #include &lt;iostream&gt; هو استيراد لمكتبة الإدخال والإخراج لاستخدام cin و cout.
+                </div>
+            </section>
+
+            <!-- التفاعل مع الذكاء الاصطناعي -->
+            <section class="section">
+                <h2 class="section-title">🤖 التفاعل مع الذكاء الاصطناعي</h2>
+                <p style="font-size: 1.3em; margin-bottom: 20px;">
+                    اسأل ChatGPT بهذه الطرق:
+                </p>
+                <div style="background: #2c3e50; color: white; padding: 25px; border-radius: 15px; margin: 20px 0; font-size: 1.2em;">
+                    1️⃣ "اشرح لي #include &lt;iostream&gt; كأنني مبتدئ"
+                </div>
+                <div style="background: #2c3e50; color: white; padding: 25px; border-radius: 15px; margin: 20px 0; font-size: 1.2em;">
+                    2️⃣ "ما الفرق بين iostream و iostream.h؟"
+                </div>
+                <div style="background: #2c3e50; color: white; padding: 25px; border-radius: 15px; margin: 20px 0; font-size: 1.2em;">
+                    3️⃣ "أعطني 3 أمثلة على مكتبات C++ أخرى"
+                </div>
+            </section>
+        </main>
+
+        <div class="navigation">
+            <button class="nav-btn" onclick="goToPrevious()" disabled>◀ السابق</button>
+            <button class="nav-btn" onclick="window.location.href='index.html'">🏠 الرئيسية</button>
+            <button class="nav-btn" id="nextBtn" onclick="goToNext()">التالي ▶</button>
+        </div>
+
+        <footer class="footer">
+            <p>حقوق النشر محفوظة للدكتور سعودي صالح أستاذ تكنولوجيا التعليم المساعد.</p>
+        </footer>
+    </div>
+
+    <script>
+        function seekToAudio(seconds) {
+            alert('يرجى الضغط على زر التشغيل داخل مشغل جوجل أعلاه للاستماع إلى الشرح.');
+        }
+
+        function checkActivity() {
+            let answer = document.getElementById('studentAnswer').value.trim();
+            let feedback = document.getElementById('feedback');
+            let nextBtn = document.getElementById('nextBtn');
+            let progressFill = document.getElementById('progressFill');
+            let progressPercent = document.getElementById('progressPercent');
+            
+            if (answer === '') {
+                alert('الرجاء كتابة إجابة');
+                return;
+            }
+
+            let keywords = ['مكتبة', 'استيراد', 'تضمين', 'إدخال', 'إخراج', 'cin', 'cout'];
+            let found = keywords.filter(k => answer.includes(k));
+            
+            if (answer.length > 15 || found.length > 0) {
+                feedback.style.display = 'block';
+                document.getElementById('activityBtn').disabled = true;
+                // nextBtn.disabled = false; // تم إزالة هذا السطر
+                progressFill.style.width = '5.56%';
+                progressFill.textContent = '2/36';
+                progressPercent.textContent = '5.56%';
+                
+                // تحديث التقدم في localStorage
+                if (typeof(Storage) !== "undefined") {
+                    let progress = JSON.parse(localStorage.getItem('narrative_env_progress')) || { completedSkills: [], lastSkill: 0 };
+                    if (!progress.completedSkills.includes(1)) {
+                        progress.completedSkills.push(1);
+                        progress.lastSkill = 1;
+                        localStorage.setItem('narrative_env_progress', JSON.stringify(progress));
+                    }
+                }
+            } else {
+                alert('الإجابة قصيرة، حاول كتابة شرح أوفي');
+            }
+        }
+
+        function goToPrevious() {
+            window.location.href = 'index.html';
+        }
+
+        function goToNext() {
+            window.location.href = 's02.html';
+        }
+    </script>
+</body>
+</html>

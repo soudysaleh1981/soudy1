@@ -1,0 +1,1090 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المهارة 28: اكتشاف خطأ كتابة main بشكل خاطئ - شرح بالصوت</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #333;
+            line-height: 1.8;
+            min-height: 100vh;
+            padding: 30px;
+            direction: rtl;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+            overflow: hidden;
+            animation: slideIn 1s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .progress-header {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            padding: 25px;
+            color: white;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .badge {
+            background: #e74c3c;
+            padding: 10px 25px;
+            border-radius: 40px;
+            font-weight: bold;
+            animation: pulse 2s infinite;
+            box-shadow: 0 0 20px rgba(231,76,60,0.5);
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .progress-bar {
+            height: 30px;
+            background: #2c3e50;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 3px solid #3498db;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 77.78%;
+            background: linear-gradient(90deg, #27ae60, #2ecc71);
+            transition: width 0.5s ease;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 10px;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .progress-fill::after {
+            content: "28/36";
+            color: white;
+            font-weight: bold;
+            position: absolute;
+            left: 5px;
+            top: 5px;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            padding: 40px;
+            text-align: center;
+            border-bottom: 5px solid #3498db;
+        }
+
+        .page-title {
+            font-size: 3em;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .page-title span {
+            background: #3498db;
+            color: white;
+            padding: 8px 25px;
+            border-radius: 40px;
+            font-size: 0.4em;
+            margin-right: 15px;
+            display: inline-block;
+        }
+
+        .objective {
+            background: white;
+            padding: 25px 40px;
+            border-radius: 60px;
+            display: inline-block;
+            border: 4px solid #3498db;
+            max-width: 900px;
+            margin: 0 auto;
+            box-shadow: 0 10px 30px rgba(52,152,219,0.3);
+        }
+
+        .objective h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .objective p {
+            font-size: 1.5em;
+            color: #34495e;
+            font-weight: bold;
+        }
+
+        .audio-player-section {
+            background: linear-gradient(135deg, #f5f7fa, #e4e8eb);
+            padding: 40px;
+            margin: 30px;
+            border-radius: 25px;
+            border: 4px solid #3498db;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .audio-title {
+            font-size: 2em;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            background: white;
+            padding: 15px;
+            border-radius: 60px;
+        }
+        
+        .audio-methods {
+            display: block;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .audio-method-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            border: 3px solid #3498db;
+        }
+
+        .method-title {
+            font-size: 1.4em;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #e8f4fc;
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        .method-title span {
+            background: #3498db;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 30px;
+            font-size: 0.8em;
+        }
+
+        .drive-player {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 10px;
+            min-height: 100px;
+        }
+
+        .drive-iframe {
+            width: 100%;
+            height: 80px;
+            border: none;
+            border-radius: 10px;
+        }
+
+        .timestamp {
+            color: #3498db;
+            font-weight: bold;
+            margin-left: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+            padding: 5px 15px;
+            background: #f0f7ff;
+            border-radius: 30px;
+            border: 2px solid #3498db;
+        }
+
+        .timestamp:hover {
+            color: #e74c3c;
+            background: #ffe6e6;
+            border-color: #e74c3c;
+            transform: translateX(-5px);
+        }
+
+        .transcript-box {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            margin: 30px 0;
+            border: 3px solid #3498db;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .transcript-title {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #e8f4fc;
+            padding: 15px;
+            border-radius: 10px;
+            position: sticky;
+            top: 0;
+            background: white;
+            z-index: 10;
+        }
+
+        .transcript-text {
+            line-height: 2.2;
+            color: #34495e;
+            font-size: 1.1em;
+        }
+
+        .transcript-text p {
+            margin-bottom: 25px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-right: 5px solid #3498db;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            background: #f8f9fa;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            border-right: 10px solid #3498db;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.05);
+        }
+
+        .section-title {
+            font-size: 2.2em;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: white;
+            padding: 15px 30px;
+            border-radius: 60px;
+            display: inline-block;
+        }
+
+        .code-block {
+            background: #2c3e50;
+            color: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            font-family: 'Courier New', monospace;
+            direction: ltr;
+            text-align: left;
+            margin: 25px 0;
+            overflow-x: auto;
+            border-left: 8px solid #3498db;
+            font-size: 1.2em;
+        }
+
+        .code-comment {
+            color: #27ae60;
+            font-style: italic;
+        }
+
+        .activity {
+            background: linear-gradient(135deg, #e8f4fc, #d6eaf8);
+            border: 4px solid #3498db;
+            border-radius: 20px;
+            padding: 40px;
+            margin: 40px 0;
+        }
+
+        .activity h3 {
+            font-size: 2em;
+            margin-bottom: 25px;
+            color: #2c3e50;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .option {
+            background: white;
+            border: 4px solid #ddd;
+            border-radius: 15px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 1.2em;
+        }
+
+        .option:hover {
+            border-color: #3498db;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(52,152,219,0.3);
+        }
+
+        .option.selected {
+            border-color: #27ae60;
+            background: #d5f4e6;
+        }
+
+        .option-letter {
+            width: 45px;
+            height: 45px;
+            background: #2c3e50;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.3em;
+        }
+
+        .fill-input {
+            width: 100%;
+            padding: 20px;
+            border: 4px solid #3498db;
+            border-radius: 15px;
+            font-size: 1.2em;
+            margin: 20px 0;
+            font-family: inherit;
+        }
+
+        .activity-btn {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            border: none;
+            padding: 20px 50px;
+            border-radius: 60px;
+            font-size: 1.4em;
+            cursor: pointer;
+            margin: 20px 0;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .activity-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(52,152,219,0.5);
+        }
+
+        .activity-btn:disabled {
+            background: #95a5a6;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .feedback {
+            background: linear-gradient(135deg, #d5f4e6, #a3e4d7);
+            border: 5px solid #27ae60;
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px 0;
+            font-size: 1.5em;
+            text-align: center;
+            display: none;
+            font-weight: bold;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            padding: 40px;
+            background: #f8f9fa;
+            border-top: 4px solid #2c3e50;
+        }
+
+        .nav-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            border-radius: 60px;
+            font-size: 1.3em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover:not(:disabled) {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(52,152,219,0.5);
+        }
+
+        .nav-btn:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+        }
+
+        .footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            font-size: 1.1em;
+        }
+
+        .explain-box {
+            background: #e8f4fc;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .explain-box h3 {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+
+        .explain-box p {
+            font-size: 1.2em;
+            line-height: 2;
+        }
+
+        .blue-box {
+            background: #f0f7ff;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .blue-box h3 {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+
+        .blue-box ul {
+            font-size: 1.2em;
+            line-height: 2.5;
+            padding-right: 40px;
+        }
+
+        .yellow-box {
+            background: #fff3cd;
+            border: 4px solid #ffc107;
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+
+        .yellow-box h3 {
+            color: #856404;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+        }
+
+        .yellow-box p {
+            font-size: 1.2em;
+            line-height: 2;
+            color: #856404;
+        }
+
+        .green-box {
+            background: #d4edda;
+            border: 4px solid #28a745;
+            border-radius: 20px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+
+        .green-box h4 {
+            color: #155724;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .green-box ul {
+            color: #155724;
+            font-size: 1.2em;
+            line-height: 2;
+            padding-right: 30px;
+        }
+
+        .red-box {
+            background: #f8d7da;
+            border: 4px solid #dc3545;
+            border-radius: 20px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+
+        .red-box h4 {
+            color: #721c24;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .red-box p {
+            color: #721c24;
+            font-size: 1.2em;
+            line-height: 2;
+        }
+
+        .teal-box {
+            background: #d1ecf1;
+            border: 4px solid #17a2b8;
+            border-radius: 20px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+
+        .teal-box h4 {
+            color: #0c5460;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .teal-box p {
+            color: #0c5460;
+            font-size: 1.2em;
+            line-height: 2;
+        }
+
+        .prompt-card {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border-right: 8px solid #27ae60;
+        }
+
+        .syntax-box {
+            background: #3498db;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            font-size: 1.5em;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .error-code {
+            background: #2c3e50;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            direction: ltr;
+            text-align: left;
+            border-right: 8px solid #e74c3c;
+        }
+
+        .error-highlight {
+            background: #e74c3c;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .fixed-code {
+            background: #2c3e50;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            direction: ltr;
+            text-align: left;
+            border-right: 8px solid #27ae60;
+        }
+
+        .error-message {
+            background: #f8d7da;
+            border: 3px solid #e74c3c;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            color: #721c24;
+            font-family: 'Courier New', monospace;
+        }
+
+        .main-variations {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .variation-card {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            direction: ltr;
+            text-align: left;
+        }
+
+        .variation-card.wrong {
+            border-right: 5px solid #e74c3c;
+        }
+
+        .variation-card.correct {
+            border-right: 5px solid #27ae60;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="progress-header">
+            <div class="progress-info">
+                <div>
+                    <span class="badge">المهارة 28 من 36</span>
+                    <span style="margin-right: 15px;">🔊 البيئة السردية</span>
+                </div>
+                <div>
+                    <span id="progressPercent">77.78%</span>
+                </div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill">28/36</div>
+            </div>
+        </div>
+
+        <header class="page-header">
+            <h1 class="page-title">
+                اكتشاف خطأ كتابة main بشكل خاطئ
+                <span>المهارة 28</span>
+            </h1>
+            <div class="objective">
+                <h3>🎯 الهدف التعليمي</h3>
+                <p>أن يكتشف الطالب الخطأ اللغوي المتمثل في كتابة اسم الدالة main بشكل خاطئ في كود مولّد</p>
+            </div>
+        </header>
+
+        <!-- قسم الصوت -->
+        <div class="audio-player-section">
+            <h2 class="audio-title">
+                <span>🔊</span> استمع إلى الشرح الصوتي
+                <span>🔊</span>
+            </h2>
+
+            <div class="audio-methods">
+                <!-- مشغل Google Drive -->
+                <div class="audio-method-card">
+                    <div class="method-title">
+                        <span>1</span>
+                        📀 مشغل جوجل
+                    </div>
+                    <div class="drive-player">
+                        <iframe 
+                            src="https://drive.google.com/file/d/1bdR5bxzGH7KIOsU8MCXxuIbx0nZv0AMK/preview" 
+                            class="drive-iframe"
+                            allow="autoplay">
+                        </iframe>
+                        <p style="margin-top: 10px; text-align: center; color: #2c3e50;">
+                            ✅ اضغط على زر التشغيل للاستماع
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- النص المكتوب مع التوقيتات -->
+            <div class="transcript-box">
+                <div class="transcript-title">
+                    <span>📝</span> النص الكامل للشرح الصوتي
+                </div>
+                <div class="transcript-text">
+                    <p>
+                        <span class="timestamp" onclick="seekToAudio(0)">00:00 ▶️</span>
+                        <strong>خطأ كتابة الدالة main</strong><br><br>
+                        الدالة main هي نقطة الدخول الوحيدة للبرنامج. أي خطأ إملائي في كتابتها (مثل mian, Mmain, ma in) سيجعل المترجم لا يجد نقطة البداية، وبالتالي يفشل في بناء البرنامج.
+                    </p>
+
+                    <p>
+                        <span class="timestamp" onclick="seekToAudio(20)">00:20 ▶️</span>
+                        <strong>مثال على الخطأ</strong><br><br>
+                        الكود التالي به خطأ:<br>
+                        #include &lt;iostream&gt;<br>
+                        vodi main() { }<br>
+                        <br>
+                        الخطأ: كتابة vodi بدلاً من void (أو mian بدلاً من main)
+                    </p>
+
+                    <p>
+                        <span class="timestamp" onclick="seekToAudio(40)">00:40 ▶️</span>
+                        <strong>كيف تكتشفه؟</strong><br><br>
+                        ابحث عن سطر يبدأ بـ int main() أو void main(). تأكد من أن الكلمة main مكتوبة بشكل صحيح. هذا الخطأ شائع جداً في الكود المولد إذا كانت الأداة غير دقيقة.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- المحتوى التعليمي -->
+        <main class="content">
+            <!-- شرح أهمية main -->
+            <section class="section">
+                <h2 class="section-title">
+                    <span>📚</span> شرح أهمية الدالة main
+                </h2>
+                
+                <div class="explain-box">
+                    <h3>🔍 لماذا main مهمة جداً؟</h3>
+                    <p>
+                        <strong>الدالة main</strong> هي نقطة البداية لأي برنامج C++. عندما تشغل البرنامج، نظام التشغيل يبحث فوراً عن دالة اسمها main ويبدأ بتنفيذ الأوامر التي بداخلها. إذا لم يجدها، لن يعمل البرنامج.
+                    </p>
+                    <div class="syntax-box">
+                        int main() {   <span class="code-comment">// ✅ صحيح</span><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;// أوامر البرنامج<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;return 0;<br>
+                        }
+                    </div>
+                </div>
+
+                <!-- الأشكال الخاطئة الشائعة -->
+                <h3 style="font-size: 1.8em; margin: 30px 0 20px;">❌ الأشكال الخاطئة الشائعة لـ main</h3>
+
+                <div class="main-variations">
+                    <div class="variation-card wrong">
+                        <strong>mian</strong><br>
+                        <span style="color: #e74c3c;">❌ خطأ: تبديل الحروف</span>
+                    </div>
+                    <div class="variation-card wrong">
+                        <strong>Mmain</strong><br>
+                        <span style="color: #e74c3c;">❌ خطأ: حرف M كبير</span>
+                    </div>
+                    <div class="variation-card wrong">
+                        <strong>ma in</strong><br>
+                        <span style="color: #e74c3c;">❌ خطأ: مسافة بين الحروف</span>
+                    </div>
+                    <div class="variation-card wrong">
+                        <strong>vodi main</strong><br>
+                        <span style="color: #e74c3c;">❌ خطأ: vodi بدلاً من void</span>
+                    </div>
+                    <div class="variation-card wrong">
+                        <strong>Main()</strong><br>
+                        <span style="color: #e74c3c;">❌ خطأ: حرف M كبير</span>
+                    </div>
+                    <div class="variation-card wrong">
+                        <strong>mian()</strong><br>
+                        <span style="color: #e74c3c;">❌ خطأ: الأكثر شيوعاً</span>
+                    </div>
+                </div>
+
+                <div class="variation-card correct" style="margin-top: 15px;">
+                    <strong>✅ main</strong> (الصحيح)
+                </div>
+
+                <!-- الكود الخاطئ -->
+                <h3 style="font-size: 1.8em; margin: 30px 0 20px;">❌ الكود الخاطئ (مع خطأ كتابة main)</h3>
+
+                <div class="error-code">
+                    <span class="code-comment">// هذا الكود به خطأ: كتابة mian بدلاً من main</span><br>
+                    #include &lt;iostream&gt;<br>
+                    using namespace std;<br>
+                    <br>
+                    int mian() {  <span class="error-highlight">// ❌ خطأ: mian بدلاً من main</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; "Hello World" &lt;&lt; endl;<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;return 0;<br>
+                    }
+                </div>
+
+                <!-- رسالة الخطأ -->
+                <div class="error-message">
+                    <strong>📢 رسالة الخطأ من المترجم:</strong><br><br>
+                    /usr/bin/ld: /usr/lib/gcc/x86_64-linux-gnu/9/../../../x86_64-linux-gnu/Scrt1.o: in function `_start':<br>
+                    (.text+0x24): undefined reference to `main'<br>
+                    collect2: error: ld returned 1 exit status<br>
+                    <br>
+                    <span class="code-comment">// المعنى: الدالة main غير موجودة (undefined reference to main)</span>
+                </div>
+
+                <!-- مثال آخر: vodi بدلاً من void -->
+                <div class="error-code">
+                    <span class="code-comment">// هذا الكود به خطأ: كتابة vodi بدلاً من void</span><br>
+                    #include &lt;iostream&gt;<br>
+                    using namespace std;<br>
+                    <br>
+                    vodi main() {  <span class="error-highlight">// ❌ خطأ: vodi بدلاً من void</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; "Hello World" &lt;&lt; endl;<br>
+                    }
+                </div>
+
+                <div class="error-message">
+                    <strong>📢 رسالة الخطأ:</strong><br><br>
+                    error: 'vodi' does not name a type<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;vodi main()<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;^~~~<br>
+                    <span class="code-comment">// المعنى: vodi ليس نوعاً معروفاً (يجب أن يكون void)</span>
+                </div>
+
+                <!-- الكود المصحح -->
+                <h3 style="font-size: 1.8em; margin: 30px 0 20px;">✅ الكود المصحح</h3>
+
+                <div class="fixed-code">
+                    <span class="code-comment">// الكود بعد التصحيح</span><br>
+                    #include &lt;iostream&gt;<br>
+                    using namespace std;<br>
+                    <br>
+                    int main() {  <span class="code-comment">// ✅ main مكتوبة بشكل صحيح</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; "Hello World" &lt;&lt; endl;<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;return 0;<br>
+                    }
+                </div>
+
+                <!-- الصيغ الصحيحة لـ main -->
+                <div class="blue-box">
+                    <h3>📦 الصيغ الصحيحة للدالة main</h3>
+                    <table style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+                        <tr style="background: #3498db; color: white;">
+                            <th style="padding: 15px; border: 1px solid #ddd;">الصيغة</th>
+                            <th style="padding: 15px; border: 1px solid #ddd;">الوصف</th>
+                            <th style="padding: 15px; border: 1px solid #ddd;">الحالة</th>
+                        </tr>
+                        <tr>
+                            <td style="padding: 15px; border: 1px solid #ddd;">int main()</td>
+                            <td style="padding: 15px; border: 1px solid #ddd;">لا تأخذ وسائط، ترجع int</td>
+                            <td style="padding: 15px; border: 1px solid #ddd; color: #27ae60;">✅ قياسي</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 15px; border: 1px solid #ddd;">int main(void)</td>
+                            <td style="padding: 15px; border: 1px solid #ddd;">نفس المعنى، void واضح</td>
+                            <td style="padding: 15px; border: 1px solid #ddd; color: #27ae60;">✅ قياسي</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 15px; border: 1px solid #ddd;">int main(int argc, char* argv[])</td>
+                            <td style="padding: 15px; border: 1px solid #ddd;">مع وسائط سطر الأوامر</td>
+                            <td style="padding: 15px; border: 1px solid #ddd; color: #27ae60;">✅ قياسي</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 15px; border: 1px solid #ddd;">void main()</td>
+                            <td style="padding: 15px; border: 1px solid #ddd;">لا ترجع قيمة (قديمة)</td>
+                            <td style="padding: 15px; border: 1px solid #ddd; color: #e74c3c;">❌ غير قياسي</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <!-- أمثلة على أخطاء كتابة main -->
+                <div class="yellow-box">
+                    <h3>🔬 أمثلة متنوعة على أخطاء كتابة main</h3>
+                    <div style="background: #2c3e50; color: white; padding: 15px; border-radius: 10px; margin: 10px 0; direction: ltr; text-align: left;">
+                        <strong>مثال 1 - mian:</strong><br>
+                        int mian() { } <span class="code-comment">// خطأ شائع جداً</span>
+                    </div>
+                    <div style="background: #2c3e50; color: white; padding: 15px; border-radius: 10px; margin: 10px 0; direction: ltr; text-align: left;">
+                        <strong>مثال 2 - Mmain:</strong><br>
+                        int Mmain() { } <span class="code-comment">// C++ حساس لحالة الأحرف</span>
+                    </div>
+                    <div style="background: #2c3e50; color: white; padding: 15px; border-radius: 10px; margin: 10px 0; direction: ltr; text-align: left;">
+                        <strong>مثال 3 - ma in:</strong><br>
+                        int ma in() { } <span class="code-comment">// مسافة غير مسموح بها</span>
+                    </div>
+                    <div style="background: #2c3e50; color: white; padding: 15px; border-radius: 10px; margin: 10px 0; direction: ltr; text-align: left;">
+                        <strong>مثال 4 - vodi main:</strong><br>
+                        vodi main() { } <span class="code-comment">// vodi بدلاً من void</span>
+                    </div>
+                </div>
+
+                <!-- نصائح لاكتشاف الخطأ -->
+                <div class="green-box">
+                    <h4>💡 نصائح لاكتشاف خطأ كتابة main</h4>
+                    <ul>
+                        <li>✅ ابحث عن سطر يبدأ بـ int main() أو void main()</li>
+                        <li>✅ تأكد من أن الكلمة main مكتوبة بشكل صحيح (ليس mian)</li>
+                        <li>✅ تأكد من أن نوع الدالة صحيح (int main أفضل من void main)</li>
+                        <li>✅ انتبه لحالة الأحرف - C++ حساسة (main != Main)</li>
+                        <li>✅ اقرأ رسالة الخطأ: "undefined reference to main" تعني أن main غير موجودة</li>
+                    </ul>
+                </div>
+
+                <!-- كيف تطلب من ChatGPT تصحيح الخطأ -->
+                <div class="prompt-card">
+                    <h4 style="color: white; margin-bottom: 15px;">🤖 كيف تطلب من ChatGPT تصحيح هذا الخطأ</h4>
+                    <p style="color: white; font-size: 1.2em;">
+                        "لدي هذا الكود C++ ولا يعمل. يظهر لي خطأ 'undefined reference to main'. ما المشكلة وكيف أصلحه؟<br><br>
+                        #include &lt;iostream&gt;<br>
+                        using namespace std;<br>
+                        int mian() {<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;cout << "Hello";<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;return 0;<br>
+                        }"
+                    </p>
+                </div>
+
+                <!-- أخطاء شائعة أخرى -->
+                <div class="red-box">
+                    <h4>⚠️ أخطاء شائعة أخرى متعلقة بـ main</h4>
+                    <p>
+                        <strong>❌ نسيان كتابة main نهائياً:</strong> سيظهر خطأ undefined reference to main<br>
+                        <strong>❌ كتابة أكثر من دالة main:</strong> multiple definition of main<br>
+                        <strong>❌ وضع فاصلة منقوطة بعد main:</strong> int main(); { } (الدالة منتهية قبل الأقواس)<br>
+                        <strong>❌ نسيان الأقواس { }:</strong> int main() (بدون أقواس)
+                    </p>
+                </div>
+
+                <!-- تدريب -->
+                <div class="teal-box">
+                    <h4>📝 تدريب: اكتشف الخطأ</h4>
+                    <p>
+                        <strong>الكود التالي به خطأ. ما هو؟</strong><br><br>
+                        #include &lt;iostream&gt;<br>
+                        using namespace std;<br>
+                        int Mmain() {<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;cout << "مرحباً";<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;return 0;<br>
+                        }
+                    </p>
+                    <p style="margin-top: 15px;">
+                        <strong>الحل:</strong> Mmain بدلاً من main (حرف M كبير)
+                    </p>
+                </div>
+            </section>
+
+            <!-- نشاط الطالب -->
+            <section class="activity">
+                <h3>✍️ نشاط تطبيقي</h3>
+                <p style="font-size: 1.4em; margin-bottom: 20px;">📌 الكود التالي به خطأ. ما هو الخطأ؟</p>
+                
+                <div style="background: #2c3e50; color: white; padding: 20px; border-radius: 10px; margin-bottom: 30px; direction: ltr; text-align: left;">
+                    #include &lt;iostream&gt;<br>
+                    vodi main() {<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;cout << "Hello";<br>
+                    }
+                </div>
+                
+                <div class="options" id="q1Options">
+                    <div class="option" onclick="selectOption(this, 'q1', 'a')">
+                        <div class="option-letter">أ</div>
+                        <div>خطأ في كتابة include</div>
+                    </div>
+                    <div class="option" onclick="selectOption(this, 'q1', 'b')">
+                        <div class="option-letter">ب</div>
+                        <div>خطأ في كتابة main (vodi بدلاً من void)</div>
+                    </div>
+                    <div class="option" onclick="selectOption(this, 'q1', 'c')">
+                        <div class="option-letter">ج</div>
+                        <div>نسيان الأقواس</div>
+                    </div>
+                    <div class="option" onclick="selectOption(this, 'q1', 'd')">
+                        <div class="option-letter">د</div>
+                        <div>عدم وجود مكتبة</div>
+                    </div>
+                </div>
+                
+                <button class="activity-btn" onclick="checkActivity()" id="activityBtn">تحقق</button>
+                
+                <div class="feedback" id="feedback">
+                    <strong>✅ أحسنت! الدقة في كتابة الكلمات المفتاحية مهمة</strong><br>
+                    الكود الصحيح: int main() أو void main() (مع كتابة void بشكل صحيح)
+                </div>
+            </section>
+
+            <!-- التفاعل مع الذكاء الاصطناعي -->
+            <section class="section">
+                <h2 class="section-title">🤖 التفاعل مع الذكاء الاصطناعي</h2>
+                <p style="font-size: 1.3em; margin-bottom: 20px;">
+                    جرب هذه الطلبات مع ChatGPT:
+                </p>
+                <div style="background: #2c3e50; color: white; padding: 25px; border-radius: 15px; margin: 20px 0; font-size: 1.2em;">
+                    1️⃣ "ما الفرق بين int main() و void main() في C++؟"
+                </div>
+                <div style="background: #2c3e50; color: white; padding: 25px; border-radius: 15px; margin: 20px 0; font-size: 1.2em;">
+                    2️⃣ "لماذا يظهر لي خطأ 'undefined reference to main' في برنامجي؟"
+                </div>
+                <div style="background: #2c3e50; color: white; padding: 25px; border-radius: 15px; margin: 20px 0; font-size: 1.2em;">
+                    3️⃣ "هل يمكن أن يكون للبرنامج أكثر من دالة main؟"
+                </div>
+            </section>
+        </main>
+
+        <div class="navigation">
+            <button class="nav-btn" onclick="goToPrevious()">◀ السابق</button>
+            <button class="nav-btn" onclick="window.location.href='index.html'">🏠 الرئيسية</button>
+            <button class="nav-btn" id="nextBtn" onclick="goToNext()">التالي ▶</button>
+        </div>
+
+        <footer class="footer">
+            <p>حقوق النشر محفوظة للدكتور سعودي صالح أستاذ تكنولوجيا التعليم المساعد.</p>
+        </footer>
+    </div>
+
+    <script>
+        function seekToAudio(seconds) {
+            alert('يرجى الضغط على زر التشغيل داخل مشغل جوجل أعلاه للاستماع إلى الشرح.');
+        }
+
+        let selectedAnswer = '';
+        let activityCompleted = false;
+
+        function selectOption(element, questionId, value) {
+            document.querySelectorAll(`#${questionId}Options .option`).forEach(opt => opt.classList.remove('selected'));
+            element.classList.add('selected');
+            selectedAnswer = value;
+        }
+
+        function checkActivity() {
+            let feedback = document.getElementById('feedback');
+            let nextBtn = document.getElementById('nextBtn');
+            
+            if (!selectedAnswer) {
+                alert('اختر إجابة أولاً');
+                return;
+            }
+
+            if (selectedAnswer === 'b') {
+                feedback.style.display = 'block';
+                document.getElementById('activityBtn').disabled = true;
+                activityCompleted = true;
+
+                if (typeof(Storage) !== "undefined") {
+                    let progress = JSON.parse(localStorage.getItem('narrative_env_progress')) || { completedSkills: [], lastSkill: 0 };
+                    if (!progress.completedSkills.includes(28)) {
+                        progress.completedSkills.push(28);
+                        progress.lastSkill = 28;
+                        localStorage.setItem('narrative_env_progress', JSON.stringify(progress));
+                    }
+                }
+            } else {
+                alert('إجابة خاطئة، حاول مرة أخرى');
+            }
+        }
+
+        function goToPrevious() {
+            window.location.href = 's27.html';
+        }
+
+        function goToNext() {
+            window.location.href = 's29.html';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>البيئة البصرية - المجموعة التجريبية الثانية</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- الهيدر الرئيسي -->
+        <header class="main-header">
+            <h1 class="main-title">?? البيئة البصرية</h1>
+            <p class="main-subtitle">المجموعة التجريبية الثانية - التعلم بالفيديو والرسوم البيانية</p>
+            <div class="badge-container">
+                <span class="badge">?? 36 مهارة</span>
+                <span class="badge blue">?? أهداف معرفية ومهارية</span>
+                <span class="badge green">? تقدم ذاتي</span>
+            </div>
+        </header>
+
+        <!-- المحتوى الرئيسي -->
+        <main class="content">
+            <!-- بطاقة تعريف البيئة -->
+            <div class="info-card">
+                <h2 class="info-title">
+                    <span>??</span>
+                    خصائص البيئة البصرية
+                </h2>
+                <p class="info-text">
+                    هذه البيئة تعتمد على النمط البصري في تقديم المحتوى، حيث يتم شرح المفاهيم من خلال:
+                </p>
+                <ul class="info-list">
+                    <li>?? فيديوهات تعليمية عالية الجودة (مشغل Google Drive)</li>
+                    <li>?? رسوم بيانية ومخططات تفاعلية (Flowcharts)</li>
+                    <li>??? صور توضيحية وتمثيلات بصرية للمفاهيم</li>
+                    <li>?? ألوان وأيقونات لتسهيل الفهم</li>
+                    <li>? أنشطة تفاعلية بعد كل مهارة</li>
+                    <li>? تعزيز فوري للإجابات الصحيحة</li>
+                </ul>
+            </div>
+
+            <!-- إحصائيات سريعة -->
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-number" id="completedCount">0</div>
+                    <div class="stat-label">مهارات مكتملة</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="totalCount">36</div>
+                    <div class="stat-label">إجمالي المهارات</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="progressPercent">0%</div>
+                    <div class="stat-label">نسبة الإنجاز</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="remainingCount">36</div>
+                    <div class="stat-label">متبقي</div>
+                </div>
+            </div>
+
+            <!-- شريط التقدم الكلي -->
+            <div class="overall-progress">
+                <h3 class="progress-title">
+                    <span>??</span>
+                    تقدمك في المهارات
+                </h3>
+                <div class="progress-bar-container">
+                    <div class="progress-bar-fill" id="overallProgressBar" style="width: 0%;">0%</div>
+                </div>
+                <div class="progress-stats">
+                    <span>المهارات المكتملة: <span id="overallCompleted">0</span>/36</span>
+                    <span>آخر مهارة تمت: <span id="lastSkill">-</span></span>
+                </div>
+            </div>
+
+            <!-- أقسام المهارات -->
+            <h2 class="section-title">?? المهارات الأساسية</h2>
+            <div class="skills-grid" id="basicSkills"></div>
+
+            <h2 class="section-title">?? مهارات الصياغة والتوليد</h2>
+            <div class="skills-grid" id="generationSkills"></div>
+
+            <h2 class="section-title">?? مهارات التقييم والتحليل</h2>
+            <div class="skills-grid" id="analysisSkills"></div>
+
+            <h2 class="section-title">? مهارات التعديل والتحسين</h2>
+            <div class="skills-grid" id="improvementSkills"></div>
+
+            <!-- تعليمات الاستخدام -->
+            <div class="instructions">
+                <h3>
+                    <span>??</span>
+                    تعليمات الاستخدام
+                </h3>
+                <ol>
+                    <li>المهارات مرتبة ترتيباً تسلسلياً من 1 إلى 36</li>
+                    <li>يجب إكمال كل مهارة بالكامل (مشاهدة الفيديو وحل النشاط) لفتح المهارة التالية</li>
+                    <li>بعد إكمال النشاط بنجاح، يظهر زر "التالي" للانتقال للمهارة التالية</li>
+                    <li>يمكنك العودة للصفحة الرئيسية في أي وقت من خلال زر "?? الرئيسية"</li>
+                    <li>يتم حفظ تقدمك تلقائياً في المتصفح (يمكنك متابعة التعلم لاحقاً)</li>
+                </ol>
+            </div>
+
+            <!-- زر البدء -->
+            <div class="start-btn-container">
+                <button class="start-btn" onclick="startLearning()">
+                    ?? ابدأ التعلم من المهارة الأولى
+                </button>
+            </div>
+
+            <!-- زر إعادة التعيين (يظهر للمشرف) -->
+            <div style="text-align: center; margin: 20px 0;">
+                <button class="reset-btn" onclick="resetProgress()">
+                    ?? إعادة تعيين التقدم (للمشرف)
+                </button>
+            </div>
+        </main>
+
+        <!-- الفوتر -->
+        <footer class="footer">
+            <p>© 2024 البحث العلمي - فعالية نمطي تقديم المحتوى (السردي/البصري)</p>
+            <p style="margin-top: 10px; font-size: 0.9em;">البيئة البصرية - المجموعة التجريبية الثانية | 36 مهارة تفاعلية</p>
+        </footer>
+    </div>
+
+    <!-- ملفات JavaScript -->
+    <script src="js/skills.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,1000 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المهارة 36: إعادة اختبار الكود المُصحح - شرح بالفيديو</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #333;
+            line-height: 1.8;
+            min-height: 100vh;
+            padding: 30px;
+            direction: rtl;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+            overflow: hidden;
+            animation: slideIn 1s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .progress-header {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            padding: 25px;
+            color: white;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .badge {
+            background: #e74c3c;
+            padding: 10px 25px;
+            border-radius: 40px;
+            font-weight: bold;
+            animation: pulse 2s infinite;
+            box-shadow: 0 0 20px rgba(231,76,60,0.5);
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .progress-bar {
+            height: 30px;
+            background: #2c3e50;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 3px solid #3498db;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 100%;
+            background: linear-gradient(90deg, #27ae60, #2ecc71);
+            transition: width 0.5s ease;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 10px;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .progress-fill::after {
+            content: "36/36";
+            color: white;
+            font-weight: bold;
+            position: absolute;
+            left: 5px;
+            top: 5px;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            padding: 40px;
+            text-align: center;
+            border-bottom: 5px solid #3498db;
+        }
+
+        .page-title {
+            font-size: 3em;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .page-title span {
+            background: #3498db;
+            color: white;
+            padding: 8px 25px;
+            border-radius: 40px;
+            font-size: 0.4em;
+            margin-right: 15px;
+            display: inline-block;
+        }
+
+        .objective {
+            background: white;
+            padding: 25px 40px;
+            border-radius: 60px;
+            display: inline-block;
+            border: 4px solid #3498db;
+            max-width: 900px;
+            margin: 0 auto;
+            box-shadow: 0 10px 30px rgba(52,152,219,0.3);
+        }
+
+        .objective h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .objective p {
+            font-size: 1.5em;
+            color: #34495e;
+            font-weight: bold;
+        }
+
+        /* قسم الفيديو - مشغل واحد كبير */
+        .video-player-section {
+            background: linear-gradient(135deg, #f5f7fa, #e4e8eb);
+            padding: 40px;
+            margin: 30px;
+            border-radius: 25px;
+            border: 4px solid #3498db;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .video-title {
+            font-size: 2em;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            background: white;
+            padding: 15px;
+            border-radius: 60px;
+        }
+
+        .drive-player {
+            background: #2c3e50;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .drive-iframe {
+            width: 100%;
+            height: 400px;
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .timestamp {
+            color: #3498db;
+            font-weight: bold;
+            margin-left: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+            padding: 5px 15px;
+            background: #f0f7ff;
+            border-radius: 30px;
+            border: 2px solid #3498db;
+        }
+
+        .timestamp:hover {
+            color: #e74c3c;
+            background: #ffe6e6;
+            border-color: #e74c3c;
+            transform: translateX(-5px);
+        }
+
+        .transcript-box {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            margin: 30px 0;
+            border: 3px solid #3498db;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .transcript-title {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #e8f4fc;
+            padding: 15px;
+            border-radius: 10px;
+            position: sticky;
+            top: 0;
+            background: white;
+            z-index: 10;
+        }
+
+        .transcript-text {
+            line-height: 2.2;
+            color: #34495e;
+            font-size: 1.1em;
+        }
+
+        .transcript-text p {
+            margin-bottom: 25px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-right: 5px solid #3498db;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            background: #f8f9fa;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            border-right: 10px solid #3498db;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.05);
+        }
+
+        .section-title {
+            font-size: 2.2em;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: white;
+            padding: 15px 30px;
+            border-radius: 60px;
+            display: inline-block;
+        }
+
+        .code-block {
+            background: #2c3e50;
+            color: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            font-family: 'Courier New', monospace;
+            direction: ltr;
+            text-align: left;
+            margin: 25px 0;
+            overflow-x: auto;
+            border-left: 8px solid #3498db;
+            font-size: 1.2em;
+        }
+
+        .code-comment {
+            color: #27ae60;
+            font-style: italic;
+        }
+
+        .activity {
+            background: linear-gradient(135deg, #e8f4fc, #d6eaf8);
+            border: 4px solid #3498db;
+            border-radius: 20px;
+            padding: 40px;
+            margin: 40px 0;
+        }
+
+        .activity h3 {
+            font-size: 2em;
+            margin-bottom: 25px;
+            color: #2c3e50;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .option {
+            background: white;
+            border: 4px solid #ddd;
+            border-radius: 15px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 1.2em;
+        }
+
+        .option:hover {
+            border-color: #3498db;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(52,152,219,0.3);
+        }
+
+        .option.selected {
+            border-color: #27ae60;
+            background: #d5f4e6;
+        }
+
+        .option-letter {
+            width: 45px;
+            height: 45px;
+            background: #2c3e50;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.3em;
+        }
+
+        .test-cards {
+            display: flex;
+            gap: 30px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .test-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            min-width: 200px;
+            flex: 1;
+            transition: all 0.3s ease;
+        }
+
+        .test-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .test-card.success {
+            border-top: 5px solid #27ae60;
+        }
+
+        .test-card.warning {
+            border-top: 5px solid #e67e22;
+        }
+
+        .test-card.danger {
+            border-top: 5px solid #e74c3c;
+        }
+
+        .test-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .test-equation {
+            font-size: 1.5em;
+            margin: 15px 0;
+            padding: 10px;
+            background: #f0f7ff;
+            border-radius: 10px;
+        }
+
+        .test-result {
+            font-size: 1.3em;
+            margin: 15px 0;
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        .test-result.success {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .test-result.danger {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .code-example {
+            background: #2c3e50;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            direction: ltr;
+            text-align: left;
+        }
+
+        .congratulations {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            color: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            margin: 30px 0;
+            border: 5px solid #f1c40f;
+        }
+
+        .congratulations h2 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        .congratulations p {
+            font-size: 1.3em;
+            margin-bottom: 30px;
+        }
+
+        .stats-box {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            background: white;
+            color: #2c3e50;
+            padding: 20px 30px;
+            border-radius: 15px;
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+
+        .fill-input {
+            width: 100%;
+            padding: 20px;
+            border: 4px solid #3498db;
+            border-radius: 15px;
+            font-size: 1.2em;
+            margin: 20px 0;
+            font-family: inherit;
+        }
+
+        .activity-btn {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            border: none;
+            padding: 20px 50px;
+            border-radius: 60px;
+            font-size: 1.4em;
+            cursor: pointer;
+            margin: 20px 0;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .activity-btn:hover:not(:disabled) {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(52,152,219,0.5);
+        }
+
+        .activity-btn:disabled {
+            background: #95a5a6;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .feedback {
+            background: linear-gradient(135deg, #d5f4e6, #a3e4d7);
+            border: 5px solid #27ae60;
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px 0;
+            font-size: 1.5em;
+            text-align: center;
+            display: none;
+            font-weight: bold;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            padding: 40px;
+            background: #f8f9fa;
+            border-top: 4px solid #2c3e50;
+        }
+
+        .nav-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            border-radius: 60px;
+            font-size: 1.3em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover:not(:disabled) {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(52,152,219,0.5);
+        }
+
+        .nav-btn:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+        }
+
+        .footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            font-size: 1.1em;
+        }
+
+        .explain-box {
+            background: #e8f4fc;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .explain-box h3 {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+
+        .explain-box p {
+            font-size: 1.2em;
+            line-height: 2;
+        }
+
+        .blue-box {
+            background: #f0f7ff;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .blue-box h3 {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+
+        .blue-box ul {
+            font-size: 1.2em;
+            line-height: 2.5;
+            padding-right: 40px;
+        }
+
+        .yellow-box {
+            background: #fff3cd;
+            border: 4px solid #ffc107;
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+
+        .yellow-box h3 {
+            color: #856404;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+        }
+
+        .yellow-box p {
+            font-size: 1.2em;
+            line-height: 2;
+            color: #856404;
+        }
+
+        .green-box {
+            background: #d4edda;
+            border: 4px solid #28a745;
+            border-radius: 20px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+
+        .green-box h4 {
+            color: #155724;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .green-box ul {
+            color: #155724;
+            font-size: 1.2em;
+            line-height: 2;
+            padding-right: 30px;
+        }
+
+        .red-box {
+            background: #f8d7da;
+            border: 4px solid #dc3545;
+            border-radius: 20px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+
+        .red-box h4 {
+            color: #721c24;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .red-box p {
+            color: #721c24;
+            font-size: 1.2em;
+            line-height: 2;
+        }
+
+        .teal-box {
+            background: #d1ecf1;
+            border: 4px solid #17a2b8;
+            border-radius: 20px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+
+        .teal-box h4 {
+            color: #0c5460;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .teal-box p {
+            color: #0c5460;
+            font-size: 1.2em;
+            line-height: 2;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="progress-header">
+            <div class="progress-info">
+                <div>
+                    <span class="badge">المهارة 36 من 36</span>
+                    <span style="margin-right: 15px;">??? البيئة البصرية</span>
+                </div>
+                <div>
+                    <span id="progressPercent">100%</span>
+                </div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill">36/36</div>
+            </div>
+        </div>
+
+        <header class="page-header">
+            <h1 class="page-title">
+                إعادة اختبار الكود المُصحح بمدخلات مختلفة
+                <span>المهارة 36</span>
+            </h1>
+            <div class="objective">
+                <h3>?? الهدف التعليمي</h3>
+                <p>أن يعيد الطالب اختبار الكود المُصحح بمدخلات مختلفة (صحيحة وشاذة) للتحقق من خلوه من الأخطاء</p>
+            </div>
+        </header>
+
+        <!-- قسم الفيديو - مشغل واحد كبير -->
+        <div class="video-player-section">
+            <h2 class="video-title">
+                <span>??</span> شاهد الفيديو التعليمي
+                <span>??</span>
+            </h2>
+
+            <!-- مشغل Google Drive فقط -->
+            <div class="drive-player">
+                <iframe 
+                    src="https://drive.google.com/file/d/1tjn-3Sbse7w5nI5G02tJN0sl8RtrunWh/preview" 
+                    class="drive-iframe"
+                    allow="autoplay"
+                    allowfullscreen>
+                </iframe>
+                <p style="margin-top: 15px; color: white; text-align: center;">
+                    ??? استخدم أزرار التحكم داخل المشغل
+                </p>
+            </div>
+
+            <!-- النص المكتوب -->
+            <div class="transcript-box">
+                <div class="transcript-title">
+                    <span>??</span> ملخص الفيديو
+                </div>
+                <div class="transcript-text">
+                    <p>
+                        <span class="timestamp">00:00 ??</span>
+                        <strong>أهمية إعادة الاختبار</strong><br><br>
+                        بعد أن تصحح الخطأ، مهمتك لم تنتهِ بعد. يجب أن تختبر الكود مرة أخرى، ولكن ليس فقط بالمدخلات العادية.
+                    </p>
+
+                    <p>
+                        <span class="timestamp">00:20 ??</span>
+                        <strong>اختبار الحالات الحدودية</strong><br><br>
+                        - مدخلات صحيحة: اختبر البرنامج بمدخلات طبيعية<br>
+                        - مدخلات شاذة: اختبره بمدخلات قد تسبب مشاكل (أرقام سالبة، صفر)
+                    </p>
+
+                    <p>
+                        <span class="timestamp">00:40 ??</span>
+                        <strong>الهدف</strong><br><br>
+                        التأكد من أن الكود أصبح قوياً ولا يتعطل بسهولة. المبرمج المحترف يختبر الحالات التي قد تكسر الكود.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- المحتوى التعليمي -->
+        <main class="content">
+            <section class="section">
+                <h2 class="section-title">
+                    <span>??</span> شرح أهمية إعادة الاختبار
+                </h2>
+                
+                <div class="explain-box">
+                    <h3>?? لماذا نعيد اختبار الكود بعد التصحيح؟</h3>
+                    <p>
+                        <strong>اختبار الكود</strong> هو عملية التحقق من أن الكود يعمل بشكل صحيح في جميع الحالات. بعد تصحيح خطأ معين، قد:
+                    </p>
+                    <ul style="margin-top: 15px; line-height: 2.5;">
+                        <li>تظهر أخطاء جديدة لم تكن ظاهرة من قبل</li>
+                        <li>يكون الحل غير كامل ولا يعالج جميع الحالات</li>
+                        <li>نحتاج للتأكد أن الكود لا يتعطل في الحالات الحدودية</li>
+                    </ul>
+                </div>
+
+                <!-- مثال على كود قسمة -->
+                <h3 style="font-size: 1.8em; margin: 30px 0 20px;">?? مثال: برنامج القسمة</h3>
+
+                <div class="code-example">
+                    <span class="code-comment">// برنامج يقسم رقمين (بعد التصحيح)</span><br>
+                    #include &lt;iostream&gt;<br>
+                    using namespace std;<br>
+                    <br>
+                    int main() {<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;double a, b;<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; "أدخل رقمين: ";<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;cin &gt;&gt; a &gt;&gt; b;<br>
+                    <br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;if (b != 0) {<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;double result = a / b;<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; "النتيجة = " &lt;&lt; result &lt;&lt; endl;<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;} else {<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; "خطأ: لا يمكن القسمة على صفر" &lt;&lt; endl;<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;}<br>
+                    <br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;return 0;<br>
+                    }
+                </div>
+
+                <!-- بطاقات الاختبار -->
+                <h3 style="font-size: 1.8em; margin: 30px 0 20px;">?? حالات اختبار يجب تجربتها</h3>
+
+                <div class="test-cards">
+                    <div class="test-card success">
+                        <div class="test-icon">?</div>
+                        <h4>اختبار 1</h4>
+                        <div class="test-equation">10 ÷ 2 = 5</div>
+                        <div class="test-result success">? البرنامج يعمل</div>
+                    </div>
+                    <div class="test-card success">
+                        <div class="test-icon">?</div>
+                        <h4>اختبار 2</h4>
+                        <div class="test-equation">10 ÷ (-2) = -5</div>
+                        <div class="test-result success">? النتيجة -5</div>
+                    </div>
+                    <div class="test-card danger">
+                        <div class="test-icon">?</div>
+                        <h4>اختبار 3</h4>
+                        <div class="test-equation">10 ÷ 0</div>
+                        <div class="test-result danger">? خطأ: رسالة تحذير</div>
+                    </div>
+                </div>
+
+                <div class="test-cards">
+                    <div class="test-card success">
+                        <div class="test-icon">?</div>
+                        <h4>اختبار 4</h4>
+                        <div class="test-equation">0 ÷ 5 = 0</div>
+                        <div class="test-result success">? النتيجة 0</div>
+                    </div>
+                    <div class="test-card danger">
+                        <div class="test-icon">??</div>
+                        <h4>اختبار 5</h4>
+                        <div class="test-equation">0 ÷ 0</div>
+                        <div class="test-result danger">? رسالة خطأ (b=0)</div>
+                    </div>
+                    <div class="test-card success">
+                        <div class="test-icon">?</div>
+                        <h4>اختبار 6</h4>
+                        <div class="test-equation">5.5 ÷ 2.2 = 2.5</div>
+                        <div class="test-result success">? النتيجة 2.5</div>
+                    </div>
+                </div>
+
+                <!-- أنواع الاختبارات -->
+                <div class="blue-box">
+                    <h3>?? أنواع الاختبارات</h3>
+                    <table style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+                        <tr style="background: #3498db; color: white;">
+                            <th style="padding: 15px; border: 1px solid #ddd;">نوع الاختبار</th>
+                            <th style="padding: 15px; border: 1px solid #ddd;">الوصف</th>
+                            <th style="padding: 15px; border: 1px solid #ddd;">أمثلة</th>
+                        </tr>
+                        <tr>
+                            <td style="padding: 15px; border: 1px solid #ddd;">اختبار طبيعي</td>
+                            <td style="padding: 15px; border: 1px solid #ddd;">مدخلات متوقعة طبيعية</td>
+                            <td style="padding: 15px; border: 1px solid #ddd;">أرقام موجبة</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 15px; border: 1px solid #ddd;">اختبار حدي</td>
+                            <td style="padding: 15px; border: 1px solid #ddd;">حالات على حدود المعطيات</td>
+                            <td style="padding: 15px; border: 1px solid #ddd;">صفر، أرقام سالبة</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 15px; border: 1px solid #ddd;">اختبار شاذ</td>
+                            <td style="padding: 15px; border: 1px solid #ddd;">مدخلات غير متوقعة</td>
+                            <td style="padding: 15px; border: 1px solid #ddd;">حروف، رموز</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <!-- استراتيجية الاختبار -->
+                <div class="yellow-box">
+                    <h3>?? استراتيجية اختبار شاملة</h3>
+                    <ol style="line-height: 2.5; padding-right: 30px;">
+                        <li><strong>اختر مجموعة متنوعة من المدخلات:</strong> موجبة، سالبة، صفر</li>
+                        <li><strong>اختبر الحالات الحدودية:</strong> أول عنصر، آخر عنصر، خارج النطاق</li>
+                        <li><strong>اختبر مدخلات خاطئة:</strong> حروف بدلاً من أرقام</li>
+                        <li><strong>سجل النتائج:</strong> قارنها بالنتائج المتوقعة</li>
+                    </ol>
+                </div>
+
+                <div class="green-box">
+                    <h4>?? نصائح للاختبار الفعال</h4>
+                    <ul>
+                        <li>? لا تختبر مرة واحدة فقط - اختبر عدة مرات بمدخلات مختلفة</li>
+                        <li>? فكر كأنك مستخدم عادي - ماذا سيدخل المستخدم العادي؟</li>
+                        <li>? فكر كأنك مخرب - ماذا سيدخل مستخدم يحاول كسر البرنامج؟</li>
+                        <li>? اختبر الحالات النادرة - حتى لو كانت احتمال حدوثها ضعيفاً</li>
+                    </ul>
+                </div>
+
+                <div class="red-box">
+                    <h4>?? أخطاء شائعة في الاختبار</h4>
+                    <p>
+                        <strong>? اختبار حالة واحدة فقط:</strong> البرنامج قد يعمل مع 2 و 3 لكنه يفشل مع 0<br>
+                        <strong>? تجاهل الحالات الحدودية:</strong> مثل القسمة على صفر<br>
+                        <strong>? عدم اختبار المدخلات الخاطئة:</strong> المستخدم قد يدخل حروفاً
+                    </p>
+                </div>
+            </section>
+
+            <!-- نشاط الطالب -->
+            <section class="activity">
+                <h3>?? نشاط تطبيقي</h3>
+                <p style="font-size: 1.4em; margin-bottom: 20px;">? كم اختباراً يجب أن تجري للتأكد من سلامة كود القسمة؟</p>
+                
+                <!-- بطاقات الاختبار -->
+                <div class="test-cards" style="margin-bottom: 30px;">
+                    <div class="test-card success" style="min-width: 150px;">
+                        <div class="test-equation">10 ÷ 2 = 5</div>
+                        <div class="test-result success">?</div>
+                    </div>
+                    <div class="test-card success" style="min-width: 150px;">
+                        <div class="test-equation">10 ÷ (-2) = -5</div>
+                        <div class="test-result success">?</div>
+                    </div>
+                    <div class="test-card danger" style="min-width: 150px;">
+                        <div class="test-equation">10 ÷ 0 = خطأ</div>
+                        <div class="test-result danger">?</div>
+                    </div>
+                </div>
+
+                <!-- خيارات -->
+                <div class="options" id="q1Options">
+                    <div class="option" onclick="selectOption(this, 'q1', 'a')">
+                        <div class="option-letter">أ</div>
+                        <div>اختبار واحد فقط</div>
+                    </div>
+                    <div class="option" onclick="selectOption(this, 'q1', 'b')">
+                        <div class="option-letter">ب</div>
+                        <div>اختبارين</div>
+                    </div>
+                    <div class="option" onclick="selectOption(this, 'q1', 'c')">
+                        <div class="option-letter">ج</div>
+                        <div>اختبارات متعددة تشمل الحالات الشاذة</div>
+                    </div>
+                    <div class="option" onclick="selectOption(this, 'q1', 'd')">
+                        <div class="option-letter">د</div>
+                        <div>لا يحتاج اختبار</div>
+                    </div>
+                </div>
+                
+                <button class="activity-btn" onclick="checkActivity()" id="activityBtn">تحقق</button>
+                
+                <div class="feedback" id="feedback">
+                    <strong>? تهانينا! لقد أكملت جميع المهارات بنجاح</strong><br>
+                    الاختبارات المتعددة التي تشمل الحالات الشاذة ضرورية للتأكد من سلامة البرنامج.
+                </div>
+            </section>
+
+            <!-- قسم التخرج -->
+            <section class="congratulations">
+                <h2>?? تهانينا! ??</h2>
+                <p>لقد أكملت بنجاح جميع مهارات استخدام أدوات الذكاء الاصطناعي لكتابة أكواد C++</p>
+                <div class="stats-box">
+                    <div class="stat-item">?? 36 مهارة</div>
+                    <div class="stat-item">? إنجاز 100%</div>
+                    <div class="stat-item">?? جاهز للاحتراف</div>
+                </div>
+                <p style="font-size: 1.2em;">أنت الآن مستعد لاستخدام أدوات الذكاء الاصطناعي باحترافية في كتابة وتصحيح وتحسين أكواد C++</p>
+            </section>
+
+            <!-- روابط العودة -->
+            <section class="section" style="text-align: center;">
+                <button class="activity-btn" onclick="window.location.href='index.html'" style="background: #e67e22;">
+                    ?? العودة للصفحة الرئيسية
+                </button>
+                <button class="activity-btn" onclick="window.location.href='v01.html'" style="background: #27ae60;">
+                    ?? بدء الرحلة من جديد
+                </button>
+            </section>
+        </main>
+
+        <div class="navigation">
+            <button class="nav-btn" onclick="window.location.href='v35.html'">السابق</button>
+            <button class="nav-btn" onclick="window.location.href='index.html'">الرئيسية</button>
+            <button class="nav-btn" id="nextBtn" disabled>التالي</button>
+        </div>
+
+        <footer class="footer">
+            <p>حقوق النشر محفوظة للدكتور سعودي صالح أستاذ تكنولوجيا التعليم المساعد.</p>
+            <p style="margin-top: 10px; font-size: 0.9em;">? تم إنجاز جميع المهارات بنجاح ?</p>
+        </footer>
+    </div>
+
+    <script>
+        let selectedAnswer = '';
+        let activityCompleted = false;
+
+        function selectOption(element, questionId, value) {
+            document.querySelectorAll(`#${questionId}Options .option`).forEach(opt => opt.classList.remove('selected'));
+            element.classList.add('selected');
+            selectedAnswer = value;
+        }
+
+        function checkActivity() {
+            let feedback = document.getElementById('feedback');
+            let nextBtn = document.getElementById('nextBtn');
+            
+            if (!selectedAnswer) {
+                alert('اختر إجابة أولاً');
+                return;
+            }
+
+            if (selectedAnswer === 'c') {
+                feedback.style.display = 'block';
+                document.getElementById('activityBtn').disabled = true;
+                // في الصفحة الأخيرة، التالي معطل دائماً
+                activityCompleted = true;
+            } else {
+                alert('إجابة خاطئة، يجب اختبار الكود بمدخلات متعددة تشمل الحالات الشاذة');
+            }
+        }
+    </script>
+</body>
+</html>

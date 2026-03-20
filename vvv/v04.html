@@ -1,0 +1,1031 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المهارة 4: أنواع البيانات - شرح بالفيديو</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #333;
+            line-height: 1.8;
+            min-height: 100vh;
+            padding: 30px;
+            direction: rtl;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+            overflow: hidden;
+            animation: slideIn 1s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .progress-header {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            padding: 25px;
+            color: white;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .badge {
+            background: #e74c3c;
+            padding: 10px 25px;
+            border-radius: 40px;
+            font-weight: bold;
+            animation: pulse 2s infinite;
+            box-shadow: 0 0 20px rgba(231,76,60,0.5);
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .progress-bar {
+            height: 30px;
+            background: #2c3e50;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 3px solid #3498db;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 11.12%;
+            background: linear-gradient(90deg, #27ae60, #2ecc71);
+            transition: width 0.5s ease;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 10px;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .progress-fill::after {
+            content: "4/36";
+            color: white;
+            font-weight: bold;
+            position: absolute;
+            left: 5px;
+            top: 5px;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            padding: 40px;
+            text-align: center;
+            border-bottom: 5px solid #3498db;
+        }
+
+        .page-title {
+            font-size: 3em;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .page-title span {
+            background: #3498db;
+            color: white;
+            padding: 8px 25px;
+            border-radius: 40px;
+            font-size: 0.4em;
+            margin-right: 15px;
+            display: inline-block;
+        }
+
+        .objective {
+            background: white;
+            padding: 25px 40px;
+            border-radius: 60px;
+            display: inline-block;
+            border: 4px solid #3498db;
+            max-width: 900px;
+            margin: 0 auto;
+            box-shadow: 0 10px 30px rgba(52,152,219,0.3);
+        }
+
+        .objective h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .objective p {
+            font-size: 1.5em;
+            color: #34495e;
+            font-weight: bold;
+        }
+
+        /* قسم الفيديو - مشغل واحد كبير */
+        .video-player-section {
+            background: linear-gradient(135deg, #f5f7fa, #e4e8eb);
+            padding: 40px;
+            margin: 30px;
+            border-radius: 25px;
+            border: 4px solid #3498db;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .video-title {
+            font-size: 2em;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            background: white;
+            padding: 15px;
+            border-radius: 60px;
+        }
+
+        .drive-player {
+            background: #2c3e50;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .drive-iframe {
+            width: 100%;
+            height: 400px;
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .timestamp {
+            color: #3498db;
+            font-weight: bold;
+            margin-left: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+            padding: 5px 15px;
+            background: #f0f7ff;
+            border-radius: 30px;
+            border: 2px solid #3498db;
+        }
+
+        .timestamp:hover {
+            color: #e74c3c;
+            background: #ffe6e6;
+            border-color: #e74c3c;
+            transform: translateX(-5px);
+        }
+
+        .transcript-box {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            margin: 30px 0;
+            border: 3px solid #3498db;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .transcript-title {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #e8f4fc;
+            padding: 15px;
+            border-radius: 10px;
+            position: sticky;
+            top: 0;
+            background: white;
+            z-index: 10;
+        }
+
+        .transcript-text {
+            line-height: 2.2;
+            color: #34495e;
+            font-size: 1.1em;
+        }
+
+        .transcript-text p {
+            margin-bottom: 25px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-right: 5px solid #3498db;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            background: #f8f9fa;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            border-right: 10px solid #3498db;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.05);
+        }
+
+        .section-title {
+            font-size: 2.2em;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: white;
+            padding: 15px 30px;
+            border-radius: 60px;
+            display: inline-block;
+        }
+
+        .code-block {
+            background: #2c3e50;
+            color: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            font-family: 'Courier New', monospace;
+            direction: ltr;
+            text-align: left;
+            margin: 25px 0;
+            overflow-x: auto;
+            border-left: 8px solid #3498db;
+            font-size: 1.2em;
+        }
+
+        .code-comment {
+            color: #27ae60;
+            font-style: italic;
+        }
+
+        .activity {
+            background: linear-gradient(135deg, #e8f4fc, #d6eaf8);
+            border: 4px solid #3498db;
+            border-radius: 20px;
+            padding: 40px;
+            margin: 40px 0;
+        }
+
+        .activity h3 {
+            font-size: 2em;
+            margin-bottom: 25px;
+            color: #2c3e50;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .option {
+            background: white;
+            border: 4px solid #ddd;
+            border-radius: 15px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 1.2em;
+        }
+
+        .option:hover {
+            border-color: #3498db;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(52,152,219,0.3);
+        }
+
+        .option.selected {
+            border-color: #27ae60;
+            background: #d5f4e6;
+        }
+
+        .option-letter {
+            width: 45px;
+            height: 45px;
+            background: #2c3e50;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.3em;
+        }
+
+        .matching-container {
+            display: flex;
+            gap: 40px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .data-types {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .type-card {
+            background: white;
+            border: 4px solid #3498db;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 15px 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 2em;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .type-card.int-card {
+            border-color: #e74c3c;
+            background: #fee2e2;
+        }
+
+        .type-card.float-card {
+            border-color: #3498db;
+            background: #e3f2fd;
+        }
+
+        .type-card.char-card {
+            border-color: #27ae60;
+            background: #e3fce9;
+        }
+
+        .type-card:hover {
+            transform: translateX(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .type-card.selected {
+            border-width: 6px;
+            transform: scale(1.05);
+        }
+
+        .images-container {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .image-card {
+            background: white;
+            border: 4px solid #3498db;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 15px 0;
+            text-align: center;
+            font-size: 1.3em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .image-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .image-card.selected {
+            border-color: #27ae60;
+            border-width: 6px;
+            background: #d5f4e6;
+        }
+
+        .image-icon {
+            font-size: 4em;
+            margin-bottom: 15px;
+        }
+
+        .match-result {
+            text-align: center;
+            margin: 20px 0;
+            font-size: 1.3em;
+            padding: 15px;
+            border-radius: 10px;
+            background: #f0f7ff;
+        }
+
+        .match-success {
+            color: #27ae60;
+            font-weight: bold;
+        }
+
+        .data-type-card {
+            background: white;
+            border: 3px solid #3498db;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .data-type-card:hover {
+            transform: translateX(-10px);
+            box-shadow: 0 5px 20px rgba(52,152,219,0.3);
+        }
+
+        .data-type-icon {
+            width: 60px;
+            height: 60px;
+            background: #3498db;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8em;
+            font-weight: bold;
+        }
+
+        .data-type-info {
+            flex: 1;
+        }
+
+        .data-type-name {
+            font-size: 1.5em;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .data-type-desc {
+            color: #34495e;
+            font-size: 1.1em;
+        }
+
+        .fill-input {
+            width: 100%;
+            padding: 20px;
+            border: 4px solid #3498db;
+            border-radius: 15px;
+            font-size: 1.2em;
+            margin: 20px 0;
+            font-family: inherit;
+        }
+
+        .activity-btn {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            border: none;
+            padding: 20px 50px;
+            border-radius: 60px;
+            font-size: 1.4em;
+            cursor: pointer;
+            margin: 20px 0;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .activity-btn:hover:not(:disabled) {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(52,152,219,0.5);
+        }
+
+        .activity-btn:disabled {
+            background: #95a5a6;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .feedback {
+            background: linear-gradient(135deg, #d5f4e6, #a3e4d7);
+            border: 5px solid #27ae60;
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px 0;
+            font-size: 1.5em;
+            text-align: center;
+            display: none;
+            font-weight: bold;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            padding: 40px;
+            background: #f8f9fa;
+            border-top: 4px solid #2c3e50;
+        }
+
+        .nav-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            border-radius: 60px;
+            font-size: 1.3em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover:not(:disabled) {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(52,152,219,0.5);
+        }
+
+        .nav-btn:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+        }
+
+        .footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            font-size: 1.1em;
+        }
+
+        .explain-box {
+            background: #e8f4fc;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .explain-box h3 {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+
+        .explain-box p {
+            font-size: 1.2em;
+            line-height: 2;
+        }
+
+        .blue-box {
+            background: #f0f7ff;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .blue-box h3 {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+
+        .blue-box ul {
+            font-size: 1.2em;
+            line-height: 2.5;
+            padding-right: 40px;
+        }
+
+        .yellow-box {
+            background: #fff3cd;
+            border: 4px solid #ffc107;
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+
+        .yellow-box h3 {
+            color: #856404;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+        }
+
+        .yellow-box p {
+            font-size: 1.2em;
+            line-height: 2;
+            color: #856404;
+        }
+
+        .green-box {
+            background: #d4edda;
+            border: 4px solid #28a745;
+            border-radius: 20px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+
+        .green-box h4 {
+            color: #155724;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .green-box ul {
+            color: #155724;
+            font-size: 1.2em;
+            line-height: 2;
+            padding-right: 30px;
+        }
+
+        .red-box {
+            background: #f8d7da;
+            border: 4px solid #dc3545;
+            border-radius: 20px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+
+        .red-box h4 {
+            color: #721c24;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .red-box p {
+            color: #721c24;
+            font-size: 1.2em;
+            line-height: 2;
+        }
+
+        .teal-box {
+            background: #d1ecf1;
+            border: 4px solid #17a2b8;
+            border-radius: 20px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+
+        .teal-box h4 {
+            color: #0c5460;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .teal-box p {
+            color: #0c5460;
+            font-size: 1.2em;
+            line-height: 2;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="progress-header">
+            <div class="progress-info">
+                <div>
+                    <span class="badge">المهارة 4 من 36</span>
+                    <span style="margin-right: 15px;">??? البيئة البصرية</span>
+                </div>
+                <div>
+                    <span id="progressPercent">11.12%</span>
+                </div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill">4/36</div>
+            </div>
+        </div>
+
+        <header class="page-header">
+            <h1 class="page-title">
+                أنواع البيانات
+                <span>المهارة 4</span>
+            </h1>
+            <div class="objective">
+                <h3>?? الهدف التعليمي</h3>
+                <p>أن يتعرف الطالب على أنواع البيانات الرئيسية في C++ (int, float, char)</p>
+            </div>
+        </header>
+
+        <!-- قسم الفيديو - مشغل واحد كبير -->
+        <div class="video-player-section">
+            <h2 class="video-title">
+                <span>??</span> شاهد الفيديو التعليمي
+                <span>??</span>
+            </h2>
+
+            <!-- مشغل Google Drive فقط -->
+            <div class="drive-player">
+                <iframe 
+                    src="https://drive.google.com/file/d/1FlKEEydgQAgChT6J3aiUjvYimXt1_S1L/preview" 
+                    class="drive-iframe"
+                    allow="autoplay"
+                    allowfullscreen>
+                </iframe>
+                <p style="margin-top: 15px; color: white; text-align: center;">
+                    ??? استخدم أزرار التحكم داخل المشغل
+                </p>
+            </div>
+
+            <!-- النص المكتوب -->
+            <div class="transcript-box">
+                <div class="transcript-title">
+                    <span>??</span> ملخص الفيديو
+                </div>
+                <div class="transcript-text">
+                    <p>
+                        <span class="timestamp">00:00 ??</span>
+                        <strong>ما هي أنواع البيانات؟</strong><br><br>
+                        البيانات في C++ لها أنواع تحدد حجمها ونوع القيم التي يمكنها تخزينها. كل متغير يجب أن يكون له نوع محدد.
+                    </p>
+
+                    <p>
+                        <span class="timestamp">00:20 ??</span>
+                        <strong>int (أعداد صحيحة)</strong><br><br>
+                        int يستخدم لتخزين الأعداد الصحيحة (بدون كسور). مثل: 5، -3، 100، 0.
+                    </p>
+
+                    <p>
+                        <span class="timestamp">00:40 ??</span>
+                        <strong>float (أعداد عشرية)</strong><br><br>
+                        float يستخدم لتخزين الأعداد العشرية (ذات الفاصلة). مثل: 3.14، -0.5، 2.0.
+                    </p>
+
+                    <p>
+                        <span class="timestamp">01:00 ??</span>
+                        <strong>char (حرف)</strong><br><br>
+                        char يستخدم لتخزين حرف واحد. يكتب بين علامتي اقتباس مفردة. مثل: 'A'، 'b'، '5'، '$'.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- المحتوى التعليمي -->
+        <main class="content">
+            <section class="section">
+                <h2 class="section-title">
+                    <span>??</span> شرح أنواع البيانات
+                </h2>
+                
+                <div class="explain-box">
+                    <h3>?? ما هي أنواع البيانات؟</h3>
+                    <p>
+                        <strong>أنواع البيانات (Data Types)</strong> تحدد شكل وحجم القيم التي يمكن تخزينها في المتغيرات. كل متغير في C++ يجب أن يكون له نوع محدد. النوع يخبر المترجم بحجم الذاكرة المطلوب وكيفية التعامل مع البيانات.
+                    </p>
+                </div>
+
+                <h3 style="font-size: 1.8em; margin: 30px 0 20px;">?? أنواع البيانات الرئيسية</h3>
+
+                <div class="data-type-card">
+                    <div class="data-type-icon" style="background: #e74c3c;">int</div>
+                    <div class="data-type-info">
+                        <div class="data-type-name">int (Integer) - أعداد صحيحة</div>
+                        <div class="data-type-desc">
+                            <strong>أمثلة:</strong> 5, -3, 100, 0, 2024
+                        </div>
+                    </div>
+                </div>
+
+                <div class="data-type-card">
+                    <div class="data-type-icon" style="background: #3498db;">float</div>
+                    <div class="data-type-info">
+                        <div class="data-type-name">float (Floating Point) - أعداد عشرية</div>
+                        <div class="data-type-desc">
+                            <strong>أمثلة:</strong> 3.14, -0.5, 2.0, 10.75
+                        </div>
+                    </div>
+                </div>
+
+                <div class="data-type-card">
+                    <div class="data-type-icon" style="background: #27ae60;">char</div>
+                    <div class="data-type-info">
+                        <div class="data-type-name">char (Character) - حرف</div>
+                        <div class="data-type-desc">
+                            <strong>أمثلة:</strong> 'A', 'b', '5', '$', '\n'
+                        </div>
+                    </div>
+                </div>
+
+                <div class="blue-box">
+                    <h3>?? أنواع بيانات أخرى</h3>
+                    <ul>
+                        <li><strong>double:</strong> مثل float لكن بدقة أعلى (8 بايت)</li>
+                        <li><strong>bool:</strong> لتخزين القيم المنطقية (true/false)</li>
+                        <li><strong>string:</strong> لتخزين النصوص الطويلة (مكتبة منفصلة)</li>
+                    </ul>
+                </div>
+
+                <h3 style="font-size: 1.8em; margin: 30px 0 20px;">?? أمثلة على تعريف أنواع البيانات</h3>
+                <div class="code-block">
+                    <span class="code-comment">// تعريف متغيرات بأنواع مختلفة</span><br>
+                    #include &lt;iostream&gt;<br>
+                    using namespace std;<br>
+                    <br>
+                    int main() {<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-comment">// أعداد صحيحة</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;int age = 25;<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;int year = 2024;<br>
+                    <br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-comment">// أعداد عشرية</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;float price = 99.99;<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;float temperature = 36.5;<br>
+                    <br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-comment">// حروف</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;char grade = 'A';<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;char symbol = '$';<br>
+                    <br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-comment">// طباعة القيم</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; "العمر: " &lt;&lt; age &lt;&lt; endl;<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; "السعر: " &lt;&lt; price &lt;&lt; endl;<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; "التقدير: " &lt;&lt; grade &lt;&lt; endl;<br>
+                    <br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;return 0;<br>
+                    }
+                </div>
+
+                <div class="green-box">
+                    <h4>?? نصائح مهمة</h4>
+                    <ul>
+                        <li>? اختر النوع المناسب للبيانات التي تريد تخزينها</li>
+                        <li>? استخدم int للأعداد الصحيحة، float للعشرية، char للحروف</li>
+                        <li>? الحروف تكتب بين ' ' وليس " "</li>
+                    </ul>
+                </div>
+
+                <div class="red-box">
+                    <h4>?? أخطاء شائعة</h4>
+                    <p>
+                        <strong>? استخدام int للقيم العشرية:</strong> int age = 25.5; // ستصبح 25<br>
+                        <strong>? نسيان علامات الاقتباس للحروف:</strong> char g = A; // خطأ<br>
+                        <strong>? استخدام علامات اقتباس مزدوجة للحرف:</strong> char g = "A"; // خطأ
+                    </p>
+                </div>
+            </section>
+
+            <!-- نشاط الطالب - توصيل الأنواع بالصور -->
+            <section class="activity">
+                <h3>?? نشاط تطبيقي</h3>
+                <p style="font-size: 1.4em; margin-bottom: 20px;">? صل كل نوع بيانات بالصورة المناسبة له:</p>
+                
+                <div class="matching-container" id="matchingContainer">
+                    <div class="data-types">
+                        <div class="type-card int-card" onclick="selectType('int')" id="type-int">
+                            int
+                        </div>
+                        <div class="type-card float-card" onclick="selectType('float')" id="type-float">
+                            float
+                        </div>
+                        <div class="type-card char-card" onclick="selectType('char')" id="type-char">
+                            char
+                        </div>
+                    </div>
+                    <div class="images-container">
+                        <div class="image-card int-image" onclick="selectImage('int')" id="image-int">
+                            <div class="image-icon">1 2 3</div>
+                            <div>أرقام صحيحة</div>
+                        </div>
+                        <div class="image-card float-image" onclick="selectImage('float')" id="image-float">
+                            <div class="image-icon">3.14</div>
+                            <div>أرقام عشرية</div>
+                        </div>
+                        <div class="image-card char-image" onclick="selectImage('char')" id="image-char">
+                            <div class="image-icon">A B C</div>
+                            <div>حروف</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="match-result" id="matchResult"></div>
+                
+                <button class="activity-btn" onclick="checkActivity()" id="activityBtn">تحقق</button>
+                
+                <div class="feedback" id="feedback">
+                    <strong>? أحسنت! لقد صنفت أنواع البيانات بشكل صحيح</strong><br>
+                    int للأعداد الصحيحة، float للأعداد العشرية، char للحروف.
+                </div>
+            </section>
+
+            <!-- التفاعل مع الذكاء الاصطناعي -->
+            <section class="section">
+                <h2 class="section-title">?? التفاعل مع الذكاء الاصطناعي</h2>
+                <p style="font-size: 1.3em; margin-bottom: 20px;">
+                    اسأل ChatGPT بهذه الطرق:
+                </p>
+                <div style="background: #2c3e50; color: white; padding: 25px; border-radius: 15px; margin: 20px 0; font-size: 1.2em;">
+                    1?? "ما الفرق بين float و double في C++؟"
+                </div>
+                <div style="background: #2c3e50; color: white; padding: 25px; border-radius: 15px; margin: 20px 0; font-size: 1.2em;">
+                    2?? "كم بايت يأخذ كل نوع بيانات في C++؟"
+                </div>
+                <div style="background: #2c3e50; color: white; padding: 25px; border-radius: 15px; margin: 20px 0; font-size: 1.2em;">
+                    3?? "متى أستخدم unsigned int بدلاً من int؟"
+                </div>
+            </section>
+        </main>
+
+        <div class="navigation">
+            <button class="nav-btn" onclick="window.location.href='v03.html'">السابق</button>
+            <button class="nav-btn" onclick="window.location.href='index.html'">الرئيسية</button>
+            <button class="nav-btn" id="nextBtn" onclick="goToNext()">التالي</button>
+        </div>
+
+        <footer class="footer">
+            <p>حقوق النشر محفوظة للدكتور سعودي صالح أستاذ تكنولوجيا التعليم المساعد.</p>
+        </footer>
+    </div>
+
+    <script>
+        let selectedType = null;
+        let selectedImage = null;
+        let matches = {
+            int: false,
+            float: false,
+            char: false
+        };
+        let activityCompleted = false;
+
+        function selectType(type) {
+            document.querySelectorAll('.type-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            document.getElementById(`type-${type}`).classList.add('selected');
+            selectedType = type;
+            
+            if (selectedImage) {
+                checkMatch();
+            }
+        }
+
+        function selectImage(image) {
+            document.querySelectorAll('.image-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            document.getElementById(`image-${image}`).classList.add('selected');
+            selectedImage = image;
+            
+            if (selectedType) {
+                checkMatch();
+            }
+        }
+
+        function checkMatch() {
+            const resultDiv = document.getElementById('matchResult');
+            
+            if (selectedType === selectedImage) {
+                if (!matches[selectedType]) {
+                    matches[selectedType] = true;
+                    resultDiv.innerHTML = `<span class="match-success">? تم توصيل ${selectedType} بنجاح!</span>`;
+                    
+                    document.getElementById(`type-${selectedType}`).style.opacity = '0.6';
+                    document.getElementById(`image-${selectedType}`).style.opacity = '0.6';
+                    
+                    selectedType = null;
+                    selectedImage = null;
+                    document.querySelectorAll('.type-card, .image-card').forEach(card => {
+                        card.classList.remove('selected');
+                    });
+                }
+            } else {
+                resultDiv.innerHTML = '<span style="color: #e74c3c;">? غير صحيح، حاول مرة أخرى</span>';
+            }
+            
+            if (matches.int && matches.float && matches.char) {
+                document.getElementById('matchResult').innerHTML = '<span class="match-success">? تم توصيل جميع الأنواع بنجاح!</span>';
+            }
+        }
+
+        function checkActivity() {
+            let feedback = document.getElementById('feedback');
+            let nextBtn = document.getElementById('nextBtn');
+            
+            if (matches.int && matches.float && matches.char) {
+                feedback.style.display = 'block';
+                document.getElementById('activityBtn').disabled = true;
+                nextBtn.disabled = false;
+                activityCompleted = true;
+            } else {
+                alert('يجب توصيل جميع الأنواع بالصور المناسبة');
+            }
+        }
+
+        function goToNext() {
+            if (activityCompleted) {
+                window.location.href = 'v05.html';
+            } else {
+                alert('يجب إكمال النشاط أولاً');
+            }
+        }
+    </script>
+</body>
+</html>

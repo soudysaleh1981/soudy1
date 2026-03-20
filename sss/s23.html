@@ -1,0 +1,1023 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المهارة 23: صياغة أمر لاستخدام while - شرح بالصوت</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #333;
+            line-height: 1.8;
+            min-height: 100vh;
+            padding: 30px;
+            direction: rtl;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+            overflow: hidden;
+            animation: slideIn 1s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .progress-header {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            padding: 25px;
+            color: white;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .badge {
+            background: #e74c3c;
+            padding: 10px 25px;
+            border-radius: 40px;
+            font-weight: bold;
+            animation: pulse 2s infinite;
+            box-shadow: 0 0 20px rgba(231,76,60,0.5);
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .progress-bar {
+            height: 30px;
+            background: #2c3e50;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 3px solid #3498db;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 63.9%;
+            background: linear-gradient(90deg, #27ae60, #2ecc71);
+            transition: width 0.5s ease;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 10px;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .progress-fill::after {
+            content: "23/36";
+            color: white;
+            font-weight: bold;
+            position: absolute;
+            left: 5px;
+            top: 5px;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            padding: 40px;
+            text-align: center;
+            border-bottom: 5px solid #3498db;
+        }
+
+        .page-title {
+            font-size: 3em;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .page-title span {
+            background: #3498db;
+            color: white;
+            padding: 8px 25px;
+            border-radius: 40px;
+            font-size: 0.4em;
+            margin-right: 15px;
+            display: inline-block;
+        }
+
+        .objective {
+            background: white;
+            padding: 25px 40px;
+            border-radius: 60px;
+            display: inline-block;
+            border: 4px solid #3498db;
+            max-width: 900px;
+            margin: 0 auto;
+            box-shadow: 0 10px 30px rgba(52,152,219,0.3);
+        }
+
+        .objective h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .objective p {
+            font-size: 1.5em;
+            color: #34495e;
+            font-weight: bold;
+        }
+
+        .audio-player-section {
+            background: linear-gradient(135deg, #f5f7fa, #e4e8eb);
+            padding: 40px;
+            margin: 30px;
+            border-radius: 25px;
+            border: 4px solid #3498db;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .audio-title {
+            font-size: 2em;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            background: white;
+            padding: 15px;
+            border-radius: 60px;
+        }
+        
+        .audio-methods {
+            display: block;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .audio-method-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            border: 3px solid #3498db;
+        }
+
+        .method-title {
+            font-size: 1.4em;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #e8f4fc;
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        .method-title span {
+            background: #3498db;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 30px;
+            font-size: 0.8em;
+        }
+
+        .drive-player {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 10px;
+            min-height: 100px;
+        }
+
+        .drive-iframe {
+            width: 100%;
+            height: 80px;
+            border: none;
+            border-radius: 10px;
+        }
+
+        .timestamp {
+            color: #3498db;
+            font-weight: bold;
+            margin-left: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+            padding: 5px 15px;
+            background: #f0f7ff;
+            border-radius: 30px;
+            border: 2px solid #3498db;
+        }
+
+        .timestamp:hover {
+            color: #e74c3c;
+            background: #ffe6e6;
+            border-color: #e74c3c;
+            transform: translateX(-5px);
+        }
+
+        .transcript-box {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            margin: 30px 0;
+            border: 3px solid #3498db;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .transcript-title {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #e8f4fc;
+            padding: 15px;
+            border-radius: 10px;
+            position: sticky;
+            top: 0;
+            background: white;
+            z-index: 10;
+        }
+
+        .transcript-text {
+            line-height: 2.2;
+            color: #34495e;
+            font-size: 1.1em;
+        }
+
+        .transcript-text p {
+            margin-bottom: 25px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-right: 5px solid #3498db;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            background: #f8f9fa;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            border-right: 10px solid #3498db;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.05);
+        }
+
+        .section-title {
+            font-size: 2.2em;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: white;
+            padding: 15px 30px;
+            border-radius: 60px;
+            display: inline-block;
+        }
+
+        .code-block {
+            background: #2c3e50;
+            color: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            font-family: 'Courier New', monospace;
+            direction: ltr;
+            text-align: left;
+            margin: 25px 0;
+            overflow-x: auto;
+            border-left: 8px solid #3498db;
+            font-size: 1.2em;
+        }
+
+        .code-comment {
+            color: #27ae60;
+            font-style: italic;
+        }
+
+        .activity {
+            background: linear-gradient(135deg, #e8f4fc, #d6eaf8);
+            border: 4px solid #3498db;
+            border-radius: 20px;
+            padding: 40px;
+            margin: 40px 0;
+        }
+
+        .activity h3 {
+            font-size: 2em;
+            margin-bottom: 25px;
+            color: #2c3e50;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .option {
+            background: white;
+            border: 4px solid #ddd;
+            border-radius: 15px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 1.2em;
+        }
+
+        .option:hover {
+            border-color: #3498db;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(52,152,219,0.3);
+        }
+
+        .option.selected {
+            border-color: #27ae60;
+            background: #d5f4e6;
+        }
+
+        .option-letter {
+            width: 45px;
+            height: 45px;
+            background: #2c3e50;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.3em;
+        }
+
+        .fill-input {
+            width: 100%;
+            padding: 20px;
+            border: 4px solid #3498db;
+            border-radius: 15px;
+            font-size: 1.2em;
+            margin: 20px 0;
+            font-family: inherit;
+        }
+
+        .activity-btn {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            border: none;
+            padding: 20px 50px;
+            border-radius: 60px;
+            font-size: 1.4em;
+            cursor: pointer;
+            margin: 20px 0;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .activity-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(52,152,219,0.5);
+        }
+
+        .activity-btn:disabled {
+            background: #95a5a6;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .feedback {
+            background: linear-gradient(135deg, #d5f4e6, #a3e4d7);
+            border: 5px solid #27ae60;
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px 0;
+            font-size: 1.5em;
+            text-align: center;
+            display: none;
+            font-weight: bold;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            padding: 40px;
+            background: #f8f9fa;
+            border-top: 4px solid #2c3e50;
+        }
+
+        .nav-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            border-radius: 60px;
+            font-size: 1.3em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover:not(:disabled) {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(52,152,219,0.5);
+        }
+
+        .nav-btn:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+        }
+
+        .footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            font-size: 1.1em;
+        }
+
+        .explain-box {
+            background: #e8f4fc;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .explain-box h3 {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+
+        .explain-box p {
+            font-size: 1.2em;
+            line-height: 2;
+        }
+
+        .blue-box {
+            background: #f0f7ff;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .blue-box h3 {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+
+        .blue-box ul {
+            font-size: 1.2em;
+            line-height: 2.5;
+            padding-right: 40px;
+        }
+
+        .yellow-box {
+            background: #fff3cd;
+            border: 4px solid #ffc107;
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+
+        .yellow-box h3 {
+            color: #856404;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+        }
+
+        .yellow-box p {
+            font-size: 1.2em;
+            line-height: 2;
+            color: #856404;
+        }
+
+        .green-box {
+            background: #d4edda;
+            border: 4px solid #28a745;
+            border-radius: 20px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+
+        .green-box h4 {
+            color: #155724;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .green-box ul {
+            color: #155724;
+            font-size: 1.2em;
+            line-height: 2;
+            padding-right: 30px;
+        }
+
+        .red-box {
+            background: #f8d7da;
+            border: 4px solid #dc3545;
+            border-radius: 20px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+
+        .red-box h4 {
+            color: #721c24;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .red-box p {
+            color: #721c24;
+            font-size: 1.2em;
+            line-height: 2;
+        }
+
+        .teal-box {
+            background: #d1ecf1;
+            border: 4px solid #17a2b8;
+            border-radius: 20px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+
+        .teal-box h4 {
+            color: #0c5460;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .teal-box p {
+            color: #0c5460;
+            font-size: 1.2em;
+            line-height: 2;
+        }
+
+        .prompt-card {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border-right: 8px solid #27ae60;
+        }
+
+        .syntax-box {
+            background: #3498db;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            font-size: 1.5em;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .loop-diagram {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            text-align: center;
+            border: 3px solid #3498db;
+        }
+
+        .loop-step {
+            display: inline-block;
+            padding: 10px 20px;
+            margin: 5px;
+            background: #3498db;
+            color: white;
+            border-radius: 30px;
+            font-weight: bold;
+        }
+
+        .loop-arrow {
+            font-size: 2em;
+            color: #3498db;
+            margin: 10px;
+        }
+
+        .warning-note {
+            background: #f8d7da;
+            border: 3px solid #e74c3c;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            color: #721c24;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="progress-header">
+            <div class="progress-info">
+                <div>
+                    <span class="badge">المهارة 23 من 36</span>
+                    <span style="margin-right: 15px;">🔊 البيئة السردية</span>
+                </div>
+                <div>
+                    <span id="progressPercent">63.9%</span>
+                </div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill">23/36</div>
+            </div>
+        </div>
+
+        <header class="page-header">
+            <h1 class="page-title">
+                صياغة أمر لاستخدام while
+                <span>المهارة 23</span>
+            </h1>
+            <div class="objective">
+                <h3>🎯 الهدف التعليمي</h3>
+                <p>أن يصوغ الطالب أمراً للأداة يطلب فيه برنامج C++ يستخدم while loop لحساب متوسط درجات تنتهي بمدخل 999</p>
+            </div>
+        </header>
+
+        <!-- قسم الصوت -->
+        <div class="audio-player-section">
+            <h2 class="audio-title">
+                <span>🔊</span> استمع إلى الشرح الصوتي
+                <span>🔊</span>
+            </h2>
+
+            <div class="audio-methods">
+                <!-- مشغل Google Drive -->
+                <div class="audio-method-card">
+                    <div class="method-title">
+                        <span>1</span>
+                        📀 مشغل جوجل
+                    </div>
+                    <div class="drive-player">
+                        <iframe 
+                            src="https://drive.google.com/file/d/1YloDZocZEKQDlOjdjimWxXcYCIS3q47x/preview" 
+                            class="drive-iframe"
+                            allow="autoplay">
+                        </iframe>
+                        <p style="margin-top: 10px; text-align: center; color: #2c3e50;">
+                            ✅ اضغط على زر التشغيل للاستماع
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- النص المكتوب -->
+            <div class="transcript-box">
+                <div class="transcript-title">
+                    <span>📝</span> النص الكامل للشرح الصوتي
+                </div>
+                <div class="transcript-text">
+                    <p>
+                        <span class="timestamp" onclick="seekToAudio(0)">00:00 ▶️</span>
+                        <strong>صياغة أمر لاستخدام while</strong><br><br>
+                        حلقة while تستخدم عندما لا تعرف عدد مرات التكرار مسبقاً، وتعتمد على شرط معين للاستمرار.
+                    </p>
+
+                    <p>
+                        <span class="timestamp" onclick="seekToAudio(20)">00:20 ▶️</span>
+                        <strong>الصياغة الصحيحة</strong><br><br>
+                        "اكتب برنامج C++ يستخدم while loop لحساب متوسط درجات تنتهي بمدخل 999"
+                    </p>
+
+                    <p>
+                        <span class="timestamp" onclick="seekToAudio(35)">00:35 ▶️</span>
+                        <strong>مكونات الطلب</strong><br><br>
+                        - يحدد اللغة: C++<br>
+                        - يحدد الأداة: while loop<br>
+                        - يحدد المهمة: حساب متوسط درجات<br>
+                        - يحدد شرط التوقف: المدخل 999
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- المحتوى التعليمي -->
+        <main class="content">
+            <!-- شرح while -->
+            <section class="section">
+                <h2 class="section-title">
+                    <span>📚</span> شرح حلقة while
+                </h2>
+                
+                <!-- رسم بياني لخطوات الحلقة -->
+                <div class="loop-diagram">
+                    <h3 style="margin-bottom: 30px;">🔍 خطوات عمل حلقة while</h3>
+                    <div>
+                        <span class="loop-step">1. فحص الشرط</span>
+                        <div class="loop-arrow">↓</div>
+                        <span class="loop-step">2. إذا كان صحيحاً: نفذ الأوامر</span>
+                        <div class="loop-arrow">↓</div>
+                        <span class="loop-step">3. عد لفحص الشرط مرة أخرى</span>
+                        <div class="loop-arrow">↓</div>
+                        <span class="loop-step">4. إذا كان خاطئاً: اخرج من الحلقة</span>
+                    </div>
+                </div>
+
+                <div class="explain-box">
+                    <h3>🔍 ما هي حلقة while؟</h3>
+                    <p>
+                        <strong>while</strong> هي حلقة تكرارية تستمر في التنفيذ طالما أن الشرط صحيح. تستخدم عندما لا تعرف عدد مرات التكرار مسبقاً. الصيغة العامة:
+                    </p>
+                    <div class="syntax-box">
+                        while (condition) {<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;// أوامر تتكرر<br>
+                        }
+                    </div>
+                </div>
+
+                <!-- تحذير مهم -->
+                <div class="warning-note">
+                    <h4 style="color: #721c24; margin-bottom: 10px;">⚠️ خطر كبير: الحلقة اللانهائية</h4>
+                    <p>يجب أن يحتوي جسم الحلقة على سطر يؤدي في النهاية إلى جعل الشرط false، وإلا ستستمر الحلقة إلى ما لا نهاية (Infinite Loop) وسيتجمد البرنامج.</p>
+                </div>
+
+                <!-- مكونات الطلب الجيد -->
+                <h3 style="font-size: 1.8em; margin: 30px 0 20px;">🎯 مكونات الطلب الجيد</h3>
+
+                <div class="prompt-card">
+                    <h4 style="color: white; margin-bottom: 15px;">✅ طلب متكامل لاستخدام while</h4>
+                    <p style="color: white; font-size: 1.3em;">"اكتب برنامج C++ يستخدم while loop لحساب متوسط درجات تنتهي بمدخل 999"</p>
+                </div>
+
+                <!-- تحليل الطلب -->
+                <div class="blue-box">
+                    <h3>📦 تحليل الطلب</h3>
+                    <table style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+                        <tr style="background: #3498db; color: white;">
+                            <th style="padding: 15px; border: 1px solid #ddd;">الجزء</th>
+                            <th style="padding: 15px; border: 1px solid #ddd;">ماذا يعني؟</th>
+                            <th style="padding: 15px; border: 1px solid #ddd;">لماذا هو مهم؟</th>
+                        </tr>
+                        <tr>
+                            <td style="padding: 15px; border: 1px solid #ddd;">"برنامج C++"</td>
+                            <td style="padding: 15px; border: 1px solid #ddd;">يحدد اللغة المطلوبة</td>
+                            <td style="padding: 15px; border: 1px solid #ddd;">حتى لا تحصل على كود بلغة أخرى</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 15px; border: 1px solid #ddd;">"يستخدم while loop"</td>
+                            <td style="padding: 15px; border: 1px solid #ddd;">يحدد الأداة المطلوبة</td>
+                            <td style="padding: 15px; border: 1px solid #ddd;">يوجه الأداة لاستخدام while</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 15px; border: 1px solid #ddd;">"حساب متوسط درجات"</td>
+                            <td style="padding: 15px; border: 1px solid #ddd;">يحدد المهمة</td>
+                            <td style="padding: 15px; border: 1px solid #ddd;">يحدد ما سيفعله البرنامج</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 15px; border: 1px solid #ddd;">"تنتهي بمدخل 999"</td>
+                            <td style="padding: 15px; border: 1px solid #ddd;">يحدد شرط التوقف</td>
+                            <td style="padding: 15px; border: 1px solid #ddd;">يحدد متى تتوقف الحلقة</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <!-- مقارنة طلبات -->
+                <h3 style="font-size: 1.8em; margin: 30px 0 20px;">📊 مقارنة بين طلب جيد وطلب سيء</h3>
+
+                <div style="display: flex; gap: 20px; margin: 30px 0; flex-wrap: wrap;">
+                    <div style="flex: 1; min-width: 250px; background: #f8d7da; padding: 25px; border-radius: 15px; border-right: 8px solid #e74c3c;">
+                        <h4 style="color: #721c24; margin-bottom: 15px;">❌ طلب سيء</h4>
+                        <p style="color: #721c24; font-size: 1.2em;">"استخدم while"</p>
+                        <p style="color: #721c24; margin-top: 15px;">⚠️ غير محدد: لا يذكر اللغة، ولا المهمة، ولا شرط التوقف</p>
+                    </div>
+                    <div style="flex: 1; min-width: 250px; background: #d4edda; padding: 25px; border-radius: 15px; border-right: 8px solid #27ae60;">
+                        <h4 style="color: #155724; margin-bottom: 15px;">✅ طلب جيد</h4>
+                        <p style="color: #155724; font-size: 1.2em;">"برنامج C++ يستخدم while loop لحساب متوسط درجات تنتهي بمدخل 999"</p>
+                        <p style="color: #155724; margin-top: 15px;">💡 محدد: يذكر كل التفاصيل</p>
+                    </div>
+                </div>
+
+                <!-- أمثلة متنوعة -->
+                <div class="yellow-box">
+                    <h3>🔬 أمثلة على طلبات مشابهة</h3>
+                    <div style="background: #2c3e50; color: white; padding: 15px; border-radius: 10px; margin: 10px 0;">
+                        <strong>📌 مثال 1 - قراءة أرقام حتى صفر:</strong> "برنامج C++ يستخدم while loop لقراءة أرقام من المستخدم حتى يدخل 0، ثم يطبع مجموعها"
+                    </div>
+                    <div style="background: #2c3e50; color: white; padding: 15px; border-radius: 10px; margin: 10px 0;">
+                        <strong>📌 مثال 2 - تخمين رقم:</strong> "برنامج C++ يختار رقماً عشوائياً ويطلب من المستخدم تخمينه باستخدام while loop حتى يصيب"
+                    </div>
+                    <div style="background: #2c3e50; color: white; padding: 15px; border-radius: 10px; margin: 10px 0;">
+                        <strong>📌 مثال 3 - قائمة طعام:</strong> "برنامج C++ يعرض قائمة طعام ويستمر في عرضها باستخدام while loop حتى يختار المستخدم الخروج"
+                    </div>
+                    <div style="background: #2c3e50; color: white; padding: 15px; border-radius: 10px; margin: 10px 0;">
+                        <strong>📌 مثال 4 - التحقق من الإدخال:</strong> "برنامج C++ يستخدم while loop للتأكد من أن المستخدم أدخل رقماً موجباً"
+                    </div>
+                </div>
+
+                <!-- الكود المتوقع -->
+                <h3 style="font-size: 1.8em; margin: 30px 0 20px;">💻 الكود المتوقع من ChatGPT</h3>
+                <div class="code-block">
+                    <span class="code-comment">// بناءً على طلبك: "برنامج C++ يستخدم while loop لحساب متوسط درجات تنتهي بمدخل 999"</span><br>
+                    #include &lt;iostream&gt;<br>
+                    using namespace std;<br>
+                    <br>
+                    int main() {<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;int grade;<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;int sum = 0;<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;int count = 0;<br>
+                    <br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;cout << "أدخل الدرجات (أدخل 999 للإنهاء):" << endl;<br>
+                    <br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-comment">// قراءة أول درجة</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;cin >> grade;<br>
+                    <br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-comment">// while loop تستمر حتى يدخل المستخدم 999</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;while (grade != 999) {<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sum += grade;<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;count++;<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cin >> grade;<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;}<br>
+                    <br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-comment">// حساب المتوسط</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;if (count > 0) {<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;double average = (double)sum / count;<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cout << "المتوسط = " << average << endl;<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;} else {<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cout << "لم يتم إدخال أي درجات" << endl;<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;}<br>
+                    <br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;return 0;<br>
+                    }
+                </div>
+
+                <!-- مقارنة for vs while -->
+                <div class="teal-box">
+                    <h4>📝 متى نستخدم for ومتى نستخدم while؟</h4>
+                    <div style="display: flex; gap: 20px; margin-top: 20px;">
+                        <div style="flex: 1; background: #2c3e50; color: white; padding: 15px; border-radius: 10px;">
+                            <strong>for</strong><br>
+                            - عندما نعرف عدد التكرارات مسبقاً<br>
+                            - التكرار على مصفوفة<br>
+                            - العد من رقم إلى رقم
+                        </div>
+                        <div style="flex: 1; background: #2c3e50; color: white; padding: 15px; border-radius: 10px;">
+                            <strong>while</strong><br>
+                            - عندما لا نعرف عدد التكرارات<br>
+                            - التكرار حتى شرط معين<br>
+                            - قراءة بيانات حتى نهاية الملف
+                        </div>
+                    </div>
+                </div>
+
+                <!-- نصائح -->
+                <div class="green-box">
+                    <h4>💡 نصائح لصياغة أفضل</h4>
+                    <ul>
+                        <li>✅ حدد شرط التوقف بوضوح: "حتى يدخل 999" أو "حتى يصبح الرقم سالباً"</li>
+                        <li>✅ حدد ما يحدث في كل تكرار: جمع، طباعة، عد، إلخ</li>
+                        <li>✅ تأكد من أن الشرط سيتغير داخل الحلقة (تجنب الحلقة اللانهائية)</li>
+                        <li>✅ يمكنك طلب while مع عداد إذا أردت</li>
+                        <li>✅ اطلب معالجة الحالة الخاصة (مثل عدم إدخال أي بيانات)</li>
+                    </ul>
+                </div>
+
+                <!-- أخطاء شائعة -->
+                <div class="red-box">
+                    <h4>⚠️ أخطاء شائعة في الصياغة</h4>
+                    <p>
+                        <strong>❌ عدم تحديد شرط التوقف:</strong> "استخدم while loop لحساب متوسط درجات" (متى يتوقف؟)<br>
+                        <strong>❌ عدم تحديث الشرط داخل الحلقة:</strong> قد ينتج حلقة لا نهائية<br>
+                        <strong>❌ عدم تحديد اللغة:</strong> "برنامج while" (أي لغة؟)<br>
+                        <strong>❌ استخدام while مع عدد معروف من التكرارات:</strong> for أفضل في هذه الحالة<br>
+                        <strong>❌ نسيان قراءة القيمة الأولى قبل الحلقة:</strong> قد يفوت أول إدخال
+                    </p>
+                </div>
+
+                <!-- مثال آخر -->
+                <div class="teal-box">
+                    <h4>📝 مثال آخر: التحقق من الإدخال</h4>
+                    <div class="counter-example">
+                        int age;<br>
+                        cout << "أدخل عمرك: ";<br>
+                        cin >> age;<br>
+                        <br>
+                        while (age <= 0) {<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;cout << "العمر يجب أن يكون موجباً. أدخل مرة أخرى: ";<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;cin >> age;<br>
+                        }<br>
+                        cout << "عمرك هو: " << age;
+                    </div>
+                </div>
+            </section>
+
+            <!-- نشاط الطالب -->
+            <section class="activity">
+                <h3>✍️ نشاط تطبيقي</h3>
+                <p style="font-size: 1.4em; margin-bottom: 20px;">📌 اكتب الأمر الذي ستستخدمه مع ChatGPT لطلب برنامج يحسب متوسط درجات حتى يدخل المستخدم 999 باستخدام while</p>
+                
+                <textarea id="studentAnswer" class="fill-input" rows="5" placeholder="اكتب طلبك هنا..."></textarea>
+                
+                <button class="activity-btn" onclick="checkActivity()" id="activityBtn">إرسال</button>
+                
+                <div class="feedback" id="feedback">
+                    <strong>✅ أحسنت! while مناسبة عندما لا تعرف عدد التكرارات</strong><br>
+                    الصياغة المثالية:<br>
+                    "اكتب برنامج C++ يستخدم while loop لحساب متوسط درجات تنتهي بمدخل 999"
+                </div>
+            </section>
+
+            <!-- التفاعل مع الذكاء الاصطناعي -->
+            <section class="section">
+                <h2 class="section-title">🤖 التفاعل مع الذكاء الاصطناعي</h2>
+                <p style="font-size: 1.3em; margin-bottom: 20px;">
+                    جرب هذه الطلبات مع ChatGPT:
+                </p>
+                <div style="background: #2c3e50; color: white; padding: 25px; border-radius: 15px; margin: 20px 0; font-size: 1.2em;">
+                    1️⃣ "برنامج C++ يستخدم while loop لقراءة أرقام من المستخدم حتى يدخل رقم سالب، ثم يطبع أكبر رقم"
+                </div>
+                <div style="background: #2c3e50; color: white; padding: 25px; border-radius: 15px; margin: 20px 0; font-size: 1.2em;">
+                    2️⃣ "برنامج C++ يطلب من المستخدم تخمين رقم عشوائي بين 1 و 100 باستخدام while loop ويعطيه تلميحات"
+                </div>
+                <div style="background: #2c3e50; color: white; padding: 25px; border-radius: 15px; margin: 20px 0; font-size: 1.2em;">
+                    3️⃣ "برنامج C++ يعرض قائمة طعام ويستمر في عرضها حتى يختار المستخدم رقم 0 للخروج"
+                </div>
+            </section>
+        </main>
+
+        <div class="navigation">
+            <button class="nav-btn" onclick="goToPrevious()">◀ السابق</button>
+            <button class="nav-btn" onclick="window.location.href='index.html'">🏠 الرئيسية</button>
+            <button class="nav-btn" id="nextBtn" onclick="goToNext()">التالي ▶</button>
+        </div>
+
+        <footer class="footer">
+            <p>حقوق النشر محفوظة للدكتور سعودي صالح أستاذ تكنولوجيا التعليم المساعد.</p>
+        </footer>
+    </div>
+
+    <script>
+        function seekToAudio(seconds) {
+            alert('يرجى الضغط على زر التشغيل داخل مشغل جوجل أعلاه للاستماع إلى الشرح.');
+        }
+
+        let activityCompleted = false;
+
+        function checkActivity() {
+            let answer = document.getElementById('studentAnswer').value.trim();
+            let feedback = document.getElementById('feedback');
+            let nextBtn = document.getElementById('nextBtn');
+            
+            if (answer === '') {
+                alert('الرجاء كتابة إجابة');
+                return;
+            }
+
+            // كلمات مفتاحية للتحقق
+            let keywords = ['C++', 'برنامج', 'while', 'loop', 'متوسط', 'درجات', '999'];
+            let foundKeywords = keywords.filter(k => answer.includes(k));
+            
+            if (answer.length > 15 && foundKeywords.length >= 3) {
+                feedback.style.display = 'block';
+                document.getElementById('activityBtn').disabled = true;
+                activityCompleted = true;
+
+                if (typeof(Storage) !== "undefined") {
+                    let progress = JSON.parse(localStorage.getItem('narrative_env_progress')) || { completedSkills: [], lastSkill: 0 };
+                    if (!progress.completedSkills.includes(23)) {
+                        progress.completedSkills.push(23);
+                        progress.lastSkill = 23;
+                        localStorage.setItem('narrative_env_progress', JSON.stringify(progress));
+                    }
+                }
+            } else {
+                alert('الطلب غير محدد بشكل كاف. يجب أن تذكر: لغة C++، استخدام while، متوسط درجات، شرط التوقف 999');
+            }
+        }
+
+        function goToPrevious() {
+            window.location.href = 's22.html';
+        }
+
+        function goToNext() {
+            window.location.href = 's24.html';
+        }
+    </script>
+</body>
+</html>

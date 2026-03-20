@@ -1,0 +1,936 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المهارة 15: صياغة أمر لتعريف متغير int - شرح بالصوت</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #333;
+            line-height: 1.8;
+            min-height: 100vh;
+            padding: 30px;
+            direction: rtl;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+            overflow: hidden;
+            animation: slideIn 1s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .progress-header {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            padding: 25px;
+            color: white;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .badge {
+            background: #e74c3c;
+            padding: 10px 25px;
+            border-radius: 40px;
+            font-weight: bold;
+            animation: pulse 2s infinite;
+            box-shadow: 0 0 20px rgba(231,76,60,0.5);
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .progress-bar {
+            height: 30px;
+            background: #2c3e50;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 3px solid #3498db;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 41.7%;
+            background: linear-gradient(90deg, #27ae60, #2ecc71);
+            transition: width 0.5s ease;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 10px;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .progress-fill::after {
+            content: "15/36";
+            color: white;
+            font-weight: bold;
+            position: absolute;
+            left: 5px;
+            top: 5px;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            padding: 40px;
+            text-align: center;
+            border-bottom: 5px solid #3498db;
+        }
+
+        .page-title {
+            font-size: 3em;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .page-title span {
+            background: #3498db;
+            color: white;
+            padding: 8px 25px;
+            border-radius: 40px;
+            font-size: 0.4em;
+            margin-right: 15px;
+            display: inline-block;
+        }
+
+        .objective {
+            background: white;
+            padding: 25px 40px;
+            border-radius: 60px;
+            display: inline-block;
+            border: 4px solid #3498db;
+            max-width: 900px;
+            margin: 0 auto;
+            box-shadow: 0 10px 30px rgba(52,152,219,0.3);
+        }
+
+        .objective h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .objective p {
+            font-size: 1.5em;
+            color: #34495e;
+            font-weight: bold;
+        }
+
+        .audio-player-section {
+            background: linear-gradient(135deg, #f5f7fa, #e4e8eb);
+            padding: 40px;
+            margin: 30px;
+            border-radius: 25px;
+            border: 4px solid #3498db;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .audio-title {
+            font-size: 2em;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            background: white;
+            padding: 15px;
+            border-radius: 60px;
+        }
+        
+        .audio-methods {
+            display: block;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .audio-method-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            border: 3px solid #3498db;
+        }
+
+        .method-title {
+            font-size: 1.4em;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #e8f4fc;
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        .method-title span {
+            background: #3498db;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 30px;
+            font-size: 0.8em;
+        }
+
+        .drive-player {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 10px;
+            min-height: 100px;
+        }
+
+        .drive-iframe {
+            width: 100%;
+            height: 80px;
+            border: none;
+            border-radius: 10px;
+        }
+
+        .timestamp {
+            color: #3498db;
+            font-weight: bold;
+            margin-left: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+            padding: 5px 15px;
+            background: #f0f7ff;
+            border-radius: 30px;
+            border: 2px solid #3498db;
+        }
+
+        .timestamp:hover {
+            color: #e74c3c;
+            background: #ffe6e6;
+            border-color: #e74c3c;
+            transform: translateX(-5px);
+        }
+
+        .transcript-box {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            margin: 30px 0;
+            border: 3px solid #3498db;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .transcript-title {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #e8f4fc;
+            padding: 15px;
+            border-radius: 10px;
+            position: sticky;
+            top: 0;
+            background: white;
+            z-index: 10;
+        }
+
+        .transcript-text {
+            line-height: 2.2;
+            color: #34495e;
+            font-size: 1.1em;
+        }
+
+        .transcript-text p {
+            margin-bottom: 25px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-right: 5px solid #3498db;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            background: #f8f9fa;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            border-right: 10px solid #3498db;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.05);
+        }
+
+        .section-title {
+            font-size: 2.2em;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: white;
+            padding: 15px 30px;
+            border-radius: 60px;
+            display: inline-block;
+        }
+
+        .code-block {
+            background: #2c3e50;
+            color: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            font-family: 'Courier New', monospace;
+            direction: ltr;
+            text-align: left;
+            margin: 25px 0;
+            overflow-x: auto;
+            border-left: 8px solid #3498db;
+            font-size: 1.2em;
+        }
+
+        .code-comment {
+            color: #27ae60;
+            font-style: italic;
+        }
+
+        .activity {
+            background: linear-gradient(135deg, #e8f4fc, #d6eaf8);
+            border: 4px solid #3498db;
+            border-radius: 20px;
+            padding: 40px;
+            margin: 40px 0;
+        }
+
+        .activity h3 {
+            font-size: 2em;
+            margin-bottom: 25px;
+            color: #2c3e50;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .option {
+            background: white;
+            border: 4px solid #ddd;
+            border-radius: 15px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 1.2em;
+        }
+
+        .option:hover {
+            border-color: #3498db;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(52,152,219,0.3);
+        }
+
+        .option.selected {
+            border-color: #27ae60;
+            background: #d5f4e6;
+        }
+
+        .option-letter {
+            width: 45px;
+            height: 45px;
+            background: #2c3e50;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.3em;
+        }
+
+        .fill-input {
+            width: 100%;
+            padding: 20px;
+            border: 4px solid #3498db;
+            border-radius: 15px;
+            font-size: 1.2em;
+            margin: 20px 0;
+            font-family: inherit;
+        }
+
+        .activity-btn {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            border: none;
+            padding: 20px 50px;
+            border-radius: 60px;
+            font-size: 1.4em;
+            cursor: pointer;
+            margin: 20px 0;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .activity-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(52,152,219,0.5);
+        }
+
+        .activity-btn:disabled {
+            background: #95a5a6;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .feedback {
+            background: linear-gradient(135deg, #d5f4e6, #a3e4d7);
+            border: 5px solid #27ae60;
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px 0;
+            font-size: 1.5em;
+            text-align: center;
+            display: none;
+            font-weight: bold;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            padding: 40px;
+            background: #f8f9fa;
+            border-top: 4px solid #2c3e50;
+        }
+
+        .nav-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            border-radius: 60px;
+            font-size: 1.3em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover:not(:disabled) {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(52,152,219,0.5);
+        }
+
+        .nav-btn:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+        }
+
+        .footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            font-size: 1.1em;
+        }
+
+        .explain-box {
+            background: #e8f4fc;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .explain-box h3 {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+
+        .explain-box p {
+            font-size: 1.2em;
+            line-height: 2;
+        }
+
+        .blue-box {
+            background: #f0f7ff;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .blue-box h3 {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+
+        .blue-box ul {
+            font-size: 1.2em;
+            line-height: 2.5;
+            padding-right: 40px;
+        }
+
+        .yellow-box {
+            background: #fff3cd;
+            border: 4px solid #ffc107;
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+
+        .yellow-box h3 {
+            color: #856404;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+        }
+
+        .yellow-box p {
+            font-size: 1.2em;
+            line-height: 2;
+            color: #856404;
+        }
+
+        .green-box {
+            background: #d4edda;
+            border: 4px solid #28a745;
+            border-radius: 20px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+
+        .green-box h4 {
+            color: #155724;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .green-box ul {
+            color: #155724;
+            font-size: 1.2em;
+            line-height: 2;
+            padding-right: 30px;
+        }
+
+        .red-box {
+            background: #f8d7da;
+            border: 4px solid #dc3545;
+            border-radius: 20px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+
+        .red-box h4 {
+            color: #721c24;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .red-box p {
+            color: #721c24;
+            font-size: 1.2em;
+            line-height: 2;
+        }
+
+        .teal-box {
+            background: #d1ecf1;
+            border: 4px solid #17a2b8;
+            border-radius: 20px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+
+        .teal-box h4 {
+            color: #0c5460;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .teal-box p {
+            color: #0c5460;
+            font-size: 1.2em;
+            line-height: 2;
+        }
+
+        .prompt-card {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border-right: 8px solid #27ae60;
+        }
+
+        .syntax-box {
+            background: #3498db;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            font-size: 1.5em;
+            text-align: center;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="progress-header">
+            <div class="progress-info">
+                <div>
+                    <span class="badge">المهارة 15 من 36</span>
+                    <span style="margin-right: 15px;">🔊 البيئة السردية</span>
+                </div>
+                <div>
+                    <span id="progressPercent">41.7%</span>
+                </div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill">15/36</div>
+            </div>
+        </div>
+
+        <header class="page-header">
+            <h1 class="page-title">
+                صياغة أمر لتعريف متغير int
+                <span>المهارة 15</span>
+            </h1>
+            <div class="objective">
+                <h3>🎯 الهدف التعليمي</h3>
+                <p>أن يصوغ الطالب أمراً للأداة يطلب فيه برنامج C++ يعرف متغيراً من نوع int</p>
+            </div>
+        </header>
+
+        <!-- قسم الصوت -->
+        <div class="audio-player-section">
+            <h2 class="audio-title">
+                <span>🔊</span> استمع إلى الشرح الصوتي
+                <span>🔊</span>
+            </h2>
+
+            <div class="audio-methods">
+                <!-- مشغل Google Drive -->
+                <div class="audio-method-card">
+                    <div class="method-title">
+                        <span>1</span>
+                        📀 مشغل جوجل
+                    </div>
+                    <div class="drive-player">
+                        <iframe 
+                            src="https://drive.google.com/file/d/1LLiDk97ctjuhZA0ME8b-c624zLCm84h0/preview" 
+                            class="drive-iframe"
+                            allow="autoplay">
+                        </iframe>
+                        <p style="margin-top: 10px; text-align: center; color: #2c3e50;">
+                            ✅ اضغط على زر التشغيل للاستماع
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- النص المكتوب -->
+            <div class="transcript-box">
+                <div class="transcript-title">
+                    <span>📝</span> النص الكامل للشرح الصوتي
+                </div>
+                <div class="transcript-text">
+                    <p>
+                        <span class="timestamp" onclick="seekToAudio(0)">00:00 ▶️</span>
+                        <strong>صياغة أمر لتعريف متغير int</strong><br><br>
+                        عندما تطلب من ChatGPT كتابة برنامج يعرف متغيراً من نوع int، يجب أن تكون دقيقاً في طلبك.
+                    </p>
+
+                    <p>
+                        <span class="timestamp" onclick="seekToAudio(20)">00:20 ▶️</span>
+                        <strong>الصياغة الصحيحة</strong><br><br>
+                        "اكتب برنامج C++ يعرف متغيراً اسمه sum من نوع int وقيمته 10"
+                    </p>
+
+                    <p>
+                        <span class="timestamp" onclick="seekToAudio(35)">00:35 ▶️</span>
+                        <strong>لماذا هذه الصياغة؟</strong><br><br>
+                        - تحدد اللغة: C++<br>
+                        - تحدد المطلوب: تعريف متغير<br>
+                        - تحدد اسم المتغير: sum<br>
+                        - تحدد النوع: int<br>
+                        - تحدد القيمة: 10
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- المحتوى التعليمي -->
+        <main class="content">
+            <!-- شرح صياغة الأمر -->
+            <section class="section">
+                <h2 class="section-title">
+                    <span>📚</span> شرح صياغة الأمر
+                </h2>
+                
+                <div class="explain-box">
+                    <h3>🔍 ما هو المتغير من نوع int؟</h3>
+                    <p>
+                        <strong>int</strong> هو نوع بيانات يستخدم لتخزين الأعداد الصحيحة (مثل: 5، -3، 100، 0). 
+                        عندما تطلب برنامجاً يعرف متغير int، فأنت تطلب من ChatGPT كتابة كود مثل:
+                    </p>
+                    <div class="syntax-box">
+                        int sum = 10;
+                    </div>
+                    <p>
+                        هذا السطر يعرف متغيراً اسمه sum من نوع int، ويعطيه القيمة 10.
+                    </p>
+                </div>
+
+                <!-- مكونات الطلب الجيد -->
+                <h3 style="font-size: 1.8em; margin: 30px 0 20px;">🎯 مكونات الطلب الجيد</h3>
+
+                <div class="prompt-card">
+                    <h4 style="color: white; margin-bottom: 15px;">✅ طلب متكامل لتعريف متغير int</h4>
+                    <p style="color: white; font-size: 1.3em;">"اكتب برنامج C++ يعرف متغيراً اسمه sum من نوع int وقيمته 10"</p>
+                </div>
+
+                <!-- تحليل الطلب -->
+                <div class="blue-box">
+                    <h3>📦 تحليل الطلب</h3>
+                    <table style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+                        <tr style="background: #3498db; color: white;">
+                            <th style="padding: 15px; border: 1px solid #ddd;">الجزء</th>
+                            <th style="padding: 15px; border: 1px solid #ddd;">ماذا يعني؟</th>
+                            <th style="padding: 15px; border: 1px solid #ddd;">لماذا هو مهم؟</th>
+                        </tr>
+                        <tr>
+                            <td style="padding: 15px; border: 1px solid #ddd;">"برنامج C++"</td>
+                            <td style="padding: 15px; border: 1px solid #ddd;">يحدد اللغة المطلوبة</td>
+                            <td style="padding: 15px; border: 1px solid #ddd;">حتى لا تحصل على كود بلغة أخرى</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 15px; border: 1px solid #ddd;">"يعرف متغيراً"</td>
+                            <td style="padding: 15px; border: 1px solid #ddd;">يحدد العملية المطلوبة</td>
+                            <td style="padding: 15px; border: 1px solid #ddd;">يوضح المطلوب بالضبط</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 15px; border: 1px solid #ddd;">"اسمه sum"</td>
+                            <td style="padding: 15px; border: 1px solid #ddd;">يحدد اسم المتغير</td>
+                            <td style="padding: 15px; border: 1px solid #ddd;">تتحكم في مخرجات الأداة</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 15px; border: 1px solid #ddd;">"من نوع int"</td>
+                            <td style="padding: 15px; border: 1px solid #ddd;">يحدد نوع البيانات</td>
+                            <td style="padding: 15px; border: 1px solid #ddd;">يضمن استخدام النوع الصحيح</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 15px; border: 1px solid #ddd;">"وقيمته 10"</td>
+                            <td style="padding: 15px; border: 1px solid #ddd;">يحدد القيمة الابتدائية</td>
+                            <td style="padding: 15px; border: 1px solid #ddd;">يحدد القيمة المطلوبة</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <!-- مقارنة طلبات -->
+                <h3 style="font-size: 1.8em; margin: 30px 0 20px;">📊 مقارنة بين طلب جيد وطلب سيء</h3>
+
+                <div style="display: flex; gap: 20px; margin: 30px 0; flex-wrap: wrap;">
+                    <div style="flex: 1; min-width: 250px; background: #f8d7da; padding: 25px; border-radius: 15px; border-right: 8px solid #e74c3c;">
+                        <h4 style="color: #721c24; margin-bottom: 15px;">❌ طلب سيء</h4>
+                        <p style="color: #721c24; font-size: 1.2em;">"عرف متغير"</p>
+                        <p style="color: #721c24; margin-top: 15px;">⚠️ غير محدد: لا يذكر اللغة، النوع، الاسم، القيمة</p>
+                    </div>
+                    <div style="flex: 1; min-width: 250px; background: #d4edda; padding: 25px; border-radius: 15px; border-right: 8px solid #27ae60;">
+                        <h4 style="color: #155724; margin-bottom: 15px;">✅ طلب جيد</h4>
+                        <p style="color: #155724; font-size: 1.2em;">"اكتب برنامج C++ يعرف متغيراً اسمه sum من نوع int وقيمته 10"</p>
+                        <p style="color: #155724; margin-top: 15px;">💡 محدد: يذكر كل التفاصيل</p>
+                    </div>
+                </div>
+
+                <!-- أمثلة متنوعة -->
+                <div class="yellow-box">
+                    <h3>🔬 أمثلة على طلبات مشابهة</h3>
+                    <div style="background: #2c3e50; color: white; padding: 15px; border-radius: 10px; margin: 10px 0;">
+                        <strong>📌 مثال 1:</strong> "اكتب برنامج C++ يعرف متغيراً اسمه age من نوع int وقيمته 25"
+                    </div>
+                    <div style="background: #2c3e50; color: white; padding: 15px; border-radius: 10px; margin: 10px 0;">
+                        <strong>📌 مثال 2:</strong> "برنامج C++ يعرف متغيرين: x من نوع int قيمته 5، و y من نوع int قيمته 10"
+                    </div>
+                    <div style="background: #2c3e50; color: white; padding: 15px; border-radius: 10px; margin: 10px 0;">
+                        <strong>📌 مثال 3:</strong> "برنامج C++ يعرف متغيراً من نوع int اسمه counter بدون قيمة ابتدائية"
+                    </div>
+                    <div style="background: #2c3e50; color: white; padding: 15px; border-radius: 10px; margin: 10px 0;">
+                        <strong>📌 مثال 4:</strong> "اكتب كود C++ يعرف ثابتاً من نوع int اسمه MAX قيمة 100"
+                    </div>
+                </div>
+
+                <!-- الكود المتوقع -->
+                <h3 style="font-size: 1.8em; margin: 30px 0 20px;">💻 الكود المتوقع من ChatGPT</h3>
+                <div class="code-block">
+                    <span class="code-comment">// بناءً على طلبك: "اكتب برنامج C++ يعرف متغيراً اسمه sum من نوع int وقيمته 10"</span><br>
+                    <br>
+                    #include &lt;iostream&gt;<br>
+                    using namespace std;<br>
+                    <br>
+                    int main() {<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-comment">// تعريف متغير من نوع int باسم sum وقيمته 10</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;int sum = 10;<br>
+                    <br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-comment">// طباعة قيمة المتغير</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; "قيمة المتغير sum هي: " &lt;&lt; sum &lt;&lt; endl;<br>
+                    <br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;return 0;<br>
+                    }
+                </div>
+
+                <!-- نصائح للصياغة -->
+                <div class="green-box">
+                    <h4>💡 نصائح لصياغة أفضل</h4>
+                    <ul>
+                        <li>✅ <strong>كن محدداً:</strong> اذكر نوع المتغير (int) واسمه وقيمته</li>
+                        <li>✅ <strong>اطلب أكثر من متغير:</strong> إذا كنت تريد أكثر من متغير، اطلب ذلك</li>
+                        <li>✅ <strong>اطلب طباعة القيم:</strong> أضف "مع طباعة القيم" لترى النتيجة</li>
+                        <li>✅ <strong>اطلب شرحاً:</strong> "مع تعليقات تشرح الكود"</li>
+                        <li>✅ <strong>اطلب أمثلة إضافية:</strong> "أعطني 3 أمثلة مختلفة لتعريف متغيرات int"</li>
+                    </ul>
+                </div>
+
+                <!-- أخطاء شائعة -->
+                <div class="red-box">
+                    <h4>⚠️ أخطاء شائعة في الصياغة</h4>
+                    <p>
+                        <strong>❌ عدم ذكر اللغة:</strong> "عرف متغير int" (قد تحصل على كود بلغة Python)<br>
+                        <strong>❌ عدم ذكر القيمة:</strong> "برنامج C++ يعرف متغير int" (هل يهيئه أم لا؟)<br>
+                        <strong>❌ طلب غامض:</strong> "برنامج عن المتغيرات" (عام جداً)<br>
+                        <strong>❌ نسيان اسم المتغير:</strong> "برنامج يعرف int" (int ماذا؟)<br>
+                        <strong>❌ طلب معقد جداً:</strong> ابدأ بسيطاً ثم زد التعقيد
+                    </p>
+                </div>
+
+                <!-- أسئلة متقدمة -->
+                <div class="teal-box">
+                    <h4>📝 أسئلة متقدمة يمكنك طرحها</h4>
+                    <p>
+                        "اكتب برنامج C++ يعرف 3 متغيرات من نوع int بأسماء مختلفة ويجمعهم"<br>
+                        "برنامج C++ يعرف متغير int ويطلب من المستخدم إدخال قيمته"<br>
+                        "قارن بين تعريف متغير int مع وبدون قيمة ابتدائية"<br>
+                        "ما الفرق بين int و unsigned int في C++ مع أمثلة"
+                    </p>
+                </div>
+            </section>
+
+            <!-- نشاط الطالب -->
+            <section class="activity">
+                <h3>✍️ نشاط تطبيقي</h3>
+                <p style="font-size: 1.4em; margin-bottom: 20px;">📌 اكتب الأمر الذي ستستخدمه مع ChatGPT لطلب برنامج يعرف متغيراً اسمه sum من نوع int قيمته 10</p>
+                
+                <textarea id="studentAnswer" class="fill-input" rows="5" placeholder="اكتب طلبك هنا..."></textarea>
+                
+                <button class="activity-btn" onclick="checkActivity()" id="activityBtn">إرسال</button>
+                
+                <div class="feedback" id="feedback">
+                    <strong>✅ ممتاز! صياغتك صحيحة</strong><br>
+                    الصياغة المثالية:<br>
+                    "اكتب برنامج C++ يعرف متغيراً اسمه sum من نوع int وقيمته 10"
+                </div>
+            </section>
+
+            <!-- التفاعل مع الذكاء الاصطناعي -->
+            <section class="section">
+                <h2 class="section-title">🤖 التفاعل مع الذكاء الاصطناعي</h2>
+                <p style="font-size: 1.3em; margin-bottom: 20px;">
+                    جرب هذه الطلبات مع ChatGPT:
+                </p>
+                <div style="background: #2c3e50; color: white; padding: 25px; border-radius: 15px; margin: 20px 0; font-size: 1.2em;">
+                    1️⃣ "اكتب برنامج C++ يعرف متغيرين من نوع int: الأول باسم x قيمته 5، والثاني باسم y قيمته 10، ثم يطبع مجموعهما"
+                </div>
+                <div style="background: #2c3e50; color: white; padding: 25px; border-radius: 15px; margin: 20px 0; font-size: 1.2em;">
+                    2️⃣ "برنامج C++ يعرف متغير int باسم counter بدون قيمة ابتدائية، ثم يطلب من المستخدم إدخال قيمته ويطبعها"
+                </div>
+                <div style="background: #2c3e50; color: white; padding: 25px; border-radius: 15px; margin: 20px 0; font-size: 1.2em;">
+                    3️⃣ "أعطني 5 أمثلة لتعريف متغيرات int في C++ مع شرح لكل مثال"
+                </div>
+            </section>
+        </main>
+
+        <div class="navigation">
+            <button class="nav-btn" onclick="goToPrevious()">◀ السابق</button>
+            <button class="nav-btn" onclick="window.location.href='index.html'">🏠 الرئيسية</button>
+            <button class="nav-btn" id="nextBtn" onclick="goToNext()">التالي ▶</button>
+        </div>
+
+        <footer class="footer">
+            <p>حقوق النشر محفوظة للدكتور سعودي صالح أستاذ تكنولوجيا التعليم المساعد.</p>
+        </footer>
+    </div>
+
+    <script>
+        function seekToAudio(seconds) {
+            alert('يرجى الضغط على زر التشغيل داخل مشغل جوجل أعلاه للاستماع إلى الشرح.');
+        }
+
+        let activityCompleted = false;
+
+        function checkActivity() {
+            let answer = document.getElementById('studentAnswer').value.trim();
+            let feedback = document.getElementById('feedback');
+            let nextBtn = document.getElementById('nextBtn');
+            
+            if (answer === '') {
+                alert('الرجاء كتابة إجابة');
+                return;
+            }
+
+            // كلمات مفتاحية للتحقق
+            let keywords = ['C++', 'برنامج', 'متغير', 'int', 'sum', 'قيمة', '10'];
+            let foundKeywords = keywords.filter(k => answer.includes(k));
+            
+            if (answer.length > 15 && foundKeywords.length >= 3) {
+                feedback.style.display = 'block';
+                document.getElementById('activityBtn').disabled = true;
+                activityCompleted = true;
+
+                if (typeof(Storage) !== "undefined") {
+                    let progress = JSON.parse(localStorage.getItem('narrative_env_progress')) || { completedSkills: [], lastSkill: 0 };
+                    if (!progress.completedSkills.includes(15)) {
+                        progress.completedSkills.push(15);
+                        progress.lastSkill = 15;
+                        localStorage.setItem('narrative_env_progress', JSON.stringify(progress));
+                    }
+                }
+            } else {
+                alert('الطلب غير محدد بشكل كاف. يجب أن تذكر: لغة C++، تعريف متغير، نوع int، اسم sum، القيمة 10');
+            }
+        }
+
+        function goToPrevious() {
+            window.location.href = 's14.html';
+        }
+
+        function goToNext() {
+            window.location.href = 's16.html';
+        }
+    </script>
+</body>
+</html>

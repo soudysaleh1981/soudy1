@@ -1,0 +1,971 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المهارة 11: الهيكل الأساسي لبرنامج C++ - شرح بالفيديو</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #333;
+            line-height: 1.8;
+            min-height: 100vh;
+            padding: 30px;
+            direction: rtl;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+            overflow: hidden;
+            animation: slideIn 1s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .progress-header {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            padding: 25px;
+            color: white;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .badge {
+            background: #e74c3c;
+            padding: 10px 25px;
+            border-radius: 40px;
+            font-weight: bold;
+            animation: pulse 2s infinite;
+            box-shadow: 0 0 20px rgba(231,76,60,0.5);
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .progress-bar {
+            height: 30px;
+            background: #2c3e50;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 3px solid #3498db;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 30.58%;
+            background: linear-gradient(90deg, #27ae60, #2ecc71);
+            transition: width 0.5s ease;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 10px;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .progress-fill::after {
+            content: "11/36";
+            color: white;
+            font-weight: bold;
+            position: absolute;
+            left: 5px;
+            top: 5px;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            padding: 40px;
+            text-align: center;
+            border-bottom: 5px solid #3498db;
+        }
+
+        .page-title {
+            font-size: 3em;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .page-title span {
+            background: #3498db;
+            color: white;
+            padding: 8px 25px;
+            border-radius: 40px;
+            font-size: 0.4em;
+            margin-right: 15px;
+            display: inline-block;
+        }
+
+        .objective {
+            background: white;
+            padding: 25px 40px;
+            border-radius: 60px;
+            display: inline-block;
+            border: 4px solid #3498db;
+            max-width: 900px;
+            margin: 0 auto;
+            box-shadow: 0 10px 30px rgba(52,152,219,0.3);
+        }
+
+        .objective h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .objective p {
+            font-size: 1.5em;
+            color: #34495e;
+            font-weight: bold;
+        }
+
+        /* قسم الفيديو - مشغل واحد كبير */
+        .video-player-section {
+            background: linear-gradient(135deg, #f5f7fa, #e4e8eb);
+            padding: 40px;
+            margin: 30px;
+            border-radius: 25px;
+            border: 4px solid #3498db;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .video-title {
+            font-size: 2em;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            background: white;
+            padding: 15px;
+            border-radius: 60px;
+        }
+
+        .drive-player {
+            background: #2c3e50;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .drive-iframe {
+            width: 100%;
+            height: 400px;
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .timestamp {
+            color: #3498db;
+            font-weight: bold;
+            margin-left: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+            padding: 5px 15px;
+            background: #f0f7ff;
+            border-radius: 30px;
+            border: 2px solid #3498db;
+        }
+
+        .timestamp:hover {
+            color: #e74c3c;
+            background: #ffe6e6;
+            border-color: #e74c3c;
+            transform: translateX(-5px);
+        }
+
+        .transcript-box {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            margin: 30px 0;
+            border: 3px solid #3498db;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .transcript-title {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #e8f4fc;
+            padding: 15px;
+            border-radius: 10px;
+            position: sticky;
+            top: 0;
+            background: white;
+            z-index: 10;
+        }
+
+        .transcript-text {
+            line-height: 2.2;
+            color: #34495e;
+            font-size: 1.1em;
+        }
+
+        .transcript-text p {
+            margin-bottom: 25px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-right: 5px solid #3498db;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            background: #f8f9fa;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            border-right: 10px solid #3498db;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.05);
+        }
+
+        .section-title {
+            font-size: 2.2em;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: white;
+            padding: 15px 30px;
+            border-radius: 60px;
+            display: inline-block;
+        }
+
+        .code-block {
+            background: #2c3e50;
+            color: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            font-family: 'Courier New', monospace;
+            direction: ltr;
+            text-align: left;
+            margin: 25px 0;
+            overflow-x: auto;
+            border-left: 8px solid #3498db;
+            font-size: 1.2em;
+        }
+
+        .code-comment {
+            color: #27ae60;
+            font-style: italic;
+        }
+
+        .activity {
+            background: linear-gradient(135deg, #e8f4fc, #d6eaf8);
+            border: 4px solid #3498db;
+            border-radius: 20px;
+            padding: 40px;
+            margin: 40px 0;
+        }
+
+        .activity h3 {
+            font-size: 2em;
+            margin-bottom: 25px;
+            color: #2c3e50;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .option {
+            background: white;
+            border: 4px solid #ddd;
+            border-radius: 15px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 1.2em;
+        }
+
+        .option:hover {
+            border-color: #3498db;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(52,152,219,0.3);
+        }
+
+        .option.selected {
+            border-color: #27ae60;
+            background: #d5f4e6;
+        }
+
+        .option-letter {
+            width: 45px;
+            height: 45px;
+            background: #2c3e50;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.3em;
+        }
+
+        .keyboard-container {
+            background: #2c3e50;
+            padding: 30px;
+            border-radius: 20px;
+            margin: 30px 0;
+        }
+
+        .model-code {
+            background: #1a2632;
+            color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            direction: ltr;
+            text-align: left;
+            font-family: 'Courier New', monospace;
+            font-size: 1.3em;
+            border: 3px solid #3498db;
+        }
+
+        .model-code span {
+            color: #27ae60;
+        }
+
+        .keys-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .key-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 20px;
+            border-radius: 10px;
+            font-size: 1.3em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Courier New', monospace;
+            border: 3px solid transparent;
+        }
+
+        .key-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(52,152,219,0.4);
+        }
+
+        .key-btn.selected {
+            background: #27ae60;
+            transform: scale(1.05);
+        }
+
+        .key-btn.used {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .code-area {
+            background: #1a2632;
+            color: #fff;
+            padding: 25px;
+            border-radius: 10px;
+            min-height: 150px;
+            margin: 20px 0;
+            direction: ltr;
+            text-align: left;
+            font-family: 'Courier New', monospace;
+            font-size: 1.2em;
+            border: 4px solid #3498db;
+        }
+
+        .code-line {
+            margin: 10px 0;
+            padding: 5px;
+            border-radius: 5px;
+        }
+
+        .code-line.highlight {
+            background: #27ae60;
+            color: white;
+        }
+
+        .structure-diagram {
+            background: white;
+            border: 3px solid #3498db;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 30px 0;
+            direction: ltr;
+            text-align: left;
+            font-family: 'Courier New', monospace;
+        }
+
+        .structure-line {
+            padding: 5px 0;
+            border-right: 3px solid transparent;
+        }
+
+        .structure-line.main {
+            border-right-color: #e74c3c;
+            padding-right: 15px;
+        }
+
+        .structure-line.include {
+            border-right-color: #27ae60;
+            padding-right: 15px;
+        }
+
+        .structure-line.brace {
+            border-right-color: #f39c12;
+            padding-right: 15px;
+        }
+
+        .structure-line.statement {
+            border-right-color: #3498db;
+            padding-right: 30px;
+        }
+
+        .structure-label {
+            color: #7f8c8d;
+            font-size: 0.9em;
+            margin-right: 10px;
+        }
+
+        .fill-input {
+            width: 100%;
+            padding: 20px;
+            border: 4px solid #3498db;
+            border-radius: 15px;
+            font-size: 1.2em;
+            margin: 20px 0;
+            font-family: inherit;
+        }
+
+        .activity-btn {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            border: none;
+            padding: 20px 50px;
+            border-radius: 60px;
+            font-size: 1.4em;
+            cursor: pointer;
+            margin: 20px 0;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .activity-btn:hover:not(:disabled) {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(52,152,219,0.5);
+        }
+
+        .activity-btn:disabled {
+            background: #95a5a6;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .feedback {
+            background: linear-gradient(135deg, #d5f4e6, #a3e4d7);
+            border: 5px solid #27ae60;
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px 0;
+            font-size: 1.5em;
+            text-align: center;
+            display: none;
+            font-weight: bold;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            padding: 40px;
+            background: #f8f9fa;
+            border-top: 4px solid #2c3e50;
+        }
+
+        .nav-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            border-radius: 60px;
+            font-size: 1.3em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover:not(:disabled) {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(52,152,219,0.5);
+        }
+
+        .nav-btn:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+        }
+
+        .footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            font-size: 1.1em;
+        }
+
+        .explain-box {
+            background: #e8f4fc;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .explain-box h3 {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+
+        .explain-box p {
+            font-size: 1.2em;
+            line-height: 2;
+        }
+
+        .blue-box {
+            background: #f0f7ff;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .blue-box h3 {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+
+        .blue-box ul {
+            font-size: 1.2em;
+            line-height: 2.5;
+            padding-right: 40px;
+        }
+
+        .yellow-box {
+            background: #fff3cd;
+            border: 4px solid #ffc107;
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+
+        .yellow-box h3 {
+            color: #856404;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+        }
+
+        .yellow-box p {
+            font-size: 1.2em;
+            line-height: 2;
+            color: #856404;
+        }
+
+        .green-box {
+            background: #d4edda;
+            border: 4px solid #28a745;
+            border-radius: 20px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+
+        .green-box h4 {
+            color: #155724;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .green-box ul {
+            color: #155724;
+            font-size: 1.2em;
+            line-height: 2;
+            padding-right: 30px;
+        }
+
+        .red-box {
+            background: #f8d7da;
+            border: 4px solid #dc3545;
+            border-radius: 20px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+
+        .red-box h4 {
+            color: #721c24;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .red-box p {
+            color: #721c24;
+            font-size: 1.2em;
+            line-height: 2;
+        }
+
+        .teal-box {
+            background: #d1ecf1;
+            border: 4px solid #17a2b8;
+            border-radius: 20px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+
+        .teal-box h4 {
+            color: #0c5460;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .teal-box p {
+            color: #0c5460;
+            font-size: 1.2em;
+            line-height: 2;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="progress-header">
+            <div class="progress-info">
+                <div>
+                    <span class="badge">المهارة 11 من 36</span>
+                    <span style="margin-right: 15px;">??? البيئة البصرية</span>
+                </div>
+                <div>
+                    <span id="progressPercent">30.58%</span>
+                </div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill">11/36</div>
+            </div>
+        </div>
+
+        <header class="page-header">
+            <h1 class="page-title">
+                الهيكل الأساسي لبرنامج C++
+                <span>المهارة 11</span>
+            </h1>
+            <div class="objective">
+                <h3>?? الهدف التعليمي</h3>
+                <p>أن يكتب الطالب الهيكل الأساسي لبرنامج C++ بشكل صحيح</p>
+            </div>
+        </header>
+
+        <!-- قسم الفيديو - مشغل واحد كبير -->
+        <div class="video-player-section">
+            <h2 class="video-title">
+                <span>??</span> شاهد الفيديو التعليمي
+                <span>??</span>
+            </h2>
+
+            <!-- مشغل Google Drive فقط -->
+            <div class="drive-player">
+                <iframe 
+                    src="https://drive.google.com/file/d/16exWuuus7oZk7aSt4Z91qaYfT5w0qST7/preview" 
+                    class="drive-iframe"
+                    allow="autoplay"
+                    allowfullscreen>
+                </iframe>
+                <p style="margin-top: 15px; color: white; text-align: center;">
+                    ??? استخدم أزرار التحكم داخل المشغل
+                </p>
+            </div>
+
+            <!-- النص المكتوب -->
+            <div class="transcript-box">
+                <div class="transcript-title">
+                    <span>??</span> ملخص الفيديو
+                </div>
+                <div class="transcript-text">
+                    <p>
+                        <span class="timestamp">00:00 ??</span>
+                        <strong>الهيكل الأساسي لبرنامج C++</strong><br><br>
+                        كل برنامج C++ يجب أن يبدأ بهذا الهيكل الثابت. هذا هو الهيكل الأصغر الذي يمكن أن يعمل.
+                    </p>
+
+                    <p>
+                        <span class="timestamp">00:20 ??</span>
+                        <strong>المكونات الأساسية</strong><br><br>
+                        #include &lt;iostream&gt;  // استيراد مكتبة الإدخال والإخراج<br>
+                        int main() {           // الدالة الرئيسية<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;return 0;           // إرجاع قيمة لنظام التشغيل<br>
+                        }                      // نهاية الدالة
+                    </p>
+
+                    <p>
+                        <span class="timestamp">00:45 ??</span>
+                        <strong>شرح المكونات</strong><br><br>
+                        - #include &lt;iostream&gt;: لاستيراد المكتبات<br>
+                        - int main(): الدالة الرئيسية (نقطة البداية)<br>
+                        - { }: لتحديد كتلة الأوامر<br>
+                        - return 0;: إشارة نجاح البرنامج
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- المحتوى التعليمي -->
+        <main class="content">
+            <section class="section">
+                <h2 class="section-title">
+                    <span>??</span> شرح الهيكل الأساسي
+                </h2>
+                
+                <!-- الهيكل موضح بالألوان -->
+                <div class="structure-diagram">
+                    <div class="structure-line include">
+                        <span class="structure-label">// مكتبة الإدخال والإخراج</span><br>
+                        #include &lt;iostream&gt;
+                    </div>
+                    <div class="structure-line include">
+                        using namespace std;<span class="structure-label" style="color: #27ae60;"> // اختياري</span>
+                    </div>
+                    <div class="structure-line main">
+                        <span class="structure-label">// الدالة الرئيسية</span><br>
+                        int main()
+                    </div>
+                    <div class="structure-line brace">
+                        {<span class="structure-label" style="color: #f39c12;"> // بداية الكتلة</span>
+                    </div>
+                    <div class="structure-line statement">
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-comment">// أوامر البرنامج تكتب هنا</span><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;return 0;<span class="structure-label" style="color: #3498db;"> // إنهاء البرنامج</span>
+                    </div>
+                    <div class="structure-line brace">
+                        }<span class="structure-label" style="color: #f39c12;"> // نهاية الكتلة</span>
+                    </div>
+                </div>
+
+                <div class="explain-box">
+                    <h3>?? ما هو الهيكل الأساسي؟</h3>
+                    <p>
+                        <strong>الهيكل الأساسي (Basic Structure)</strong> هو القالب الثابت الذي يبدأ به أي برنامج C++. مهما كان البرنامج بسيطاً أو معقداً، يجب أن يحتوي على هذه العناصر الأساسية.
+                    </p>
+                </div>
+
+                <!-- مكونات الهيكل -->
+                <div class="blue-box">
+                    <h3>?? مكونات الهيكل الأساسي</h3>
+                    <ul>
+                        <li><strong>#include &lt;iostream&gt;:</strong> لاستيراد مكتبة الإدخال والإخراج</li>
+                        <li><strong>int main():</strong> الدالة الرئيسية - نقطة بداية البرنامج</li>
+                        <li><strong>{ }: </strong> الأقواس المعقوفة - تحدد بداية ونهاية كتلة أوامر main</li>
+                        <li><strong>return 0;:</strong> إنهاء البرنامج وإرجاع 0 لنظام التشغيل</li>
+                    </ul>
+                </div>
+
+                <h3 style="font-size: 1.8em; margin: 30px 0 20px;">?? الهيكل الأساسي مع أمثلة</h3>
+                <div class="code-block">
+                    <span class="code-comment">// أبسط برنامج C++</span><br>
+                    #include &lt;iostream&gt;<br>
+                    using namespace std;<br>
+                    <br>
+                    int main() {<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;return 0;<br>
+                    }
+                </div>
+
+                <div class="green-box">
+                    <h4>?? نصائح مهمة</h4>
+                    <ul>
+                        <li>? احفظ الهيكل الأساسي عن ظهر قلب</li>
+                        <li>? ابدأ دائماً بـ #include &lt;iostream&gt; قبل أي شيء</li>
+                        <li>? لا تنسَ return 0; في نهاية main</li>
+                    </ul>
+                </div>
+
+                <div class="red-box">
+                    <h4>?? أخطاء شائعة</h4>
+                    <p>
+                        <strong>? نسيان #include &lt;iostream&gt;:</strong> سيظهر خطأ "cout not declared"<br>
+                        <strong>? كتابة mian بدلاً من main:</strong> سيظهر خطأ undefined reference to main<br>
+                        <strong>? نسيان قوس } في النهاية:</strong> سيظهر خطأ expected '}'
+                    </p>
+                </div>
+            </section>
+
+            <!-- نشاط الطالب - لوحة مفاتيح افتراضية -->
+            <section class="activity">
+                <h3>?? نشاط تطبيقي</h3>
+                <p style="font-size: 1.4em; margin-bottom: 20px;">?? اضغط على الأزرار بالترتيب الصحيح لتكوين الهيكل الأساسي:</p>
+                
+                <!-- النموذج الصحيح -->
+                <div class="model-code">
+                    <span>#include &lt;iostream&gt;</span><br>
+                    int main() {<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;return 0;<br>
+                    }
+                </div>
+
+                <!-- لوحة المفاتيح الافتراضية -->
+                <div class="keyboard-container">
+                    <div class="keys-grid">
+                        <button class="key-btn" onclick="addKey('#include')">#include</button>
+                        <button class="key-btn" onclick="addKey('&lt;iostream&gt;')">&lt;iostream&gt;</button>
+                        <button class="key-btn" onclick="addKey('int')">int</button>
+                        <button class="key-btn" onclick="addKey('main()')">main()</button>
+                        <button class="key-btn" onclick="addKey('{')">{</button>
+                        <button class="key-btn" onclick="addKey('}')">}</button>
+                        <button class="key-btn" onclick="addKey('return')">return</button>
+                        <button class="key-btn" onclick="addKey('0;')">0;</button>
+                        <button class="key-btn" onclick="addKey('using')">using</button>
+                        <button class="key-btn" onclick="addKey('namespace')">namespace</button>
+                        <button class="key-btn" onclick="addKey('std;')">std;</button>
+                        <button class="key-btn" onclick="resetCode()" style="background: #e67e22;">إعادة</button>
+                    </div>
+
+                    <!-- منطقة كتابة الكود -->
+                    <div class="code-area" id="codeArea">
+                        <!-- الكود سيظهر هنا -->
+                    </div>
+                </div>
+
+                <button class="activity-btn" onclick="checkActivity()" id="activityBtn">تحقق</button>
+                
+                <div class="feedback" id="feedback">
+                    <strong>? أحسنت! لكونت الهيكل الأساسي بشكل صحيح</strong><br>
+                    الهيكل الصحيح: #include &lt;iostream&gt; int main() { return 0; }
+                </div>
+            </section>
+
+            <!-- التفاعل مع الذكاء الاصطناعي -->
+            <section class="section">
+                <h2 class="section-title">?? التفاعل مع الذكاء الاصطناعي</h2>
+                <p style="font-size: 1.3em; margin-bottom: 20px;">
+                    اسأل ChatGPT بهذه الطرق:
+                </p>
+                <div style="background: #2c3e50; color: white; padding: 25px; border-radius: 15px; margin: 20px 0; font-size: 1.2em;">
+                    1?? "ما هو الهيكل الأساسي لأي برنامج C++؟"
+                </div>
+                <div style="background: #2c3e50; color: white; padding: 25px; border-radius: 15px; margin: 20px 0; font-size: 1.2em;">
+                    2?? "لماذا نكتب return 0; في نهاية الدالة main؟"
+                </div>
+                <div style="background: #2c3e50; color: white; padding: 25px; border-radius: 15px; margin: 20px 0; font-size: 1.2em;">
+                    3?? "ماذا يحدث إذا لم أكتب #include &lt;iostream&gt;؟"
+                </div>
+            </section>
+        </main>
+
+        <div class="navigation">
+            <button class="nav-btn" onclick="window.location.href='v10.html'">السابق</button>
+            <button class="nav-btn" onclick="window.location.href='index.html'">الرئيسية</button>
+            <button class="nav-btn" id="nextBtn" onclick="goToNext()">التالي</button>
+        </div>
+
+        <footer class="footer">
+            <p>حقوق النشر محفوظة للدكتور سعودي صالح أستاذ تكنولوجيا التعليم المساعد.</p>
+        </footer>
+    </div>
+
+    <script>
+        let codeLines = [];
+        let activityCompleted = false;
+
+        function addKey(key) {
+            codeLines.push(key);
+            updateCodeDisplay();
+        }
+
+        function resetCode() {
+            codeLines = [];
+            updateCodeDisplay();
+        }
+
+        function updateCodeDisplay() {
+            const codeArea = document.getElementById('codeArea');
+            codeArea.innerHTML = '';
+            
+            codeLines.forEach((item) => {
+                const span = document.createElement('span');
+                span.textContent = item + ' ';
+                span.style.color = '#27ae60';
+                codeArea.appendChild(span);
+            });
+        }
+
+        function checkActivity() {
+            let feedback = document.getElementById('feedback');
+            let nextBtn = document.getElementById('nextBtn');
+            
+            let code = codeLines.join(' ');
+            let hasInclude = code.includes('#include') && code.includes('<iostream>');
+            let hasMain = code.includes('main()');
+            let hasReturn = code.includes('return') && code.includes('0;');
+            let hasBraces = code.includes('{') && code.includes('}');
+            
+            if (hasInclude && hasMain && hasReturn && hasBraces) {
+                feedback.style.display = 'block';
+                document.getElementById('activityBtn').disabled = true;
+                nextBtn.disabled = false;
+                activityCompleted = true;
+            } else {
+                let missing = [];
+                if (!hasInclude) missing.push('#include <iostream>');
+                if (!hasMain) missing.push('int main()');
+                if (!hasReturn) missing.push('return 0;');
+                if (!hasBraces) missing.push('{ }');
+                alert('الكود غير مكتمل. العناصر الناقصة: ' + missing.join(', '));
+            }
+        }
+
+        function goToNext() {
+            if (activityCompleted) {
+                window.location.href = 'v12.html';
+            } else {
+                alert('يجب إكمال النشاط أولاً');
+            }
+        }
+    </script>
+</body>
+</html>

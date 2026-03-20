@@ -1,0 +1,1015 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المهارة 20: صياغة أمر لاستخدام if-else - شرح بالصوت</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #333;
+            line-height: 1.8;
+            min-height: 100vh;
+            padding: 30px;
+            direction: rtl;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+            overflow: hidden;
+            animation: slideIn 1s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .progress-header {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            padding: 25px;
+            color: white;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .badge {
+            background: #e74c3c;
+            padding: 10px 25px;
+            border-radius: 40px;
+            font-weight: bold;
+            animation: pulse 2s infinite;
+            box-shadow: 0 0 20px rgba(231,76,60,0.5);
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .progress-bar {
+            height: 30px;
+            background: #2c3e50;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 3px solid #3498db;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 55.56%;
+            background: linear-gradient(90deg, #27ae60, #2ecc71);
+            transition: width 0.5s ease;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 10px;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .progress-fill::after {
+            content: "20/36";
+            color: white;
+            font-weight: bold;
+            position: absolute;
+            left: 5px;
+            top: 5px;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            padding: 40px;
+            text-align: center;
+            border-bottom: 5px solid #3498db;
+        }
+
+        .page-title {
+            font-size: 3em;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .page-title span {
+            background: #3498db;
+            color: white;
+            padding: 8px 25px;
+            border-radius: 40px;
+            font-size: 0.4em;
+            margin-right: 15px;
+            display: inline-block;
+        }
+
+        .objective {
+            background: white;
+            padding: 25px 40px;
+            border-radius: 60px;
+            display: inline-block;
+            border: 4px solid #3498db;
+            max-width: 900px;
+            margin: 0 auto;
+            box-shadow: 0 10px 30px rgba(52,152,219,0.3);
+        }
+
+        .objective h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .objective p {
+            font-size: 1.5em;
+            color: #34495e;
+            font-weight: bold;
+        }
+
+        .audio-player-section {
+            background: linear-gradient(135deg, #f5f7fa, #e4e8eb);
+            padding: 40px;
+            margin: 30px;
+            border-radius: 25px;
+            border: 4px solid #3498db;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .audio-title {
+            font-size: 2em;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            background: white;
+            padding: 15px;
+            border-radius: 60px;
+        }
+        
+        .audio-methods {
+            display: block;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .audio-method-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            border: 3px solid #3498db;
+        }
+
+        .method-title {
+            font-size: 1.4em;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #e8f4fc;
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        .method-title span {
+            background: #3498db;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 30px;
+            font-size: 0.8em;
+        }
+
+        .drive-player {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 10px;
+            min-height: 100px;
+        }
+
+        .drive-iframe {
+            width: 100%;
+            height: 80px;
+            border: none;
+            border-radius: 10px;
+        }
+
+        .timestamp {
+            color: #3498db;
+            font-weight: bold;
+            margin-left: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+            padding: 5px 15px;
+            background: #f0f7ff;
+            border-radius: 30px;
+            border: 2px solid #3498db;
+        }
+
+        .timestamp:hover {
+            color: #e74c3c;
+            background: #ffe6e6;
+            border-color: #e74c3c;
+            transform: translateX(-5px);
+        }
+
+        .transcript-box {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            margin: 30px 0;
+            border: 3px solid #3498db;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .transcript-title {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #e8f4fc;
+            padding: 15px;
+            border-radius: 10px;
+            position: sticky;
+            top: 0;
+            background: white;
+            z-index: 10;
+        }
+
+        .transcript-text {
+            line-height: 2.2;
+            color: #34495e;
+            font-size: 1.1em;
+        }
+
+        .transcript-text p {
+            margin-bottom: 25px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-right: 5px solid #3498db;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            background: #f8f9fa;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            border-right: 10px solid #3498db;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.05);
+        }
+
+        .section-title {
+            font-size: 2.2em;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: white;
+            padding: 15px 30px;
+            border-radius: 60px;
+            display: inline-block;
+        }
+
+        .code-block {
+            background: #2c3e50;
+            color: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            font-family: 'Courier New', monospace;
+            direction: ltr;
+            text-align: left;
+            margin: 25px 0;
+            overflow-x: auto;
+            border-left: 8px solid #3498db;
+            font-size: 1.2em;
+        }
+
+        .code-comment {
+            color: #27ae60;
+            font-style: italic;
+        }
+
+        .activity {
+            background: linear-gradient(135deg, #e8f4fc, #d6eaf8);
+            border: 4px solid #3498db;
+            border-radius: 20px;
+            padding: 40px;
+            margin: 40px 0;
+        }
+
+        .activity h3 {
+            font-size: 2em;
+            margin-bottom: 25px;
+            color: #2c3e50;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .option {
+            background: white;
+            border: 4px solid #ddd;
+            border-radius: 15px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 1.2em;
+        }
+
+        .option:hover {
+            border-color: #3498db;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(52,152,219,0.3);
+        }
+
+        .option.selected {
+            border-color: #27ae60;
+            background: #d5f4e6;
+        }
+
+        .option-letter {
+            width: 45px;
+            height: 45px;
+            background: #2c3e50;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.3em;
+        }
+
+        .fill-input {
+            width: 100%;
+            padding: 20px;
+            border: 4px solid #3498db;
+            border-radius: 15px;
+            font-size: 1.2em;
+            margin: 20px 0;
+            font-family: inherit;
+        }
+
+        .activity-btn {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            border: none;
+            padding: 20px 50px;
+            border-radius: 60px;
+            font-size: 1.4em;
+            cursor: pointer;
+            margin: 20px 0;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .activity-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(52,152,219,0.5);
+        }
+
+        .activity-btn:disabled {
+            background: #95a5a6;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .feedback {
+            background: linear-gradient(135deg, #d5f4e6, #a3e4d7);
+            border: 5px solid #27ae60;
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px 0;
+            font-size: 1.5em;
+            text-align: center;
+            display: none;
+            font-weight: bold;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            padding: 40px;
+            background: #f8f9fa;
+            border-top: 4px solid #2c3e50;
+        }
+
+        .nav-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            border-radius: 60px;
+            font-size: 1.3em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover:not(:disabled) {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(52,152,219,0.5);
+        }
+
+        .nav-btn:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+        }
+
+        .footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            font-size: 1.1em;
+        }
+
+        .explain-box {
+            background: #e8f4fc;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .explain-box h3 {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+
+        .explain-box p {
+            font-size: 1.2em;
+            line-height: 2;
+        }
+
+        .blue-box {
+            background: #f0f7ff;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .blue-box h3 {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+
+        .blue-box ul {
+            font-size: 1.2em;
+            line-height: 2.5;
+            padding-right: 40px;
+        }
+
+        .yellow-box {
+            background: #fff3cd;
+            border: 4px solid #ffc107;
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+
+        .yellow-box h3 {
+            color: #856404;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+        }
+
+        .yellow-box p {
+            font-size: 1.2em;
+            line-height: 2;
+            color: #856404;
+        }
+
+        .green-box {
+            background: #d4edda;
+            border: 4px solid #28a745;
+            border-radius: 20px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+
+        .green-box h4 {
+            color: #155724;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .green-box ul {
+            color: #155724;
+            font-size: 1.2em;
+            line-height: 2;
+            padding-right: 30px;
+        }
+
+        .red-box {
+            background: #f8d7da;
+            border: 4px solid #dc3545;
+            border-radius: 20px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+
+        .red-box h4 {
+            color: #721c24;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .red-box p {
+            color: #721c24;
+            font-size: 1.2em;
+            line-height: 2;
+        }
+
+        .teal-box {
+            background: #d1ecf1;
+            border: 4px solid #17a2b8;
+            border-radius: 20px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+
+        .teal-box h4 {
+            color: #0c5460;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .teal-box p {
+            color: #0c5460;
+            font-size: 1.2em;
+            line-height: 2;
+        }
+
+        .prompt-card {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border-right: 8px solid #27ae60;
+        }
+
+        .syntax-box {
+            background: #3498db;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            font-size: 1.5em;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .flowchart {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            text-align: center;
+            border: 3px solid #3498db;
+        }
+
+        .flowchart-item {
+            display: inline-block;
+            padding: 15px 30px;
+            margin: 10px;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        .condition-box {
+            background: #3498db;
+            color: white;
+        }
+
+        .true-box {
+            background: #27ae60;
+            color: white;
+        }
+
+        .false-box {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .arrow-down {
+            font-size: 2em;
+            color: #3498db;
+            margin: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="progress-header">
+            <div class="progress-info">
+                <div>
+                    <span class="badge">المهارة 20 من 36</span>
+                    <span style="margin-right: 15px;">🔊 البيئة السردية</span>
+                </div>
+                <div>
+                    <span id="progressPercent">55.56%</span>
+                </div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill">20/36</div>
+            </div>
+        </div>
+
+        <header class="page-header">
+            <h1 class="page-title">
+                صياغة أمر لاستخدام if-else
+                <span>المهارة 20</span>
+            </h1>
+            <div class="objective">
+                <h3>🎯 الهدف التعليمي</h3>
+                <p>أن يصوغ الطالب أمراً للأداة يطلب فيه برنامج C++ يستخدم if-else لفحص درجة وطباعة "ناجح" أو "راسب"</p>
+            </div>
+        </header>
+
+        <!-- قسم الصوت -->
+        <div class="audio-player-section">
+            <h2 class="audio-title">
+                <span>🔊</span> استمع إلى الشرح الصوتي
+                <span>🔊</span>
+            </h2>
+
+            <div class="audio-methods">
+                <!-- مشغل Google Drive -->
+                <div class="audio-method-card">
+                    <div class="method-title">
+                        <span>1</span>
+                        📀 مشغل جوجل
+                    </div>
+                    <div class="drive-player">
+                        <iframe 
+                            src="https://drive.google.com/file/d/1ksbV1ker1VTvNrD5vvL4xyPflRLzVupv/preview" 
+                            class="drive-iframe"
+                            allow="autoplay">
+                        </iframe>
+                        <p style="margin-top: 10px; text-align: center; color: #2c3e50;">
+                            ✅ اضغط على زر التشغيل للاستماع
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- النص المكتوب -->
+            <div class="transcript-box">
+                <div class="transcript-title">
+                    <span>📝</span> النص الكامل للشرح الصوتي
+                </div>
+                <div class="transcript-text">
+                    <p>
+                        <span class="timestamp" onclick="seekToAudio(0)">00:00 ▶️</span>
+                        <strong>صياغة أمر لاستخدام if-else</strong><br><br>
+                        if-else تسمح للبرنامج باتخاذ قرار ثنائي: إذا تحقق الشرط نفذ أمراً، وإلا نفذ أمراً آخر.
+                    </p>
+
+                    <p>
+                        <span class="timestamp" onclick="seekToAudio(20)">00:20 ▶️</span>
+                        <strong>الصياغة الصحيحة</strong><br><br>
+                        "اكتب برنامج C++ يستخدم if-else لفحص درجة الطالب، ويطبع 'ناجح' إذا كانت الدرجة 50 أو أكثر و'راسب' إذا كانت أقل"
+                    </p>
+
+                    <p>
+                        <span class="timestamp" onclick="seekToAudio(40)">00:40 ▶️</span>
+                        <strong>مكونات الطلب</strong><br><br>
+                        - يحدد اللغة: C++<br>
+                        - يحدد الأداة: if-else<br>
+                        - يحدد الشرط: الدرجة >= 50<br>
+                        - يحدد النتيجتين: "ناجح" و "راسب"
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- المحتوى التعليمي -->
+        <main class="content">
+            <!-- شرح if-else -->
+            <section class="section">
+                <h2 class="section-title">
+                    <span>📚</span> شرح جملة if-else
+                </h2>
+                
+                <!-- رسم بياني مبسط -->
+                <div class="flowchart">
+                    <h3 style="margin-bottom: 30px;">🔍 آلية عمل if-else</h3>
+                    <div>
+                        <span class="flowchart-item condition-box">هل الدرجة >= 50؟</span>
+                    </div>
+                    <div class="arrow-down">↓</div>
+                    <div style="display: flex; justify-content: center; gap: 50px;">
+                        <div>
+                            <span class="flowchart-item true-box">نعم</span>
+                            <div style="margin-top: 20px;">اطبع "ناجح"</div>
+                        </div>
+                        <div>
+                            <span class="flowchart-item false-box">لا</span>
+                            <div style="margin-top: 20px;">اطبع "راسب"</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="explain-box">
+                    <h3>🔍 ما هي جملة if-else؟</h3>
+                    <p>
+                        <strong>if-else</strong> هي جملة شرطية تمكن البرنامج من اتخاذ قرار ثنائي: إذا تحقق الشرط نفذ كتلة if، وإلا نفذ كتلة else. الصيغة العامة:
+                    </p>
+                    <div class="syntax-box">
+                        if (الشرط) {<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;// أوامر إذا كان الشرط صحيحاً<br>
+                        } else {<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;// أوامر إذا كان الشرط خاطئاً<br>
+                        }
+                    </div>
+                </div>
+
+                <!-- مكونات الطلب الجيد -->
+                <h3 style="font-size: 1.8em; margin: 30px 0 20px;">🎯 مكونات الطلب الجيد</h3>
+
+                <div class="prompt-card">
+                    <h4 style="color: white; margin-bottom: 15px;">✅ طلب متكامل لاستخدام if-else</h4>
+                    <p style="color: white; font-size: 1.3em;">"اكتب برنامج C++ يستخدم if-else لفحص درجة الطالب، ويطبع 'ناجح' إذا كانت الدرجة 50 أو أكثر و'راسب' إذا كانت أقل"</p>
+                </div>
+
+                <!-- تحليل الطلب -->
+                <div class="blue-box">
+                    <h3>📦 تحليل الطلب</h3>
+                    <table style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+                        <tr style="background: #3498db; color: white;">
+                            <th style="padding: 15px; border: 1px solid #ddd;">الجزء</th>
+                            <th style="padding: 15px; border: 1px solid #ddd;">ماذا يعني؟</th>
+                            <th style="padding: 15px; border: 1px solid #ddd;">لماذا هو مهم؟</th>
+                        </tr>
+                        <tr>
+                            <td style="padding: 15px; border: 1px solid #ddd;">"برنامج C++"</td>
+                            <td style="padding: 15px; border: 1px solid #ddd;">يحدد اللغة المطلوبة</td>
+                            <td style="padding: 15px; border: 1px solid #ddd;">حتى لا تحصل على كود بلغة أخرى</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 15px; border: 1px solid #ddd;">"يستخدم if-else"</td>
+                            <td style="padding: 15px; border: 1px solid #ddd;">يحدد الأداة المطلوبة</td>
+                            <td style="padding: 15px; border: 1px solid #ddd;">يوجه الأداة لاستخدام if-else</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 15px; border: 1px solid #ddd;">"درجة الطالب"</td>
+                            <td style="padding: 15px; border: 1px solid #ddd;">يحدد المتغير</td>
+                            <td style="padding: 15px; border: 1px solid #ddd;">يعطي سياقاً واضحاً</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 15px; border: 1px solid #ddd;">"50 أو أكثر"</td>
+                            <td style="padding: 15px; border: 1px solid #ddd;">يحدد الشرط</td>
+                            <td style="padding: 15px; border: 1px solid #ddd;">يحدد متى ينفذ if</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 15px; border: 1px solid #ddd;">"ناجح" / "راسب"</td>
+                            <td style="padding: 15px; border: 1px solid #ddd;">يحدد النتيجتين</td>
+                            <td style="padding: 15px; border: 1px solid #ddd;">يحدد ماذا يفعل في كل حالة</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <!-- مقارنة طلبات -->
+                <h3 style="font-size: 1.8em; margin: 30px 0 20px;">📊 مقارنة بين طلب جيد وطلب سيء</h3>
+
+                <div style="display: flex; gap: 20px; margin: 30px 0; flex-wrap: wrap;">
+                    <div style="flex: 1; min-width: 250px; background: #f8d7da; padding: 25px; border-radius: 15px; border-right: 8px solid #e74c3c;">
+                        <h4 style="color: #721c24; margin-bottom: 15px;">❌ طلب سيء</h4>
+                        <p style="color: #721c24; font-size: 1.2em;">"استخدم if-else"</p>
+                        <p style="color: #721c24; margin-top: 15px;">⚠️ غير محدد: لا يذكر اللغة، الشرط، النتيجتين</p>
+                    </div>
+                    <div style="flex: 1; min-width: 250px; background: #d4edda; padding: 25px; border-radius: 15px; border-right: 8px solid #27ae60;">
+                        <h4 style="color: #155724; margin-bottom: 15px;">✅ طلب جيد</h4>
+                        <p style="color: #155724; font-size: 1.2em;">"برنامج C++ يستخدم if-else لفحص درجة الطالب، يطبع 'ناجح' إذا كانت >= 50 و'راسب' إذا كانت أقل"</p>
+                        <p style="color: #155724; margin-top: 15px;">💡 محدد: يذكر كل التفاصيل</p>
+                    </div>
+                </div>
+
+                <!-- أمثلة متنوعة -->
+                <div class="yellow-box">
+                    <h3>🔬 أمثلة على طلبات مشابهة</h3>
+                    <div style="background: #2c3e50; color: white; padding: 15px; border-radius: 10px; margin: 10px 0;">
+                        <strong>📌 مثال 1 - فحص العمر:</strong> "برنامج C++ يقرأ عمر المستخدم، إذا كان 18 أو أكثر يطبع 'بالغ' وإلا يطبع 'قاصر'"
+                    </div>
+                    <div style="background: #2c3e50; color: white; padding: 15px; border-radius: 10px; margin: 10px 0;">
+                        <strong>📌 مثال 2 - فحص الرقم:</strong> "برنامج C++ يقرأ رقماً، إذا كان موجباً يطبع 'موجب' وإذا كان سالباً يطبع 'سالب'"
+                    </div>
+                    <div style="background: #2c3e50; color: white; padding: 15px; border-radius: 10px; margin: 10px 0;">
+                        <strong>📌 مثال 3 - فحص الزوجي:</strong> "برنامج C++ يقرأ رقماً، إذا كان زوجياً يطبع 'زوجي' وإلا يطبع 'فردي'"
+                    </div>
+                    <div style="background: #2c3e50; color: white; padding: 15px; border-radius: 10px; margin: 10px 0;">
+                        <strong>📌 مثال 4 - فحص كلمة المرور:</strong> "برنامج C++ يطلب كلمة مرور، إذا كانت '1234' يطبع 'مرحباً' وإلا يطبع 'خطأ'"
+                    </div>
+                </div>
+
+                <!-- الكود المتوقع -->
+                <h3 style="font-size: 1.8em; margin: 30px 0 20px;">💻 الكود المتوقع من ChatGPT</h3>
+                <div class="code-block">
+                    <span class="code-comment">// بناءً على طلبك: "برنامج C++ يستخدم if-else لفحص درجة الطالب، يطبع 'ناجح' إذا كانت >= 50 و'راسب' إذا كانت أقل"</span><br>
+                    <br>
+                    #include &lt;iostream&gt;<br>
+                    using namespace std;<br>
+                    <br>
+                    int main() {<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-comment">// تعريف متغير الدرجة</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;int grade;<br>
+                    <br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-comment">// طلب إدخال الدرجة من المستخدم</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; "أدخل درجة الطالب: ";<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;cin &gt;&gt; grade;<br>
+                    <br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-comment">// استخدام if-else لفحص الدرجة</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;if (grade >= 50) {<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; "ناجح" &lt;&lt; endl;<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;} else {<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; "راسب" &lt;&lt; endl;<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;}<br>
+                    <br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;return 0;<br>
+                    }
+                </div>
+
+                <!-- if-else متعدد -->
+                <div class="teal-box">
+                    <h4>📝 if-else متعدد (if-else if-else)</h4>
+                    <div style="background: #2c3e50; color: white; padding: 15px; border-radius: 10px; margin: 10px 0;">
+                        if (grade >= 90) {<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;cout << "ممتاز";<br>
+                        } else if (grade >= 80) {<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;cout << "جيد جداً";<br>
+                        } else if (grade >= 70) {<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;cout << "جيد";<br>
+                        } else {<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;cout << "مقبول";<br>
+                        }
+                    </div>
+                </div>
+
+                <!-- نصائح -->
+                <div class="green-box">
+                    <h4>💡 نصائح لصياغة أفضل</h4>
+                    <ul>
+                        <li>✅ حدد الشرط بدقة: "أكبر من أو يساوي" أو "أكبر من"</li>
+                        <li>✅ حدد النتيجتين بوضوح: ماذا يطبع في كل حالة</li>
+                        <li>✅ حدد مصدر القيمة: من المستخدم أم قيمة ثابتة</li>
+                        <li>✅ يمكنك طلب if-else متعدد (عدة حالات)</li>
+                        <li>✅ اطلب استخدام عوامل مقارنة مناسبة</li>
+                    </ul>
+                </div>
+
+                <!-- أخطاء شائعة -->
+                <div class="red-box">
+                    <h4>⚠️ أخطاء شائعة في الصياغة</h4>
+                    <p>
+                        <strong>❌ عدم ذكر الحالة الأخرى:</strong> "برنامج if-else" (ماذا في else؟)<br>
+                        <strong>❌ شرط غير دقيق:</strong> "إذا نجح" (ما معنى نجاح؟)<br>
+                        <strong>❌ عدم تحديد اللغة:</strong> "برنامج if-else" (أي لغة؟)<br>
+                        <strong>❌ نتيجة واحدة فقط:</strong> يذكر ماذا يفعل if فقط دون else<br>
+                        <strong>❌ استخدام = بدلاً من == في الشرط:</strong> قد ينتج كوداً خاطئاً
+                    </p>
+                </div>
+
+                <!-- شروط مركبة -->
+                <div class="teal-box">
+                    <h4>📝 طلبات متقدمة</h4>
+                    <p>
+                        "برنامج C++ يقرأ درجة ويطبق if-else متعدد: ممتاز (90-100)، جيد جداً (80-89)، جيد (70-79)، مقبول (50-69)، راسب (أقل من 50)"<br><br>
+                        "برنامج C++ يقرأ رقماً ويستخدم if-else لفحص إذا كان الرقم موجباً أم سالباً أم صفر"<br><br>
+                        "برنامج C++ يحسب تكلفة الفاتورة: إذا كانت أكبر من 1000 ريال، طبق خصم 10%، وإلا لا خصم"
+                    </p>
+                </div>
+            </section>
+
+            <!-- نشاط الطالب -->
+            <section class="activity">
+                <h3>✍️ نشاط تطبيقي</h3>
+                <p style="font-size: 1.4em; margin-bottom: 20px;">📌 اكتب الأمر الذي ستستخدمه مع ChatGPT لطلب برنامج يفحص درجة الطالب ويطبع "ناجح" إذا كانت 50 أو أكثر و"راسب" إذا كانت أقل</p>
+                
+                <textarea id="studentAnswer" class="fill-input" rows="5" placeholder="اكتب طلبك هنا..."></textarea>
+                
+                <button class="activity-btn" onclick="checkActivity()" id="activityBtn">إرسال</button>
+                
+                <div class="feedback" id="feedback">
+                    <strong>✅ أحسنت! تتحكم في مسارين مختلفين</strong><br>
+                    الصياغة المثالية:<br>
+                    "اكتب برنامج C++ يستخدم if-else لفحص درجة الطالب، ويطبع 'ناجح' إذا كانت الدرجة 50 أو أكثر و'راسب' إذا كانت أقل"
+                </div>
+            </section>
+
+            <!-- التفاعل مع الذكاء الاصطناعي -->
+            <section class="section">
+                <h2 class="section-title">🤖 التفاعل مع الذكاء الاصطناعي</h2>
+                <p style="font-size: 1.3em; margin-bottom: 20px;">
+                    جرب هذه الطلبات مع ChatGPT:
+                </p>
+                <div style="background: #2c3e50; color: white; padding: 25px; border-radius: 15px; margin: 20px 0; font-size: 1.2em;">
+                    1️⃣ "برنامج C++ يقرأ درجة الطالب ويحدد التقدير باستخدام if-else متعدد (ممتاز، جيد جداً، جيد، مقبول، راسب)"
+                </div>
+                <div style="background: #2c3e50; color: white; padding: 25px; border-radius: 15px; margin: 20px 0; font-size: 1.2em;">
+                    2️⃣ "برنامج C++ يقرأ رقماً ويخبر المستخدم إذا كان الرقم موجباً أم سالباً أم صفراً"
+                </div>
+                <div style="background: #2c3e50; color: white; padding: 25px; border-radius: 15px; margin: 20px 0; font-size: 1.2em;">
+                    3️⃣ "برنامج C++ يحسب سعر التذكرة: إذا كان العمر أقل من 12 السعر 5 ريالات، إذا كان بين 12 و 60 السعر 10 ريالات، إذا كان أكبر من 60 السعر 7 ريالات"
+                </div>
+            </section>
+        </main>
+
+        <div class="navigation">
+            <button class="nav-btn" onclick="goToPrevious()">◀ السابق</button>
+            <button class="nav-btn" onclick="window.location.href='index.html'">🏠 الرئيسية</button>
+            <button class="nav-btn" id="nextBtn" onclick="goToNext()">التالي ▶</button>
+        </div>
+
+        <footer class="footer">
+            <p>حقوق النشر محفوظة للدكتور سعودي صالح أستاذ تكنولوجيا التعليم المساعد.</p>
+        </footer>
+    </div>
+
+    <script>
+        function seekToAudio(seconds) {
+            alert('يرجى الضغط على زر التشغيل داخل مشغل جوجل أعلاه للاستماع إلى الشرح.');
+        }
+
+        let activityCompleted = false;
+
+        function checkActivity() {
+            let answer = document.getElementById('studentAnswer').value.trim();
+            let feedback = document.getElementById('feedback');
+            let nextBtn = document.getElementById('nextBtn');
+            
+            if (answer === '') {
+                alert('الرجاء كتابة إجابة');
+                return;
+            }
+
+            // كلمات مفتاحية للتحقق
+            let keywords = ['C++', 'برنامج', 'if-else', 'درجة', 'ناجح', 'راسب', '50'];
+            let foundKeywords = keywords.filter(k => answer.includes(k));
+            
+            if (answer.length > 15 && foundKeywords.length >= 3) {
+                feedback.style.display = 'block';
+                document.getElementById('activityBtn').disabled = true;
+                activityCompleted = true;
+
+                if (typeof(Storage) !== "undefined") {
+                    let progress = JSON.parse(localStorage.getItem('narrative_env_progress')) || { completedSkills: [], lastSkill: 0 };
+                    if (!progress.completedSkills.includes(20)) {
+                        progress.completedSkills.push(20);
+                        progress.lastSkill = 20;
+                        localStorage.setItem('narrative_env_progress', JSON.stringify(progress));
+                    }
+                }
+            } else {
+                alert('الطلب غير محدد بشكل كاف. يجب أن تذكر: لغة C++، استخدام if-else، درجة الطالب، ناجح، راسب، شرط 50');
+            }
+        }
+
+        function goToPrevious() {
+            window.location.href = 's19.html';
+        }
+
+        function goToNext() {
+            window.location.href = 's21.html';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,1115 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المهارة 27: اكتشاف خطأ نسيان الفاصلة المنقوطة - شرح بالصوت</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #333;
+            line-height: 1.8;
+            min-height: 100vh;
+            padding: 30px;
+            direction: rtl;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+            overflow: hidden;
+            animation: slideIn 1s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .progress-header {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            padding: 25px;
+            color: white;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .badge {
+            background: #e74c3c;
+            padding: 10px 25px;
+            border-radius: 40px;
+            font-weight: bold;
+            animation: pulse 2s infinite;
+            box-shadow: 0 0 20px rgba(231,76,60,0.5);
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .progress-bar {
+            height: 30px;
+            background: #2c3e50;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 3px solid #3498db;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 75%;
+            background: linear-gradient(90deg, #27ae60, #2ecc71);
+            transition: width 0.5s ease;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 10px;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .progress-fill::after {
+            content: "27/36";
+            color: white;
+            font-weight: bold;
+            position: absolute;
+            left: 5px;
+            top: 5px;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            padding: 40px;
+            text-align: center;
+            border-bottom: 5px solid #3498db;
+        }
+
+        .page-title {
+            font-size: 3em;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .page-title span {
+            background: #3498db;
+            color: white;
+            padding: 8px 25px;
+            border-radius: 40px;
+            font-size: 0.4em;
+            margin-right: 15px;
+            display: inline-block;
+        }
+
+        .objective {
+            background: white;
+            padding: 25px 40px;
+            border-radius: 60px;
+            display: inline-block;
+            border: 4px solid #3498db;
+            max-width: 900px;
+            margin: 0 auto;
+            box-shadow: 0 10px 30px rgba(52,152,219,0.3);
+        }
+
+        .objective h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .objective p {
+            font-size: 1.5em;
+            color: #34495e;
+            font-weight: bold;
+        }
+
+        .audio-player-section {
+            background: linear-gradient(135deg, #f5f7fa, #e4e8eb);
+            padding: 40px;
+            margin: 30px;
+            border-radius: 25px;
+            border: 4px solid #3498db;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .audio-title {
+            font-size: 2em;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            background: white;
+            padding: 15px;
+            border-radius: 60px;
+        }
+        
+        .audio-methods {
+            display: block;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .audio-method-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            border: 3px solid #3498db;
+        }
+
+        .method-title {
+            font-size: 1.4em;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #e8f4fc;
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        .method-title span {
+            background: #3498db;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 30px;
+            font-size: 0.8em;
+        }
+
+        .drive-player {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 10px;
+            min-height: 100px;
+        }
+
+        .drive-iframe {
+            width: 100%;
+            height: 80px;
+            border: none;
+            border-radius: 10px;
+        }
+
+        .timestamp {
+            color: #3498db;
+            font-weight: bold;
+            margin-left: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+            padding: 5px 15px;
+            background: #f0f7ff;
+            border-radius: 30px;
+            border: 2px solid #3498db;
+        }
+
+        .timestamp:hover {
+            color: #e74c3c;
+            background: #ffe6e6;
+            border-color: #e74c3c;
+            transform: translateX(-5px);
+        }
+
+        .transcript-box {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            margin: 30px 0;
+            border: 3px solid #3498db;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .transcript-title {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #e8f4fc;
+            padding: 15px;
+            border-radius: 10px;
+            position: sticky;
+            top: 0;
+            background: white;
+            z-index: 10;
+        }
+
+        .transcript-text {
+            line-height: 2.2;
+            color: #34495e;
+            font-size: 1.1em;
+        }
+
+        .transcript-text p {
+            margin-bottom: 25px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-right: 5px solid #3498db;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            background: #f8f9fa;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            border-right: 10px solid #3498db;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.05);
+        }
+
+        .section-title {
+            font-size: 2.2em;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: white;
+            padding: 15px 30px;
+            border-radius: 60px;
+            display: inline-block;
+        }
+
+        .code-block {
+            background: #2c3e50;
+            color: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            font-family: 'Courier New', monospace;
+            direction: ltr;
+            text-align: left;
+            margin: 25px 0;
+            overflow-x: auto;
+            border-left: 8px solid #3498db;
+            font-size: 1.2em;
+        }
+
+        .code-comment {
+            color: #27ae60;
+            font-style: italic;
+        }
+
+        .activity {
+            background: linear-gradient(135deg, #e8f4fc, #d6eaf8);
+            border: 4px solid #3498db;
+            border-radius: 20px;
+            padding: 40px;
+            margin: 40px 0;
+        }
+
+        .activity h3 {
+            font-size: 2em;
+            margin-bottom: 25px;
+            color: #2c3e50;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .option {
+            background: white;
+            border: 4px solid #ddd;
+            border-radius: 15px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 1.2em;
+        }
+
+        .option:hover {
+            border-color: #3498db;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(52,152,219,0.3);
+        }
+
+        .option.selected {
+            border-color: #27ae60;
+            background: #d5f4e6;
+        }
+
+        .option-letter {
+            width: 45px;
+            height: 45px;
+            background: #2c3e50;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.3em;
+        }
+
+        .fill-input {
+            width: 100%;
+            padding: 20px;
+            border: 4px solid #3498db;
+            border-radius: 15px;
+            font-size: 1.2em;
+            margin: 20px 0;
+            font-family: inherit;
+        }
+
+        .activity-btn {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            border: none;
+            padding: 20px 50px;
+            border-radius: 60px;
+            font-size: 1.4em;
+            cursor: pointer;
+            margin: 20px 0;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .activity-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(52,152,219,0.5);
+        }
+
+        .activity-btn:disabled {
+            background: #95a5a6;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .feedback {
+            background: linear-gradient(135deg, #d5f4e6, #a3e4d7);
+            border: 5px solid #27ae60;
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px 0;
+            font-size: 1.5em;
+            text-align: center;
+            display: none;
+            font-weight: bold;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            padding: 40px;
+            background: #f8f9fa;
+            border-top: 4px solid #2c3e50;
+        }
+
+        .nav-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            border-radius: 60px;
+            font-size: 1.3em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover:not(:disabled) {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(52,152,219,0.5);
+        }
+
+        .nav-btn:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+        }
+
+        .footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            font-size: 1.1em;
+        }
+
+        .explain-box {
+            background: #e8f4fc;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .explain-box h3 {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+
+        .explain-box p {
+            font-size: 1.2em;
+            line-height: 2;
+        }
+
+        .blue-box {
+            background: #f0f7ff;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .blue-box h3 {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+
+        .blue-box ul {
+            font-size: 1.2em;
+            line-height: 2.5;
+            padding-right: 40px;
+        }
+
+        .yellow-box {
+            background: #fff3cd;
+            border: 4px solid #ffc107;
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+
+        .yellow-box h3 {
+            color: #856404;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+        }
+
+        .yellow-box p {
+            font-size: 1.2em;
+            line-height: 2;
+            color: #856404;
+        }
+
+        .green-box {
+            background: #d4edda;
+            border: 4px solid #28a745;
+            border-radius: 20px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+
+        .green-box h4 {
+            color: #155724;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .green-box ul {
+            color: #155724;
+            font-size: 1.2em;
+            line-height: 2;
+            padding-right: 30px;
+        }
+
+        .red-box {
+            background: #f8d7da;
+            border: 4px solid #dc3545;
+            border-radius: 20px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+
+        .red-box h4 {
+            color: #721c24;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .red-box p {
+            color: #721c24;
+            font-size: 1.2em;
+            line-height: 2;
+        }
+
+        .teal-box {
+            background: #d1ecf1;
+            border: 4px solid #17a2b8;
+            border-radius: 20px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+
+        .teal-box h4 {
+            color: #0c5460;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .teal-box p {
+            color: #0c5460;
+            font-size: 1.2em;
+            line-height: 2;
+        }
+
+        .prompt-card {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border-right: 8px solid #27ae60;
+        }
+
+        .syntax-box {
+            background: #3498db;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            font-size: 1.5em;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .error-code {
+            background: #2c3e50;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            direction: ltr;
+            text-align: left;
+            border-right: 8px solid #e74c3c;
+        }
+
+        .error-highlight {
+            background: #e74c3c;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .fixed-code {
+            background: #2c3e50;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            direction: ltr;
+            text-align: left;
+            border-right: 8px solid #27ae60;
+        }
+
+        .error-message {
+            background: #f8d7da;
+            border: 3px solid #e74c3c;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            color: #721c24;
+            font-family: 'Courier New', monospace;
+        }
+
+        .error-types {
+            display: flex;
+            gap: 20px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .error-type-card {
+            flex: 1;
+            min-width: 200px;
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .error-type-card.compile {
+            border-top: 5px solid #e74c3c;
+        }
+
+        .error-type-card.logical {
+            border-top: 5px solid #f39c12;
+        }
+
+        .error-type-card.runtime {
+            border-top: 5px solid #e67e22;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="progress-header">
+            <div class="progress-info">
+                <div>
+                    <span class="badge">المهارة 27 من 36</span>
+                    <span style="margin-right: 15px;">🔊 البيئة السردية</span>
+                </div>
+                <div>
+                    <span id="progressPercent">75%</span>
+                </div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill">27/36</div>
+            </div>
+        </div>
+
+        <header class="page-header">
+            <h1 class="page-title">
+                اكتشاف خطأ نسيان الفاصلة المنقوطة
+                <span>المهارة 27</span>
+            </h1>
+            <div class="objective">
+                <h3>🎯 الهدف التعليمي</h3>
+                <p>أن يكتشف الطالب الخطأ اللغوي المتمثل في نسيان الفاصلة المنقوطة ; في كود مولّد</p>
+            </div>
+        </header>
+
+        <!-- قسم الصوت -->
+        <div class="audio-player-section">
+            <h2 class="audio-title">
+                <span>🔊</span> استمع إلى الشرح الصوتي
+                <span>🔊</span>
+            </h2>
+
+            <div class="audio-methods">
+                <!-- مشغل Google Drive -->
+                <div class="audio-method-card">
+                    <div class="method-title">
+                        <span>1</span>
+                        📀 مشغل جوجل
+                    </div>
+                    <div class="drive-player">
+                        <iframe 
+                            src="https://drive.google.com/file/d/1_IJcXQg8Mi7R3IaRtHPVcXBVrtZtuOxS/preview" 
+                            class="drive-iframe"
+                            allow="autoplay">
+                        </iframe>
+                        <p style="margin-top: 10px; text-align: center; color: #2c3e50;">
+                            ✅ اضغط على زر التشغيل للاستماع
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- النص المكتوب مع التوقيتات -->
+            <div class="transcript-box">
+                <div class="transcript-title">
+                    <span>📝</span> النص الكامل للشرح الصوتي
+                </div>
+                <div class="transcript-text">
+                    <p>
+                        <span class="timestamp" onclick="seekToAudio(0)">00:00 ▶️</span>
+                        <strong>أخطاء الترجمة (Compile Errors)</strong><br><br>
+                        أخطاء الترجمة هي أخطاء لغوية تمنع تشغيل البرنامج. المترجم يكتشفها ويخبرك بها. أشهر هذه الأخطاء هو نسيان الفاصلة المنقوطة ; في نهاية الجملة.
+                    </p>
+
+                    <p>
+                        <span class="timestamp" onclick="seekToAudio(20)">00:20 ▶️</span>
+                        <strong>خطأ نسيان الفاصلة المنقوطة</strong><br><br>
+                        في لغة C++، كل عبارة (statement) يجب أن تنتهي بفاصلة منقوطة ;. إذا نسيتها، سيتوقف المترجم عند هذا السطر ويقول إنه يتوقع ; قبل كذا وكذا.
+                    </p>
+
+                    <p>
+                        <span class="timestamp" onclick="seekToAudio(40)">00:40 ▶️</span>
+                        <strong>مثال على الخطأ</strong><br><br>
+                        الكود التالي به خطأ:<br>
+                        cout << "Hello World"<br>
+                        <br>
+                        الخطأ: نسيان الفاصلة المنقوطة ; في نهاية الجملة.<br>
+                        الصواب: cout << "Hello World";
+                    </p>
+
+                    <p>
+                        <span class="timestamp" onclick="seekToAudio(55)">00:55 ▶️</span>
+                        <strong>كيف تكتشفه في كود مولّد؟</strong><br><br>
+                        افحص نهاية كل سطر من الأوامر (خاصة cout, cin, تعريف المتغيرات). إذا رأيت سطراً ينتهي بدون ;، فهذا خطأ. المترجم سيظهر لك رسالة مثل "expected ';' before ..."
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- المحتوى التعليمي -->
+        <main class="content">
+            <!-- شرح أنواع الأخطاء -->
+            <section class="section">
+                <h2 class="section-title">
+                    <span>📚</span> شرح أخطاء الترجمة
+                </h2>
+                
+                <!-- أنواع الأخطاء الرئيسية -->
+                <div class="error-types">
+                    <div class="error-type-card compile">
+                        <h4 style="color: #e74c3c;">❌ أخطاء الترجمة</h4>
+                        <p>أخطاء لغوية تمنع تشغيل البرنامج. المترجم يكتشفها.</p>
+                    </div>
+                    <div class="error-type-card logical">
+                        <h4 style="color: #f39c12;">🤔 أخطاء منطقية</h4>
+                        <p>البرنامج يعمل لكن النتيجة خاطئة. أصعب في الاكتشاف.</p>
+                    </div>
+                    <div class="error-type-card runtime">
+                        <h4 style="color: #e67e22;">💥 أخطاء تنفيذية</h4>
+                        <p>تحدث أثناء التشغيل وتوقف البرنامج فجأة.</p>
+                    </div>
+                </div>
+
+                <div class="explain-box">
+                    <h3>🔍 ما هي الفاصلة المنقوطة ; ؟</h3>
+                    <p>
+                        <strong>الفاصلة المنقوطة (Semicolon)</strong> هي علامة تستخدم في C++ لإنهاء العبارات (statements). كل أمر في C++ يجب أن ينتهي بفاصلة منقوطة، باستثناء بعض الحالات مثل #include و تعريفات الدوال.
+                    </p>
+                    <div class="syntax-box">
+                        cout << "مرحباً بالعالم";  <span class="code-comment">// ✅ صحيح</span><br>
+                        int x = 5;                 <span class="code-comment">// ✅ صحيح</span><br>
+                        return 0;                   <span class="code-comment">// ✅ صحيح</span>
+                    </div>
+                </div>
+
+                <!-- الكود الخاطئ -->
+                <h3 style="font-size: 1.8em; margin: 30px 0 20px;">❌ الكود الخاطئ (مع الخطأ)</h3>
+
+                <div class="error-code">
+                    <span class="code-comment">// هذا الكود به خطأ: نسيان الفاصلة المنقوطة</span><br>
+                    #include &lt;iostream&gt;<br>
+                    using namespace std;<br>
+                    <br>
+                    int main() {<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;int x = 10<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="error-highlight">// ^ خطأ: نسيان ;</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; "قيمة x هي: " &lt;&lt; x &lt;&lt; endl<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="error-highlight">// ^ خطأ: نسيان ;</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;return 0<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="error-highlight">// ^ خطأ: نسيان ;</span><br>
+                    }
+                </div>
+
+                <!-- رسالة الخطأ -->
+                <div class="error-message">
+                    <strong>📢 رسالة الخطأ من المترجم:</strong><br><br>
+                    main.cpp:5:9: error: expected ';' before 'cout'<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;cout << "قيمة x هي: " << x << endl<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;^~~~~<br>
+                    <br>
+                    main.cpp:7:5: error: expected ';' before '}' token<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;}<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;^
+                </div>
+
+                <!-- الكود المصحح -->
+                <h3 style="font-size: 1.8em; margin: 30px 0 20px;">✅ الكود المصحح</h3>
+
+                <div class="fixed-code">
+                    <span class="code-comment">// الكود بعد إضافة الفواصل المنقوطة</span><br>
+                    #include &lt;iostream&gt;<br>
+                    using namespace std;<br>
+                    <br>
+                    int main() {<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;int x = 10;<span class="code-comment"> // ✅ تمت إضافة ;</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; "قيمة x هي: " &lt;&lt; x &lt;&lt; endl;<span class="code-comment"> // ✅ تمت إضافة ;</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;return 0;<span class="code-comment"> // ✅ تمت إضافة ;</span><br>
+                    }
+                </div>
+
+                <!-- تحليل الخطأ -->
+                <div class="blue-box">
+                    <h3>📦 تحليل الخطأ</h3>
+                    <table style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+                        <tr style="background: #3498db; color: white;">
+                            <th style="padding: 15px; border: 1px solid #ddd;">نوع الخطأ</th>
+                            <th style="padding: 15px; border: 1px solid #ddd;">الوصف</th>
+                            <th style="padding: 15px; border: 1px solid #ddd;">كيفية الإصلاح</th>
+                        </tr>
+                        <tr>
+                            <td style="padding: 15px; border: 1px solid #ddd;">خطأ في الترجمة</td>
+                            <td style="padding: 15px; border: 1px solid #ddd;">نسيان الفاصلة المنقوطة ; في نهاية الجملة</td>
+                            <td style="padding: 15px; border: 1px solid #ddd;">إضافة ; في نهاية كل عبارة</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <!-- أمثلة على الفواصل المنقوطة -->
+                <div class="yellow-box">
+                    <h3>🔬 أماكن يجب أن تضع فيها ;</h3>
+                    <div style="background: #2c3e50; color: white; padding: 15px; border-radius: 10px; margin: 10px 0; direction: ltr; text-align: left;">
+                        <strong>✅ نهاية عبارات cout:</strong><br>
+                        cout << "Hello";
+                    </div>
+                    <div style="background: #2c3e50; color: white; padding: 15px; border-radius: 10px; margin: 10px 0; direction: ltr; text-align: left;">
+                        <strong>✅ نهاية تعريف المتغيرات:</strong><br>
+                        int x = 10;
+                    </div>
+                    <div style="background: #2c3e50; color: white; padding: 15px; border-radius: 10px; margin: 10px 0; direction: ltr; text-align: left;">
+                        <strong>✅ نهاية return:</strong><br>
+                        return 0;
+                    </div>
+                    <div style="background: #2c3e50; color: white; padding: 15px; border-radius: 10px; margin: 10px 0; direction: ltr; text-align: left;">
+                        <strong>✅ نهاية عبارات cin:</strong><br>
+                        cin >> x;
+                    </div>
+                </div>
+
+                <!-- أماكن لا تضع فيها ; -->
+                <div class="red-box">
+                    <h4>⚠️ أماكن لا تضع فيها ;</h4>
+                    <p>
+                        <strong>❌ بعد #include:</strong> #include &lt;iostream&gt; (لا توضع ; هنا)<br>
+                        <strong>❌ بعد اسم الدالة main:</strong> int main() (لا توضع ; هنا)<br>
+                        <strong>❌ بعد الأقواس { }:</strong> { } (لا توضع ; هنا)<br>
+                        <strong>❌ بعد for, while, if:</strong> for (int i=0; i<5; i++) (لا توضع ; هنا)
+                    </p>
+                </div>
+
+                <!-- أمثلة متنوعة على أخطاء مماثلة -->
+                <div class="teal-box">
+                    <h4>📝 أمثلة متنوعة على نسيان الفاصلة المنقوطة</h4>
+                    <div style="background: #2c3e50; color: white; padding: 15px; border-radius: 10px; margin: 10px 0; direction: ltr; text-align: left;">
+                        <strong>مثال 1 - خطأ:</strong><br>
+                        int age = 25<br>
+                        cout << age;<br>
+                        <span class="code-comment">// خطأ في السطر الأول</span>
+                    </div>
+                    <div style="background: #2c3e50; color: white; padding: 15px; border-radius: 10px; margin: 10px 0; direction: ltr; text-align: left;">
+                        <strong>مثال 2 - خطأ:</strong><br>
+                        int x = 5, y = 10<br>
+                        int sum = x + y;<br>
+                        <span class="code-comment">// خطأ في السطر الأول</span>
+                    </div>
+                    <div style="background: #2c3e50; color: white; padding: 15px; border-radius: 10px; margin: 10px 0; direction: ltr; text-align: left;">
+                        <strong>مثال 3 - خطأ متعدد:</strong><br>
+                        int a = 5<br>
+                        int b = 10<br>
+                        int c = a + b<br>
+                        cout << c<br>
+                        <span class="code-comment">// جميع الأسطر خطأ!</span>
+                    </div>
+                </div>
+
+                <!-- نصائح لاكتشاف الخطأ -->
+                <div class="green-box">
+                    <h4>💡 نصائح لاكتشاف نسيان الفاصلة المنقوطة</h4>
+                    <ul>
+                        <li>✅ افحص نهاية كل سطر - هل هناك ; ؟</li>
+                        <li>✅ اقرأ رسائل الخطأ - المترجم يخبرك بمكان المشكلة غالباً</li>
+                        <li>✅ استخدم محرراً يبرز الأخطاء (مثل VS Code)</li>
+                        <li>✅ انتبه للسطر الذي يلي الخطأ - قد يكون هو المشكلة</li>
+                        <li>✅ اختبر الكود بعد كل تعديل بسيط</li>
+                    </ul>
+                </div>
+
+                <!-- كيف تطلب من ChatGPT تصحيح الخطأ -->
+                <div class="prompt-card">
+                    <h4 style="color: white; margin-bottom: 15px;">🤖 كيف تطلب من ChatGPT تصحيح هذا الخطأ</h4>
+                    <p style="color: white; font-size: 1.2em;">
+                        "لدي هذا الكود C++ ولا يعمل. يظهر لي خطأ 'expected ;' في السطر 5. ما المشكلة وكيف أصلحه؟<br><br>
+                        #include &lt;iostream&gt;<br>
+                        using namespace std;<br>
+                        int main() {<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;int x = 10<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;cout << x;<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;return 0;<br>
+                        }"
+                    </p>
+                </div>
+
+                <!-- أخطاء شائعة في قراءة رسائل الخطأ -->
+                <div class="red-box">
+                    <h4>⚠️ أخطاء شائعة عند قراءة رسائل الخطأ</h4>
+                    <p>
+                        <strong>❌ الذعر من رسائل الخطأ:</strong> رسائل الخطأ صديقة لك، اقرأها بهدوء<br>
+                        <strong>❌ تجاهل رقم السطر:</strong> المترجم يخبرك أين المشكلة بالضبط<br>
+                        <strong>❌ النظر للسطر الخطأ:</strong> أحياناً يكون الخطأ في السطر السابق<br>
+                        <strong>❌ عدم فهم المصطلحات:</strong> "expected ';'" تعني "كان متوقعاً ;"
+                    </p>
+                </div>
+
+                <!-- تمارين -->
+                <div class="teal-box">
+                    <h4>📝 تمارين: اكتشف الخطأ</h4>
+                    <p>
+                        <strong>تمرين 1:</strong> اكتشف الخطأ في هذا الكود:<br>
+                        int x = 5<br>
+                        int y = 10;<br>
+                        cout << x + y;<br>
+                        <br>
+                        <strong>تمرين 2:</strong> اكتشف الخطأ:<br>
+                        cout << "مرحباً"<br>
+                        cout << "بالعالم";<br>
+                        <br>
+                        <strong>تمرين 3:</strong> اكتشف الأخطاء:<br>
+                        int a = 3, b = 4<br>
+                        int sum = a + b<br>
+                        cout << "المجموع = " << sum<br>
+                    </p>
+                </div>
+
+                <!-- مقارنة بين الصحيح والخاطئ -->
+                <h3 style="font-size: 1.8em; margin: 30px 0 20px;">📊 مقارنة: خاطئ vs صحيح</h3>
+
+                <div style="display: flex; gap: 20px; margin: 30px 0; flex-wrap: wrap;">
+                    <div style="flex: 1; min-width: 250px; background: #f8d7da; padding: 25px; border-radius: 15px; border-right: 8px solid #e74c3c;">
+                        <h4 style="color: #721c24; margin-bottom: 15px;">❌ خاطئ</h4>
+                        <p style="direction: ltr; text-align: left;">int x = 5</p>
+                        <p style="direction: ltr; text-align: left;">cout << x</p>
+                        <p style="direction: ltr; text-align: left;">return 0</p>
+                    </div>
+                    <div style="flex: 1; min-width: 250px; background: #d4edda; padding: 25px; border-radius: 15px; border-right: 8px solid #27ae60;">
+                        <h4 style="color: #155724; margin-bottom: 15px;">✅ صحيح</h4>
+                        <p style="direction: ltr; text-align: left;">int x = 5;</p>
+                        <p style="direction: ltr; text-align: left;">cout << x;</p>
+                        <p style="direction: ltr; text-align: left;">return 0;</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- نشاط الطالب -->
+            <section class="activity">
+                <h3>✍️ نشاط تطبيقي</h3>
+                <p style="font-size: 1.4em; margin-bottom: 20px;">📌 الكود التالي به خطأ. ما هو الخطأ؟</p>
+                
+                <div style="background: #2c3e50; color: white; padding: 20px; border-radius: 10px; margin-bottom: 30px; direction: ltr; text-align: left;">
+                    #include &lt;iostream&gt;<br>
+                    using namespace std;<br>
+                    int main() {<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;cout << "Hello World"<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;return 0;<br>
+                    }
+                </div>
+                
+                <div class="options" id="q1Options">
+                    <div class="option" onclick="selectOption(this, 'q1', 'a')">
+                        <div class="option-letter">أ</div>
+                        <div>استخدام cout بدون استيراد المكتبة</div>
+                    </div>
+                    <div class="option" onclick="selectOption(this, 'q1', 'b')">
+                        <div class="option-letter">ب</div>
+                        <div>علامات اقتباس خاطئة</div>
+                    </div>
+                    <div class="option" onclick="selectOption(this, 'q1', 'c')">
+                        <div class="option-letter">ج</div>
+                        <div>نسيان الفاصلة المنقوطة (;) في نهاية جملة cout</div>
+                    </div>
+                    <div class="option" onclick="selectOption(this, 'q1', 'd')">
+                        <div class="option-letter">د</div>
+                        <div>كتابة Hello بحرف كبير</div>
+                    </div>
+                </div>
+                
+                <button class="activity-btn" onclick="checkActivity()" id="activityBtn">تحقق</button>
+                
+                <div class="feedback" id="feedback">
+                    <strong>✅ ممتاز! اكتشفت خطأ الفاصلة المنقوطة</strong><br>
+                    الكود الصحيح هو:<br>
+                    cout << "Hello World";
+                </div>
+            </section>
+
+            <!-- التفاعل مع الذكاء الاصطناعي -->
+            <section class="section">
+                <h2 class="section-title">🤖 التفاعل مع الذكاء الاصطناعي</h2>
+                <p style="font-size: 1.3em; margin-bottom: 20px;">
+                    جرب هذه الطلبات مع ChatGPT:
+                </p>
+                <div style="background: #2c3e50; color: white; padding: 25px; border-radius: 15px; margin: 20px 0; font-size: 1.2em;">
+                    1️⃣ "لدي هذا الكود ويظهر لي خطأ expected ';' قبل cout. ما المشكلة؟ [ضع الكود]"
+                </div>
+                <div style="background: #2c3e50; color: white; padding: 25px; border-radius: 15px; margin: 20px 0; font-size: 1.2em;">
+                    2️⃣ "ما هي أشهر أخطاء الترجمة في C++ للمبتدئين؟"
+                </div>
+                <div style="background: #2c3e50; color: white; padding: 25px; border-radius: 15px; margin: 20px 0; font-size: 1.2em;">
+                    3️⃣ "كيف أقرأ رسائل الخطأ من مترجم C++؟"
+                </div>
+            </section>
+        </main>
+
+        <div class="navigation">
+            <button class="nav-btn" onclick="goToPrevious()">◀ السابق</button>
+            <button class="nav-btn" onclick="window.location.href='index.html'">🏠 الرئيسية</button>
+            <button class="nav-btn" id="nextBtn" onclick="goToNext()">التالي ▶</button>
+        </div>
+
+        <footer class="footer">
+            <p>حقوق النشر محفوظة للدكتور سعودي صالح أستاذ تكنولوجيا التعليم المساعد.</p>
+        </footer>
+    </div>
+
+    <script>
+        function seekToAudio(seconds) {
+            alert('يرجى الضغط على زر التشغيل داخل مشغل جوجل أعلاه للاستماع إلى الشرح.');
+        }
+
+        let selectedAnswer = '';
+        let activityCompleted = false;
+
+        function selectOption(element, questionId, value) {
+            document.querySelectorAll(`#${questionId}Options .option`).forEach(opt => opt.classList.remove('selected'));
+            element.classList.add('selected');
+            selectedAnswer = value;
+        }
+
+        function checkActivity() {
+            let feedback = document.getElementById('feedback');
+            let nextBtn = document.getElementById('nextBtn');
+            
+            if (!selectedAnswer) {
+                alert('اختر إجابة أولاً');
+                return;
+            }
+
+            if (selectedAnswer === 'c') {
+                feedback.style.display = 'block';
+                document.getElementById('activityBtn').disabled = true;
+                activityCompleted = true;
+
+                if (typeof(Storage) !== "undefined") {
+                    let progress = JSON.parse(localStorage.getItem('narrative_env_progress')) || { completedSkills: [], lastSkill: 0 };
+                    if (!progress.completedSkills.includes(27)) {
+                        progress.completedSkills.push(27);
+                        progress.lastSkill = 27;
+                        localStorage.setItem('narrative_env_progress', JSON.stringify(progress));
+                    }
+                }
+            } else {
+                alert('إجابة خاطئة، حاول مرة أخرى');
+            }
+        }
+
+        function goToPrevious() {
+            window.location.href = 's26.html';
+        }
+
+        function goToNext() {
+            window.location.href = 's28.html';
+        }
+    </script>
+</body>
+</html>

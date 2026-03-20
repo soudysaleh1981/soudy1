@@ -1,0 +1,1020 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المهارة 12: التمييز بين أجزاء البرنامج - شرح بالصوت</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #333;
+            line-height: 1.8;
+            min-height: 100vh;
+            padding: 30px;
+            direction: rtl;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+            overflow: hidden;
+            animation: slideIn 1s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .progress-header {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            padding: 25px;
+            color: white;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .badge {
+            background: #e74c3c;
+            padding: 10px 25px;
+            border-radius: 40px;
+            font-weight: bold;
+            animation: pulse 2s infinite;
+            box-shadow: 0 0 20px rgba(231,76,60,0.5);
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .progress-bar {
+            height: 30px;
+            background: #2c3e50;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 3px solid #3498db;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 33.36%;
+            background: linear-gradient(90deg, #27ae60, #2ecc71);
+            transition: width 0.5s ease;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 10px;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .progress-fill::after {
+            content: "12/36";
+            color: white;
+            font-weight: bold;
+            position: absolute;
+            left: 5px;
+            top: 5px;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            padding: 40px;
+            text-align: center;
+            border-bottom: 5px solid #3498db;
+        }
+
+        .page-title {
+            font-size: 3em;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .page-title span {
+            background: #3498db;
+            color: white;
+            padding: 8px 25px;
+            border-radius: 40px;
+            font-size: 0.4em;
+            margin-right: 15px;
+            display: inline-block;
+        }
+
+        .objective {
+            background: white;
+            padding: 25px 40px;
+            border-radius: 60px;
+            display: inline-block;
+            border: 4px solid #3498db;
+            max-width: 900px;
+            margin: 0 auto;
+            box-shadow: 0 10px 30px rgba(52,152,219,0.3);
+        }
+
+        .objective h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .objective p {
+            font-size: 1.5em;
+            color: #34495e;
+            font-weight: bold;
+        }
+
+        .audio-player-section {
+            background: linear-gradient(135deg, #f5f7fa, #e4e8eb);
+            padding: 40px;
+            margin: 30px;
+            border-radius: 25px;
+            border: 4px solid #3498db;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .audio-title {
+            font-size: 2em;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            background: white;
+            padding: 15px;
+            border-radius: 60px;
+        }
+        
+        .audio-methods {
+            display: block;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .audio-method-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            border: 3px solid #3498db;
+        }
+
+        .method-title {
+            font-size: 1.4em;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #e8f4fc;
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        .method-title span {
+            background: #3498db;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 30px;
+            font-size: 0.8em;
+        }
+
+        .drive-player {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 10px;
+            min-height: 100px;
+        }
+
+        .drive-iframe {
+            width: 100%;
+            height: 80px;
+            border: none;
+            border-radius: 10px;
+        }
+
+        .timestamp {
+            color: #3498db;
+            font-weight: bold;
+            margin-left: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+            padding: 5px 15px;
+            background: #f0f7ff;
+            border-radius: 30px;
+            border: 2px solid #3498db;
+        }
+
+        .timestamp:hover {
+            color: #e74c3c;
+            background: #ffe6e6;
+            border-color: #e74c3c;
+            transform: translateX(-5px);
+        }
+
+        .transcript-box {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            margin: 30px 0;
+            border: 3px solid #3498db;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .transcript-title {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #e8f4fc;
+            padding: 15px;
+            border-radius: 10px;
+            position: sticky;
+            top: 0;
+            background: white;
+            z-index: 10;
+        }
+
+        .transcript-text {
+            line-height: 2.2;
+            color: #34495e;
+            font-size: 1.1em;
+        }
+
+        .transcript-text p {
+            margin-bottom: 25px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-right: 5px solid #3498db;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            background: #f8f9fa;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            border-right: 10px solid #3498db;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.05);
+        }
+
+        .section-title {
+            font-size: 2.2em;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: white;
+            padding: 15px 30px;
+            border-radius: 60px;
+            display: inline-block;
+        }
+
+        .code-block {
+            background: #2c3e50;
+            color: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            font-family: 'Courier New', monospace;
+            direction: ltr;
+            text-align: left;
+            margin: 25px 0;
+            overflow-x: auto;
+            border-left: 8px solid #3498db;
+            font-size: 1.2em;
+        }
+
+        .code-comment {
+            color: #27ae60;
+            font-style: italic;
+        }
+
+        .activity {
+            background: linear-gradient(135deg, #e8f4fc, #d6eaf8);
+            border: 4px solid #3498db;
+            border-radius: 20px;
+            padding: 40px;
+            margin: 40px 0;
+        }
+
+        .activity h3 {
+            font-size: 2em;
+            margin-bottom: 25px;
+            color: #2c3e50;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .option {
+            background: white;
+            border: 4px solid #ddd;
+            border-radius: 15px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 1.2em;
+        }
+
+        .option:hover {
+            border-color: #3498db;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(52,152,219,0.3);
+        }
+
+        .option.selected {
+            border-color: #27ae60;
+            background: #d5f4e6;
+        }
+
+        .option-letter {
+            width: 45px;
+            height: 45px;
+            background: #2c3e50;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.3em;
+        }
+
+        .fill-input {
+            width: 100%;
+            padding: 20px;
+            border: 4px solid #3498db;
+            border-radius: 15px;
+            font-size: 1.2em;
+            margin: 20px 0;
+            font-family: inherit;
+        }
+
+        .activity-btn {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            border: none;
+            padding: 20px 50px;
+            border-radius: 60px;
+            font-size: 1.4em;
+            cursor: pointer;
+            margin: 20px 0;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .activity-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(52,152,219,0.5);
+        }
+
+        .activity-btn:disabled {
+            background: #95a5a6;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .feedback {
+            background: linear-gradient(135deg, #d5f4e6, #a3e4d7);
+            border: 5px solid #27ae60;
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px 0;
+            font-size: 1.5em;
+            text-align: center;
+            display: none;
+            font-weight: bold;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            padding: 40px;
+            background: #f8f9fa;
+            border-top: 4px solid #2c3e50;
+        }
+
+        .nav-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            border-radius: 60px;
+            font-size: 1.3em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover:not(:disabled) {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(52,152,219,0.5);
+        }
+
+        .nav-btn:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+        }
+
+        .footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            font-size: 1.1em;
+        }
+
+        .explain-box {
+            background: #e8f4fc;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .explain-box h3 {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+
+        .explain-box p {
+            font-size: 1.2em;
+            line-height: 2;
+        }
+
+        .blue-box {
+            background: #f0f7ff;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .blue-box h3 {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+
+        .blue-box ul {
+            font-size: 1.2em;
+            line-height: 2.5;
+            padding-right: 40px;
+        }
+
+        .yellow-box {
+            background: #fff3cd;
+            border: 4px solid #ffc107;
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+
+        .yellow-box h3 {
+            color: #856404;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+        }
+
+        .yellow-box p {
+            font-size: 1.2em;
+            line-height: 2;
+            color: #856404;
+        }
+
+        .green-box {
+            background: #d4edda;
+            border: 4px solid #28a745;
+            border-radius: 20px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+
+        .green-box h4 {
+            color: #155724;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .green-box ul {
+            color: #155724;
+            font-size: 1.2em;
+            line-height: 2;
+            padding-right: 30px;
+        }
+
+        .red-box {
+            background: #f8d7da;
+            border: 4px solid #dc3545;
+            border-radius: 20px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+
+        .red-box h4 {
+            color: #721c24;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .red-box p {
+            color: #721c24;
+            font-size: 1.2em;
+            line-height: 2;
+        }
+
+        .teal-box {
+            background: #d1ecf1;
+            border: 4px solid #17a2b8;
+            border-radius: 20px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+
+        .teal-box h4 {
+            color: #0c5460;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .teal-box p {
+            color: #0c5460;
+            font-size: 1.2em;
+            line-height: 2;
+        }
+
+        .colored-code {
+            direction: ltr;
+            text-align: left;
+            background: #2c3e50;
+            padding: 25px;
+            border-radius: 15px;
+            font-family: 'Courier New', monospace;
+            line-height: 2;
+            margin: 20px 0;
+        }
+
+        .code-line {
+            margin: 10px 0;
+            padding: 5px 0;
+        }
+
+        .include-part {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+
+        .main-part {
+            color: #f39c12;
+            font-weight: bold;
+        }
+
+        .brace-part {
+            color: #3498db;
+            font-weight: bold;
+        }
+
+        .statement-part {
+            color: #27ae60;
+            font-weight: bold;
+        }
+
+        .label-part {
+            color: #95a5a6;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="progress-header">
+            <div class="progress-info">
+                <div>
+                    <span class="badge">المهارة 12 من 36</span>
+                    <span style="margin-right: 15px;">🔊 البيئة السردية</span>
+                </div>
+                <div>
+                    <span id="progressPercent">33.36%</span>
+                </div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill">12/36</div>
+            </div>
+        </div>
+
+        <header class="page-header">
+            <h1 class="page-title">
+                التمييز بين أجزاء البرنامج
+                <span>المهارة 12</span>
+            </h1>
+            <div class="objective">
+                <h3>🎯 الهدف التعليمي</h3>
+                <p>أن يميز الطالب بين أجزاء البرنامج المختلفة (مكتبات، دالة رئيسية، أقواس، عبارات)</p>
+            </div>
+        </header>
+
+        <!-- قسم الصوت -->
+        <div class="audio-player-section">
+            <h2 class="audio-title">
+                <span>🔊</span> استمع إلى الشرح الصوتي
+                <span>🔊</span>
+            </h2>
+
+            <div class="audio-methods">
+                <!-- مشغل Google Drive -->
+                <div class="audio-method-card">
+                    <div class="method-title">
+                        <span>1</span>
+                        📀 مشغل جوجل
+                    </div>
+                    <div class="drive-player">
+                        <iframe 
+                            src="https://drive.google.com/file/d/1tizt4Mg_6m4Eti7HhoB-aJHk9YekMQ46/preview" 
+                            class="drive-iframe"
+                            allow="autoplay">
+                        </iframe>
+                        <p style="margin-top: 10px; text-align: center; color: #2c3e50;">
+                            ✅ اضغط على زر التشغيل للاستماع
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- النص المكتوب -->
+            <div class="transcript-box">
+                <div class="transcript-title">
+                    <span>📝</span> النص الكامل للشرح الصوتي
+                </div>
+                <div class="transcript-text">
+                    <p>
+                        <span class="timestamp" onclick="seekToAudio(0)">00:00 ▶️</span>
+                        <strong>أجزاء البرنامج في C++</strong><br><br>
+                        أي برنامج C++ يتكون من أربعة أجزاء رئيسية: المكتبات، الدالة الرئيسية، الأقواس، والعبارات.
+                    </p>
+
+                    <p>
+                        <span class="timestamp" onclick="seekToAudio(20)">00:20 ▶️</span>
+                        <strong>المكتبات (Libraries)</strong><br><br>
+                        تبدأ بـ #include وهي مسؤولة عن استيراد الأدوات الجاهزة. مثال: #include &lt;iostream&gt;
+                    </p>
+
+                    <p>
+                        <span class="timestamp" onclick="seekToAudio(35)">00:35 ▶️</span>
+                        <strong>الدالة الرئيسية (main function)</strong><br><br>
+                        هي نقطة بداية البرنامج. تكتب: int main()
+                    </p>
+
+                    <p>
+                        <span class="timestamp" onclick="seekToAudio(45)">00:45 ▶️</span>
+                        <strong>الأقواس {}</strong><br><br>
+                        تحدد بداية ونهاية كتلة الأوامر. كل ما بين { و } ينتمي إلى الدالة main.
+                    </p>
+
+                    <p>
+                        <span class="timestamp" onclick="seekToAudio(55)">00:55 ▶️</span>
+                        <strong>العبارات (Statements)</strong><br><br>
+                        هي الأوامر الفعلية التي ينفذها البرنامج، مثل cout و cin. كل عبارة تنتهي بفاصلة منقوطة ;
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- المحتوى التعليمي -->
+        <main class="content">
+            <!-- شرح أجزاء البرنامج -->
+            <section class="section">
+                <h2 class="section-title">
+                    <span>📚</span> شرح أجزاء البرنامج
+                </h2>
+                
+                <!-- كود ملون -->
+                <div class="colored-code">
+                    <div class="code-line">
+                        <span class="include-part">#include &lt;iostream&gt;</span> <span class="label-part">// 📚 مكتبة</span>
+                    </div>
+                    <div class="code-line">
+                        <span class="main-part">int main()</span> <span class="label-part">// 🏁 دالة رئيسية</span>
+                    </div>
+                    <div class="code-line">
+                        <span class="brace-part">{</span> <span class="label-part">// 🔲 بداية الكتلة</span>
+                    </div>
+                    <div class="code-line">
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="statement-part">cout &lt;&lt; "مرحباً بالعالم";</span> <span class="label-part">// 📝 عبارة</span>
+                    </div>
+                    <div class="code-line">
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="statement-part">return 0;</span> <span class="label-part">// 📝 عبارة</span>
+                    </div>
+                    <div class="code-line">
+                        <span class="brace-part">}</span> <span class="label-part">// 🔲 نهاية الكتلة</span>
+                    </div>
+                </div>
+
+                <!-- جدول الأجزاء -->
+                <div class="blue-box">
+                    <h3>📦 أجزاء البرنامج بالتفصيل</h3>
+                    <table style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+                        <tr style="background: #3498db; color: white;">
+                            <th style="padding: 15px; border: 1px solid #ddd;">الجزء</th>
+                            <th style="padding: 15px; border: 1px solid #ddd;">الوصف</th>
+                            <th style="padding: 15px; border: 1px solid #ddd;">مثال</th>
+                            <th style="padding: 15px; border: 1px solid #ddd;">اللون</th>
+                        </tr>
+                        <tr>
+                            <td style="padding: 15px; border: 1px solid #ddd;">📚 المكتبات</td>
+                            <td style="padding: 15px; border: 1px solid #ddd;">استيراد مكتبات جاهزة</td>
+                            <td style="padding: 15px; border: 1px solid #ddd; direction: ltr;">#include &lt;iostream&gt;</td>
+                            <td style="padding: 15px; border: 1px solid #ddd; background: #e74c3c; color: white;">أحمر</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 15px; border: 1px solid #ddd;">🏁 الدالة الرئيسية</td>
+                            <td style="padding: 15px; border: 1px solid #ddd;">نقطة بداية البرنامج</td>
+                            <td style="padding: 15px; border: 1px solid #ddd; direction: ltr;">int main()</td>
+                            <td style="padding: 15px; border: 1px solid #ddd; background: #f39c12; color: white;">برتقالي</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 15px; border: 1px solid #ddd;">🔲 الأقواس</td>
+                            <td style="padding: 15px; border: 1px solid #ddd;">تحديد كتلة الأوامر</td>
+                            <td style="padding: 15px; border: 1px solid #ddd; direction: ltr;">{ }</td>
+                            <td style="padding: 15px; border: 1px solid #ddd; background: #3498db; color: white;">أزرق</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 15px; border: 1px solid #ddd;">📝 العبارات</td>
+                            <td style="padding: 15px; border: 1px solid #ddd;">الأوامر المنفذة</td>
+                            <td style="padding: 15px; border: 1px solid #ddd; direction: ltr;">cout << "Hi";</td>
+                            <td style="padding: 15px; border: 1px solid #ddd; background: #27ae60; color: white;">أخضر</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <!-- شرح كل جزء -->
+                <div class="explain-box">
+                    <h3>📚 المكتبات (Libraries)</h3>
+                    <p>
+                        <strong>الرمز:</strong> #include &lt;اسم_المكتبة&gt;<br>
+                        <strong>الوظيفة:</strong> استيراد أكواد جاهزة لتسهيل البرمجة<br>
+                        <strong>مثال:</strong> #include &lt;iostream&gt; لاستخدام cin و cout<br>
+                        <strong>موقعها:</strong> في بداية البرنامج (قبل أي شيء)
+                    </p>
+                </div>
+
+                <div class="explain-box">
+                    <h3>🏁 الدالة الرئيسية (main function)</h3>
+                    <p>
+                        <strong>الرمز:</strong> int main()<br>
+                        <strong>الوظيفة:</strong> نقطة بداية تنفيذ البرنامج<br>
+                        <strong>مهم:</strong> أي برنامج C++ يجب أن يحتوي على دالة main واحدة فقط<br>
+                        <strong>ملاحظة:</strong> int تعني أن الدالة سترجع قيمة لنظام التشغيل
+                    </p>
+                </div>
+
+                <div class="explain-box">
+                    <h3>🔲 الأقواس {}</h3>
+                    <p>
+                        <strong>الرمز:</strong> { }<br>
+                        <strong>الوظيفة:</strong> تحديد بداية ونهاية كتلة الأوامر (Block of Code)<br>
+                        <strong>مهم:</strong> كل الأوامر التي تنتمي إلى main توضع بين { و }<br>
+                        <strong>نصيحة:</strong> تأكد من تطابق عدد الأقواس المفتوحة مع المغلقة
+                    </p>
+                </div>
+
+                <div class="explain-box">
+                    <h3>📝 العبارات (Statements)</h3>
+                    <p>
+                        <strong>الرمز:</strong> أي أمر ينتهي بفاصلة منقوطة ;<br>
+                        <strong>الوظيفة:</strong> الأوامر التي ينفذها البرنامج فعلياً<br>
+                        <strong>أمثلة:</strong> cout, cin, int x = 5;, return 0;<br>
+                        <strong>قاعدة:</strong> كل عبارة تنتهي ب ; (الفاصلة المنقوطة)
+                    </p>
+                </div>
+
+                <!-- كود تحليل -->
+                <h3 style="font-size: 1.8em; margin: 30px 0 20px;">💻 تحليل برنامج كامل</h3>
+                <div class="code-block">
+                    <span class="code-comment">// لنحلل هذا البرنامج معاً</span><br>
+                    <br>
+                    <span class="code-comment">// 1. هذا جزء المكتبات</span><br>
+                    #include &lt;iostream&gt;<br>
+                    using namespace std;<br>
+                    <br>
+                    <span class="code-comment">// 2. هذا جزء الدالة الرئيسية</span><br>
+                    int main()<br>
+                    <span class="code-comment">// 3. هذا جزء الأقواس (بداية)</span><br>
+                    {<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-comment">// 4. هذه عبارات (أوامر)</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;int age;<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; "أدخل عمرك: ";<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;cin &gt;&gt; age;<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; "عمرك: " &lt;&lt; age &lt;&lt; endl;<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;return 0;<br>
+                    <span class="code-comment">// 5. هذا جزء الأقواس (نهاية)</span><br>
+                    }
+                </div>
+
+                <!-- نصائح للتمييز -->
+                <div class="green-box">
+                    <h4>💡 نصائح للتمييز بين الأجزاء</h4>
+                    <ul>
+                        <li>✅ <strong>المكتبات:</strong> تبدأ بـ #include وتوضع في البداية</li>
+                        <li>✅ <strong>الدالة main:</strong> تكتب int main() وهي الوحيدة التي لا تنتهي ب ;</li>
+                        <li>✅ <strong>الأقواس:</strong> { و } تحيط بمجموعة من العبارات</li>
+                        <li>✅ <strong>العبارات:</strong> كل ما ينتهي ب ; (باستثناء #include)</li>
+                        <li>✅ <strong>التعليقات:</strong> تبدأ بـ // وتشرح الكود (يتجاهلها المترجم)</li>
+                    </ul>
+                </div>
+
+                <!-- أخطاء شائعة -->
+                <div class="red-box">
+                    <h4>⚠️ أخطاء شائعة في التمييز</h4>
+                    <p>
+                        <strong>❌ الخلط بين #include و using namespace:</strong> #include للمكتبات، using namespace لاختصار الأسماء<br>
+                        <strong>❌ الاعتقاد أن main() تنتهي ب ;:</strong> main() { } لا توضع ; بعد main<br>
+                        <strong>❌ نسيان أن الأقواس جزء من البرنامج:</strong> الأقواس ضرورية لتحديد الكتلة<br>
+                        <strong>❌ وضع تعليقات داخل علامات اقتباس:</strong> // للتعليق، " " للنص
+                    </p>
+                </div>
+
+                <!-- تمرين -->
+                <div class="teal-box">
+                    <h4>📝 تمرين: حدد أجزاء هذا البرنامج</h4>
+                    <div style="background: #2c3e50; color: white; padding: 20px; border-radius: 10px; direction: ltr; text-align: left;">
+                        #include &lt;iostream&gt;<br>
+                        using namespace std;<br>
+                        int main() {<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;int x = 10;<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; x;<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;return 0;<br>
+                        }
+                    </div>
+                    <p style="margin-top: 15px;">
+                        <strong>الحل:</strong><br>
+                        - المكتبات: #include &lt;iostream&gt;<br>
+                        - الدالة main: int main()<br>
+                        - الأقواس: { }<br>
+                        - العبارات: int x = 10;, cout << x;, return 0;
+                    </p>
+                </div>
+            </section>
+
+            <!-- نشاط الطالب -->
+            <section class="activity">
+                <h3>✍️ نشاط تطبيقي</h3>
+                <p style="font-size: 1.4em; margin-bottom: 20px;">📌 حدد أجزاء البرنامج التالية من الكود المعروض:</p>
+                
+                <div style="background: #2c3e50; color: white; padding: 20px; border-radius: 10px; margin-bottom: 30px; direction: ltr; text-align: left;">
+                    #include &lt;iostream&gt;<br>
+                    int main() {<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; "Hi";<br>
+                    }
+                </div>
+                
+                <div style="margin-bottom: 20px;">
+                    <label style="font-size: 1.2em; display: block; margin-bottom: 10px;">المكتبة:</label>
+                    <input type="text" id="libAnswer" class="fill-input" placeholder="اكتب هنا...">
+                </div>
+                
+                <div style="margin-bottom: 20px;">
+                    <label style="font-size: 1.2em; display: block; margin-bottom: 10px;">الدالة الرئيسية:</label>
+                    <input type="text" id="mainAnswer" class="fill-input" placeholder="اكتب هنا...">
+                </div>
+                
+                <div style="margin-bottom: 20px;">
+                    <label style="font-size: 1.2em; display: block; margin-bottom: 10px;">الأقواس:</label>
+                    <input type="text" id="braceAnswer" class="fill-input" placeholder="اكتب هنا...">
+                </div>
+                
+                <div style="margin-bottom: 20px;">
+                    <label style="font-size: 1.2em; display: block; margin-bottom: 10px;">العبارة:</label>
+                    <input type="text" id="statementAnswer" class="fill-input" placeholder="اكتب هنا...">
+                </div>
+                
+                <button class="activity-btn" onclick="checkActivity()" id="activityBtn">تحقق</button>
+                
+                <div class="feedback" id="feedback">
+                    <strong>✅ ممتاز! أصبحت تستطيع تحليل أي كود C++</strong><br>
+                    - المكتبة: #include &lt;iostream&gt;<br>
+                    - الدالة الرئيسية: int main()<br>
+                    - الأقواس: { }<br>
+                    - العبارة: cout &lt;&lt; "Hi";
+                </div>
+            </section>
+
+            <!-- التفاعل مع الذكاء الاصطناعي -->
+            <section class="section">
+                <h2 class="section-title">🤖 التفاعل مع الذكاء الاصطناعي</h2>
+                <p style="font-size: 1.3em; margin-bottom: 20px;">
+                    اسأل ChatGPT بهذه الطرق:
+                </p>
+                <div style="background: #2c3e50; color: white; padding: 25px; border-radius: 15px; margin: 20px 0; font-size: 1.2em;">
+                    1️⃣ "حلل لي هذا الكود واشرح كل جزء فيه"
+                </div>
+                <div style="background: #2c3e50; color: white; padding: 25px; border-radius: 15px; margin: 20px 0; font-size: 1.2em;">
+                    2️⃣ "ما الفرق بين المكتبات والدوال في C++؟"
+                </div>
+                <div style="background: #2c3e50; color: white; padding: 25px; border-radius: 15px; margin: 20px 0; font-size: 1.2em;">
+                    3️⃣ "لماذا نستخدم الأقواس {} في البرمجة؟"
+                </div>
+            </section>
+        </main>
+
+        <div class="navigation">
+            <button class="nav-btn" onclick="goToPrevious()">◀ السابق</button>
+            <button class="nav-btn" onclick="window.location.href='index.html'">🏠 الرئيسية</button>
+            <button class="nav-btn" id="nextBtn" onclick="goToNext()">التالي ▶</button>
+        </div>
+
+        <footer class="footer">
+            <p>حقوق النشر محفوظة للدكتور سعودي صالح أستاذ تكنولوجيا التعليم المساعد.</p>
+        </footer>
+    </div>
+
+    <script>
+        function seekToAudio(seconds) {
+            alert('يرجى الضغط على زر التشغيل داخل مشغل جوجل أعلاه للاستماع إلى الشرح.');
+        }
+
+        let activityCompleted = false;
+
+        function checkActivity() {
+            let lib = document.getElementById('libAnswer').value.trim();
+            let main = document.getElementById('mainAnswer').value.trim();
+            let brace = document.getElementById('braceAnswer').value.trim();
+            let stmt = document.getElementById('statementAnswer').value.trim();
+            
+            let feedback = document.getElementById('feedback');
+            let nextBtn = document.getElementById('nextBtn');
+            
+            if (!lib || !main || !brace || !stmt) {
+                alert('الرجاء ملء جميع الحقول');
+                return;
+            }
+
+            // تحقق بسيط
+            let libCorrect = lib.includes('#include') || lib.includes('include') || lib.includes('iostream');
+            let mainCorrect = main.includes('main()') || main.includes('main');
+            let braceCorrect = brace.includes('{') || brace.includes('}') || brace.includes('قوس');
+            let stmtCorrect = stmt.includes('cout') || stmt.includes('<<') || stmt.includes('"Hi"');
+            
+            if (libCorrect && mainCorrect && braceCorrect && stmtCorrect) {
+                feedback.style.display = 'block';
+                document.getElementById('activityBtn').disabled = true;
+                activityCompleted = true;
+
+                if (typeof(Storage) !== "undefined") {
+                    let progress = JSON.parse(localStorage.getItem('narrative_env_progress')) || { completedSkills: [], lastSkill: 0 };
+                    if (!progress.completedSkills.includes(12)) {
+                        progress.completedSkills.push(12);
+                        progress.lastSkill = 12;
+                        localStorage.setItem('narrative_env_progress', JSON.stringify(progress));
+                    }
+                }
+            } else {
+                alert('بعض الإجابات غير صحيحة، حاول مرة أخرى');
+            }
+        }
+
+        function goToPrevious() {
+            window.location.href = 's11.html';
+        }
+
+        function goToNext() {
+            window.location.href = 's13.html';
+        }
+    </script>
+</body>
+</html>

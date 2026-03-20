@@ -1,0 +1,1111 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المهارة 34: إضافة تعليقات مناسبة للكود - شرح بالصوت</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #333;
+            line-height: 1.8;
+            min-height: 100vh;
+            padding: 30px;
+            direction: rtl;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+            overflow: hidden;
+            animation: slideIn 1s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .progress-header {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            padding: 25px;
+            color: white;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .badge {
+            background: #e74c3c;
+            padding: 10px 25px;
+            border-radius: 40px;
+            font-weight: bold;
+            animation: pulse 2s infinite;
+            box-shadow: 0 0 20px rgba(231,76,60,0.5);
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .progress-bar {
+            height: 30px;
+            background: #2c3e50;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 3px solid #3498db;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 94.52%;
+            background: linear-gradient(90deg, #27ae60, #2ecc71);
+            transition: width 0.5s ease;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 10px;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .progress-fill::after {
+            content: "34/36";
+            color: white;
+            font-weight: bold;
+            position: absolute;
+            left: 5px;
+            top: 5px;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            padding: 40px;
+            text-align: center;
+            border-bottom: 5px solid #3498db;
+        }
+
+        .page-title {
+            font-size: 3em;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .page-title span {
+            background: #3498db;
+            color: white;
+            padding: 8px 25px;
+            border-radius: 40px;
+            font-size: 0.4em;
+            margin-right: 15px;
+            display: inline-block;
+        }
+
+        .objective {
+            background: white;
+            padding: 25px 40px;
+            border-radius: 60px;
+            display: inline-block;
+            border: 4px solid #3498db;
+            max-width: 900px;
+            margin: 0 auto;
+            box-shadow: 0 10px 30px rgba(52,152,219,0.3);
+        }
+
+        .objective h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .objective p {
+            font-size: 1.5em;
+            color: #34495e;
+            font-weight: bold;
+        }
+
+        .audio-player-section {
+            background: linear-gradient(135deg, #f5f7fa, #e4e8eb);
+            padding: 40px;
+            margin: 30px;
+            border-radius: 25px;
+            border: 4px solid #3498db;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .audio-title {
+            font-size: 2em;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            background: white;
+            padding: 15px;
+            border-radius: 60px;
+        }
+        
+        .audio-methods {
+            display: block;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .audio-method-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            border: 3px solid #3498db;
+        }
+
+        .method-title {
+            font-size: 1.4em;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #e8f4fc;
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        .method-title span {
+            background: #3498db;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 30px;
+            font-size: 0.8em;
+        }
+
+        .drive-player {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 10px;
+            min-height: 100px;
+        }
+
+        .drive-iframe {
+            width: 100%;
+            height: 80px;
+            border: none;
+            border-radius: 10px;
+        }
+
+        .timestamp {
+            color: #3498db;
+            font-weight: bold;
+            margin-left: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+            padding: 5px 15px;
+            background: #f0f7ff;
+            border-radius: 30px;
+            border: 2px solid #3498db;
+        }
+
+        .timestamp:hover {
+            color: #e74c3c;
+            background: #ffe6e6;
+            border-color: #e74c3c;
+            transform: translateX(-5px);
+        }
+
+        .transcript-box {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            margin: 30px 0;
+            border: 3px solid #3498db;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .transcript-title {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #e8f4fc;
+            padding: 15px;
+            border-radius: 10px;
+            position: sticky;
+            top: 0;
+            background: white;
+            z-index: 10;
+        }
+
+        .transcript-text {
+            line-height: 2.2;
+            color: #34495e;
+            font-size: 1.1em;
+        }
+
+        .transcript-text p {
+            margin-bottom: 25px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-right: 5px solid #3498db;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            background: #f8f9fa;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            border-right: 10px solid #3498db;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.05);
+        }
+
+        .section-title {
+            font-size: 2.2em;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: white;
+            padding: 15px 30px;
+            border-radius: 60px;
+            display: inline-block;
+        }
+
+        .code-block {
+            background: #2c3e50;
+            color: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            font-family: 'Courier New', monospace;
+            direction: ltr;
+            text-align: left;
+            margin: 25px 0;
+            overflow-x: auto;
+            border-left: 8px solid #3498db;
+            font-size: 1.2em;
+        }
+
+        .code-comment {
+            color: #27ae60;
+            font-style: italic;
+        }
+
+        .activity {
+            background: linear-gradient(135deg, #e8f4fc, #d6eaf8);
+            border: 4px solid #3498db;
+            border-radius: 20px;
+            padding: 40px;
+            margin: 40px 0;
+        }
+
+        .activity h3 {
+            font-size: 2em;
+            margin-bottom: 25px;
+            color: #2c3e50;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .option {
+            background: white;
+            border: 4px solid #ddd;
+            border-radius: 15px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 1.2em;
+        }
+
+        .option:hover {
+            border-color: #3498db;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(52,152,219,0.3);
+        }
+
+        .option.selected {
+            border-color: #27ae60;
+            background: #d5f4e6;
+        }
+
+        .option-letter {
+            width: 45px;
+            height: 45px;
+            background: #2c3e50;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.3em;
+        }
+
+        .fill-input {
+            width: 100%;
+            padding: 20px;
+            border: 4px solid #3498db;
+            border-radius: 15px;
+            font-size: 1.2em;
+            margin: 20px 0;
+            font-family: inherit;
+        }
+
+        .activity-btn {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            border: none;
+            padding: 20px 50px;
+            border-radius: 60px;
+            font-size: 1.4em;
+            cursor: pointer;
+            margin: 20px 0;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .activity-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(52,152,219,0.5);
+        }
+
+        .activity-btn:disabled {
+            background: #95a5a6;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .feedback {
+            background: linear-gradient(135deg, #d5f4e6, #a3e4d7);
+            border: 5px solid #27ae60;
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px 0;
+            font-size: 1.5em;
+            text-align: center;
+            display: none;
+            font-weight: bold;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            padding: 40px;
+            background: #f8f9fa;
+            border-top: 4px solid #2c3e50;
+        }
+
+        .nav-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            border-radius: 60px;
+            font-size: 1.3em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover:not(:disabled) {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(52,152,219,0.5);
+        }
+
+        .nav-btn:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+        }
+
+        .footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            font-size: 1.1em;
+        }
+
+        .explain-box {
+            background: #e8f4fc;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .explain-box h3 {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+
+        .explain-box p {
+            font-size: 1.2em;
+            line-height: 2;
+        }
+
+        .blue-box {
+            background: #f0f7ff;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .blue-box h3 {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+
+        .blue-box ul {
+            font-size: 1.2em;
+            line-height: 2.5;
+            padding-right: 40px;
+        }
+
+        .yellow-box {
+            background: #fff3cd;
+            border: 4px solid #ffc107;
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+
+        .yellow-box h3 {
+            color: #856404;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+        }
+
+        .yellow-box p {
+            font-size: 1.2em;
+            line-height: 2;
+            color: #856404;
+        }
+
+        .green-box {
+            background: #d4edda;
+            border: 4px solid #28a745;
+            border-radius: 20px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+
+        .green-box h4 {
+            color: #155724;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .green-box ul {
+            color: #155724;
+            font-size: 1.2em;
+            line-height: 2;
+            padding-right: 30px;
+        }
+
+        .red-box {
+            background: #f8d7da;
+            border: 4px solid #dc3545;
+            border-radius: 20px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+
+        .red-box h4 {
+            color: #721c24;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .red-box p {
+            color: #721c24;
+            font-size: 1.2em;
+            line-height: 2;
+        }
+
+        .teal-box {
+            background: #d1ecf1;
+            border: 4px solid #17a2b8;
+            border-radius: 20px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+
+        .teal-box h4 {
+            color: #0c5460;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .teal-box p {
+            color: #0c5460;
+            font-size: 1.2em;
+            line-height: 2;
+        }
+
+        .prompt-card {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border-right: 8px solid #27ae60;
+        }
+
+        .syntax-box {
+            background: #3498db;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            font-size: 1.5em;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .code-without-comments {
+            background: #2c3e50;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            direction: ltr;
+            text-align: left;
+            border-right: 8px solid #e74c3c;
+        }
+
+        .code-with-comments {
+            background: #2c3e50;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            direction: ltr;
+            text-align: left;
+            border-right: 8px solid #27ae60;
+        }
+
+        .comment-types {
+            display: flex;
+            gap: 20px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .comment-card {
+            flex: 1;
+            min-width: 200px;
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .comment-card.single {
+            border-top: 5px solid #3498db;
+        }
+
+        .comment-card.multi {
+            border-top: 5px solid #27ae60;
+        }
+
+        .comment-example {
+            background: #2c3e50;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            direction: ltr;
+            text-align: left;
+        }
+
+        .do-dont {
+            display: flex;
+            gap: 20px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .do-card {
+            flex: 1;
+            background: #d4edda;
+            border: 3px solid #28a745;
+            border-radius: 15px;
+            padding: 20px;
+        }
+
+        .dont-card {
+            flex: 1;
+            background: #f8d7da;
+            border: 3px solid #dc3545;
+            border-radius: 15px;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="progress-header">
+            <div class="progress-info">
+                <div>
+                    <span class="badge">المهارة 34 من 36</span>
+                    <span style="margin-right: 15px;">🔊 البيئة السردية</span>
+                </div>
+                <div>
+                    <span id="progressPercent">94.52%</span>
+                </div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill">34/36</div>
+            </div>
+        </div>
+
+        <header class="page-header">
+            <h1 class="page-title">
+                إضافة تعليقات مناسبة للكود
+                <span>المهارة 34</span>
+            </h1>
+            <div class="objective">
+                <h3>🎯 الهدف التعليمي</h3>
+                <p>أن يضيف الطالب تعليقات (Comments) مناسبة لشرح أجزاء برنامج C++ مولّد</p>
+            </div>
+        </header>
+
+        <!-- قسم الصوت -->
+        <div class="audio-player-section">
+            <h2 class="audio-title">
+                <span>🔊</span> استمع إلى الشرح الصوتي
+                <span>🔊</span>
+            </h2>
+
+            <div class="audio-methods">
+                <!-- مشغل Google Drive -->
+                <div class="audio-method-card">
+                    <div class="method-title">
+                        <span>1</span>
+                        📀 مشغل جوجل
+                    </div>
+                    <div class="drive-player">
+                        <iframe 
+                            src="https://drive.google.com/file/d/1m6bsn2qgMznbM3G2uPtEah_eR1FzJoxf/preview" 
+                            class="drive-iframe"
+                            allow="autoplay">
+                        </iframe>
+                        <p style="margin-top: 10px; text-align: center; color: #2c3e50;">
+                            ✅ اضغط على زر التشغيل للاستماع
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- النص المكتوب مع التوقيتات -->
+            <div class="transcript-box">
+                <div class="transcript-title">
+                    <span>📝</span> النص الكامل للشرح الصوتي
+                </div>
+                <div class="transcript-text">
+                    <p>
+                        <span class="timestamp" onclick="seekToAudio(0)">00:00 ▶️</span>
+                        <strong>أهمية التعليقات في الكود</strong><br><br>
+                        التعليقات (Comments) هي نصوص نكتبها في الكود لشرح ما يفعله الكود. المترجم يتجاهلها تماماً، لكنها مهمة جداً للمبرمجين الذين يقرؤون الكود.
+                    </p>
+
+                    <p>
+                        <span class="timestamp" onclick="seekToAudio(20)">00:20 ▶️</span>
+                        <strong>المشكلة</strong><br><br>
+                        الكود المولد يأتي عادة بدون تعليقات، أو بتعليقات قليلة جداً. من الصعب على مبتدئ (أو حتى محترف) فهم الهدف من كل جزء.
+                    </p>
+
+                    <p>
+                        <span class="timestamp" onclick="seekToAudio(35)">00:35 ▶️</span>
+                        <strong>الحل</strong><br><br>
+                        أضف تعليقات // (لسطر واحد) أو /* */ (لعدة أسطر) تشرح وظيفة الأجزاء المعقدة أو غير الواضحة.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- المحتوى التعليمي -->
+        <main class="content">
+            <!-- شرح التعليقات -->
+            <section class="section">
+                <h2 class="section-title">
+                    <span>📚</span> شرح التعليقات في C++
+                </h2>
+                
+                <div class="explain-box">
+                    <h3>🔍 ما هي التعليقات؟</h3>
+                    <p>
+                        <strong>التعليقات (Comments)</strong> هي نصوص نكتبها في الكود لشرح ما يفعله الكود. المترجم يتجاهلها تماماً، لكنها مهمة جداً للمبرمجين الذين يقرؤون الكود، بما فيهم أنت بعد مرور الوقت.
+                    </p>
+                    <div class="syntax-box" style="background: #f39c12;">
+                        الكود الجيد يشرح كيف، والتعليقات الجيدة تشرح لماذا.
+                    </div>
+                </div>
+
+                <!-- أنواع التعليقات -->
+                <h3 style="font-size: 1.8em; margin: 30px 0 20px;">📝 أنواع التعليقات في C++</h3>
+
+                <div class="comment-types">
+                    <div class="comment-card single">
+                        <h4 style="color: #2c3e50;">// تعليق سطر واحد</h4>
+                        <p>يستخدم لتعليق سطر واحد</p>
+                        <div class="comment-example">
+                            int x = 5; <span class="code-comment">// هذا تعليق يشرح السطر</span>
+                        </div>
+                    </div>
+                    <div class="comment-card multi">
+                        <h4 style="color: #2c3e50;">/* */ تعليق متعدد الأسطر</h4>
+                        <p>يستخدم لتعليق عدة أسطر</p>
+                        <div class="comment-example">
+                            /* هذا تعليق<br>
+                               يمتد على عدة<br>
+                               أسطر */
+                        </div>
+                    </div>
+                </div>
+
+                <!-- كود بدون تعليقات -->
+                <h3 style="font-size: 1.8em; margin: 30px 0 20px;">❌ كود بدون تعليقات (صعب الفهم)</h3>
+
+                <div class="code-without-comments">
+                    <span class="code-comment">// كود مولّد بدون تعليقات</span><br>
+                    #include &lt;iostream&gt;<br>
+                    using namespace std;<br>
+                    <br>
+                    int main() {<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;int x, y, z;<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;cin >> x >> y;<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;z = x + y;<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;if (z > 100) {<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cout << z * 0.9;<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;} else {<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cout << z;<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;}<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;return 0;<br>
+                    }<br>
+                    <span class="code-comment">// ماذا يفعل هذا الكود؟ صعب الفهم!</span>
+                </div>
+
+                <!-- كود مع تعليقات -->
+                <h3 style="font-size: 1.8em; margin: 30px 0 20px;">✅ نفس الكود مع تعليقات (واضح)</h3>
+
+                <div class="code-with-comments">
+                    <span class="code-comment">// برنامج لحساب السعر بعد الخصم</span><br>
+                    #include &lt;iostream&gt;<br>
+                    using namespace std;<br>
+                    <br>
+                    int main() {<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-comment">// تعريف متغيرات: السعر والكمية والإجمالي</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;int price, quantity, total;<br>
+                    <br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-comment">// قراءة السعر والكمية من المستخدم</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;cout << "أدخل السعر والكمية: ";<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;cin >> price >> quantity;<br>
+                    <br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-comment">// حساب الإجمالي = السعر × الكمية</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;total = price * quantity;<br>
+                    <br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-comment">// إذا كان الإجمالي أكبر من 100، طبق خصم 10%</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;if (total > 100) {<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cout << "السعر بعد الخصم: " << total * 0.9 << endl;<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;} else {<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-comment">// بدون خصم</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cout << "السعر: " << total << endl;<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;}<br>
+                    <br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;return 0;<br>
+                    }<br>
+                    <span class="code-comment">// الآن واضح: البرنامج يحسب السعر مع خصم 10% إذا تجاوز 100</span>
+                </div>
+
+                <!-- أمثلة على تعليقات جيدة وسيئة -->
+                <h3 style="font-size: 1.8em; margin: 30px 0 20px;">⚖️ تعليقات جيدة vs تعليقات سيئة</h3>
+
+                <div class="do-dont">
+                    <div class="do-card">
+                        <h4 style="color: #155724;">✅ تعليقات جيدة (تفعل)</h4>
+                        <div class="comment-example" style="background: #2c3e50;">
+                            <span class="code-comment">// التحقق من نجاح الطالب (درجة >= 50)</span><br>
+                            if (grade >= 50) { ... }
+                        </div>
+                        <div class="comment-example" style="background: #2c3e50;">
+                            <span class="code-comment">// حساب متوسط الدرجات: مجموع الدرجات ÷ عددها</span><br>
+                            average = sum / count;
+                        </div>
+                        <div class="comment-example" style="background: #2c3e50;">
+                            <span class="code-comment">// التحقق من صحة الإدخال: يجب أن يكون الرقم موجباً</span><br>
+                            if (age <= 0) { /* رسالة خطأ */ }
+                        </div>
+                    </div>
+                    <div class="dont-card">
+                        <h4 style="color: #721c24;">❌ تعليقات سيئة (لا تفعل)</h4>
+                        <div class="comment-example" style="background: #2c3e50;">
+                            <span class="code-comment">// هذا شرط</span><br>
+                            if (grade >= 50) { ... } <span class="code-comment">// واضح أنه شرط!</span>
+                        </div>
+                        <div class="comment-example" style="background: #2c3e50;">
+                            <span class="code-comment">// زيادة العداد</span><br>
+                            i++; <span class="code-comment">// هذا واضح من i++</span>
+                        </div>
+                        <div class="comment-example" style="background: #2c3e50;">
+                            <span class="code-comment">// هذا سطر مهم</span><br>
+                            x = y + z; <span class="code-comment">// أي سطر مهم؟</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- قواعد كتابة التعليقات -->
+                <div class="blue-box">
+                    <h3>📊 قواعد ذهبية لكتابة التعليقات</h3>
+                    <table style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+                        <tr style="background: #3498db; color: white;">
+                            <th style="padding: 15px; border: 1px solid #ddd;">القاعدة</th>
+                            <th style="padding: 15px; border: 1px solid #ddd;">الشرح</th>
+                            <th style="padding: 15px; border: 1px solid #ddd;">مثال</th>
+                        </tr>
+                        <tr>
+                            <td style="padding: 15px; border: 1px solid #ddd;">اشرح لماذا، ليس كيف</td>
+                            <td style="padding: 15px; border: 1px solid #ddd;">الكود يشرح كيف، التعليقات تشرح لماذا</td>
+                            <td style="padding: 15px; border: 1px solid #ddd;">// تطبيق خصم 10% للطلاب المتفوقين</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 15px; border: 1px solid #ddd;">كن واضحاً ومختصراً</td>
+                            <td style="padding: 15px; border: 1px solid #ddd;">لا تطل في الشرح، ولا تختصر بشكل مفرط</td>
+                            <td style="padding: 15px; border: 1px solid #ddd;">// حساب المتوسط، وليس // ح م</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 15px; border: 1px solid #ddd;">حدث التعليقات مع الكود</td>
+                            <td style="padding: 15px; border: 1px solid #ddd;">تعليق قديم أسوأ من عدم وجود تعليق</td>
+                            <td style="padding: 15px; border: 1px solid #ddd;">إذا غيرت الكود، غير التعليق</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 15px; border: 1px solid #ddd;">لا تشرح الواضح</td>
+                            <td style="padding: 15px; border: 1px solid #ddd;">لا تضع تعليقاً على i++ أنه زيادة</td>
+                            <td style="padding: 15px; border: 1px solid #ddd;">❌ i++; // زيادة i</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <!-- متى نستخدم التعليقات -->
+                <div class="yellow-box">
+                    <h3>🔬 متى نستخدم التعليقات؟</h3>
+                    <ul>
+                        <li><strong>شرح أجزاء معقدة:</strong> خوارزميات، حسابات رياضية</li>
+                        <li><strong>توثيق الدوال:</strong> ماذا تفعل الدالة، المدخلات، المخرجات</li>
+                        <li><strong>توضيح سبب اختيار طريقة معينة:</strong> لماذا استخدمت هذه الطريقة</li>
+                        <li><strong>تحذيرات:</strong> "هذا الكود لا يعمل مع الأعداد السالبة"</li>
+                        <li><strong>TODO:</strong> مهام مستقبلية، أشياء ناقصة</li>
+                        <li><strong>حقوق النشر والمؤلف:</strong> من كتب الكود ومتى</li>
+                    </ul>
+                </div>
+
+                <!-- كيف تطلب من ChatGPT إضافة تعليقات -->
+                <div class="prompt-card">
+                    <h4 style="color: white; margin-bottom: 15px;">🤖 كيف تطلب من ChatGPT إضافة تعليقات</h4>
+                    <p style="color: white; font-size: 1.2em;">
+                        "لدي هذا الكود C++. أضف تعليقات مناسبة تشرح ما يفعله كل جزء.<br><br>
+                        #include &lt;iostream&gt;<br>
+                        using namespace std;<br>
+                        int main() {<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;int x, y;<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;cin >> x >> y;<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;if (x > y) {<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cout << x << " أكبر";<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;} else {<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cout << y << " أكبر";<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;}<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;return 0;<br>
+                        }"
+                    </p>
+                </div>
+
+                <!-- نصائح للتعليقات -->
+                <div class="green-box">
+                    <h4>💡 نصائح لكتابة تعليقات أفضل</h4>
+                    <ul>
+                        <li>✅ اكتب التعليقات أثناء كتابة الكود، ليس بعد الانتهاء</li>
+                        <li>✅ استخدم اللغة التي يفهمها فريقك (عربي أو إنجليزي)</li>
+                        <li>✅ للمتغيرات المعقدة، اشرح ما تمثله</li>
+                        <li>✅ للحلقات الشرطية المعقدة، اشرح المنطق</li>
+                        <li>✅ استخدم تعليقات TODO للأشياء الناقصة</li>
+                        <li>✅ راجع تعليقاتك بعد فترة - هل لا تزال مفيدة؟</li>
+                    </ul>
+                </div>
+
+                <!-- أمثلة إضافية -->
+                <div class="teal-box">
+                    <h4>📋 أمثلة على تعليقات مفيدة</h4>
+                    <div class="comment-example">
+                        <span class="code-comment">// TODO: إضافة التحقق من صحة الإدخال (الأرقام فقط)</span>
+                    </div>
+                    <div class="comment-example">
+                        <span class="code-comment">// تحذير: هذا الكود يفترض أن المصفوفة مرتبة تصاعدياً</span>
+                    </div>
+                    <div class="comment-example">
+                        <span class="code-comment">// تم التعديل: إضافة معالجة حالة القسمة على صفر - 15/3/2024</span>
+                    </div>
+                    <div class="comment-example">
+                        <span class="code-comment">/* هذه الدالة تحسب جذر تربيعي باستخدام خوارزمية نيوتن-رافسون */</span>
+                    </div>
+                </div>
+
+                <!-- تمرين -->
+                <div class="red-box">
+                    <h4>⚠️ تمرين: حسّن هذه التعليقات</h4>
+                    <p>
+                        <strong>التعليق الأصلي:</strong> // هذا متغير<br>
+                        <strong>التحسين:</strong> // تخزين درجة حرارة المريض بالسيليزية<br>
+                        <br>
+                        <strong>التعليق الأصلي:</strong> // حلقة<br>
+                        <strong>التحسين:</strong> // طباعة جميع عناصر المصفوفة<br>
+                        <br>
+                        <strong>التعليق الأصلي:</strong> // شرط<br>
+                        <strong>التحسين:</strong> // التحقق من صلاحية المستخدم للدخول
+                    </p>
+                </div>
+            </section>
+
+            <!-- نشاط الطالب -->
+            <section class="activity">
+                <h3>✍️ نشاط تطبيقي</h3>
+                <p style="font-size: 1.4em; margin-bottom: 20px;">📌 أي من التعليقات التالية مناسب للكود: if (grade >= 50) { cout << "ناجح"; }</p>
+                
+                <div class="options" id="q1Options">
+                    <div class="option" onclick="selectOption(this, 'q1', 'a')">
+                        <div class="option-letter">أ</div>
+                        <div>// هذا شرط</div>
+                    </div>
+                    <div class="option" onclick="selectOption(this, 'q1', 'b')">
+                        <div class="option-letter">ب</div>
+                        <div>// طباعة</div>
+                    </div>
+                    <div class="option" onclick="selectOption(this, 'q1', 'c')">
+                        <div class="option-letter">ج</div>
+                        <div>// كود</div>
+                    </div>
+                    <div class="option" onclick="selectOption(this, 'q1', 'd')">
+                        <div class="option-letter">د</div>
+                        <div>// التحقق من نجاح الطالب</div>
+                    </div>
+                </div>
+                
+                <button class="activity-btn" onclick="checkActivity()" id="activityBtn">تحقق</button>
+                
+                <div class="feedback" id="feedback">
+                    <strong>✅ أحسنت! التعليقات توثق عملك للآخرين</strong><br>
+                    التعليق المناسب يشرح الهدف من الكود، وليس ما هو واضح.
+                </div>
+            </section>
+
+            <!-- التفاعل مع الذكاء الاصطناعي -->
+            <section class="section">
+                <h2 class="section-title">🤖 التفاعل مع الذكاء الاصطناعي</h2>
+                <p style="font-size: 1.3em; margin-bottom: 20px;">
+                    جرب هذه الطلبات مع ChatGPT:
+                </p>
+                <div style="background: #2c3e50; color: white; padding: 25px; border-radius: 15px; margin: 20px 0; font-size: 1.2em;">
+                    1️⃣ "أضف تعليقات مناسبة لهذا الكود: [ضع كوداً]"
+                </div>
+                <div style="background: #2c3e50; color: white; padding: 25px; border-radius: 15px; margin: 20px 0; font-size: 1.2em;">
+                    2️⃣ "ما هي أفضل الممارسات لكتابة التعليقات في C++؟"
+                </div>
+                <div style="background: #2c3e50; color: white; padding: 25px; border-radius: 15px; margin: 20px 0; font-size: 1.2em;">
+                    3️⃣ "متى تكون التعليقات ضرورية ومتى تكون زائدة عن الحاجة؟"
+                </div>
+            </section>
+        </main>
+
+        <div class="navigation">
+            <button class="nav-btn" onclick="goToPrevious()">◀ السابق</button>
+            <button class="nav-btn" onclick="window.location.href='index.html'">🏠 الرئيسية</button>
+            <button class="nav-btn" id="nextBtn" onclick="window.location.href='s35.html'">التالي ▶</button>
+        </div>
+
+        <footer class="footer">
+            <p>حقوق النشر محفوظة للدكتور سعودي صالح أستاذ تكنولوجيا التعليم المساعد.</p>
+        </footer>
+    </div>
+
+    <script>
+        function seekToAudio(seconds) {
+            alert('يرجى الضغط على زر التشغيل داخل مشغل جوجل أعلاه للاستماع إلى الشرح.');
+        }
+
+        let selectedAnswer = '';
+        let activityCompleted = false;
+
+        function selectOption(element, questionId, value) {
+            document.querySelectorAll(`#${questionId}Options .option`).forEach(opt => opt.classList.remove('selected'));
+            element.classList.add('selected');
+            selectedAnswer = value;
+        }
+
+        function checkActivity() {
+            let feedback = document.getElementById('feedback');
+            
+            if (!selectedAnswer) {
+                alert('اختر إجابة أولاً');
+                return;
+            }
+
+            if (selectedAnswer === 'd') {
+                feedback.style.display = 'block';
+                document.getElementById('activityBtn').disabled = true;
+                activityCompleted = true;
+                
+                // تحديث التقدم في localStorage
+                if (typeof(Storage) !== "undefined") {
+                    let progress = JSON.parse(localStorage.getItem('narrative_env_progress')) || { completedSkills: [], lastSkill: 0 };
+                    if (!progress.completedSkills.includes(34)) {
+                        progress.completedSkills.push(34);
+                        progress.lastSkill = 34;
+                        localStorage.setItem('narrative_env_progress', JSON.stringify(progress));
+                    }
+                }
+            } else {
+                alert('إجابة خاطئة، حاول مرة أخرى');
+            }
+        }
+
+        function goToPrevious() {
+            window.location.href = 's33.html';
+        }
+    </script>
+</body>
+</html>

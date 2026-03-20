@@ -1,0 +1,960 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المهارة 17: صياغة أمر لقراءة رقمين - شرح بالفيديو</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #333;
+            line-height: 1.8;
+            min-height: 100vh;
+            padding: 30px;
+            direction: rtl;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+            overflow: hidden;
+            animation: slideIn 1s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .progress-header {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            padding: 25px;
+            color: white;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .badge {
+            background: #e74c3c;
+            padding: 10px 25px;
+            border-radius: 40px;
+            font-weight: bold;
+            animation: pulse 2s infinite;
+            box-shadow: 0 0 20px rgba(231,76,60,0.5);
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .progress-bar {
+            height: 30px;
+            background: #2c3e50;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 3px solid #3498db;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 47.26%;
+            background: linear-gradient(90deg, #27ae60, #2ecc71);
+            transition: width 0.5s ease;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 10px;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .progress-fill::after {
+            content: "17/36";
+            color: white;
+            font-weight: bold;
+            position: absolute;
+            left: 5px;
+            top: 5px;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            padding: 40px;
+            text-align: center;
+            border-bottom: 5px solid #3498db;
+        }
+
+        .page-title {
+            font-size: 3em;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .page-title span {
+            background: #3498db;
+            color: white;
+            padding: 8px 25px;
+            border-radius: 40px;
+            font-size: 0.4em;
+            margin-right: 15px;
+            display: inline-block;
+        }
+
+        .objective {
+            background: white;
+            padding: 25px 40px;
+            border-radius: 60px;
+            display: inline-block;
+            border: 4px solid #3498db;
+            max-width: 900px;
+            margin: 0 auto;
+            box-shadow: 0 10px 30px rgba(52,152,219,0.3);
+        }
+
+        .objective h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .objective p {
+            font-size: 1.5em;
+            color: #34495e;
+            font-weight: bold;
+        }
+
+        /* قسم الفيديو - مشغل واحد كبير */
+        .video-player-section {
+            background: linear-gradient(135deg, #f5f7fa, #e4e8eb);
+            padding: 40px;
+            margin: 30px;
+            border-radius: 25px;
+            border: 4px solid #3498db;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .video-title {
+            font-size: 2em;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            background: white;
+            padding: 15px;
+            border-radius: 60px;
+        }
+
+        .drive-player {
+            background: #2c3e50;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .drive-iframe {
+            width: 100%;
+            height: 400px;
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .timestamp {
+            color: #3498db;
+            font-weight: bold;
+            margin-left: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+            padding: 5px 15px;
+            background: #f0f7ff;
+            border-radius: 30px;
+            border: 2px solid #3498db;
+        }
+
+        .timestamp:hover {
+            color: #e74c3c;
+            background: #ffe6e6;
+            border-color: #e74c3c;
+            transform: translateX(-5px);
+        }
+
+        .transcript-box {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            margin: 30px 0;
+            border: 3px solid #3498db;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .transcript-title {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #e8f4fc;
+            padding: 15px;
+            border-radius: 10px;
+            position: sticky;
+            top: 0;
+            background: white;
+            z-index: 10;
+        }
+
+        .transcript-text {
+            line-height: 2.2;
+            color: #34495e;
+            font-size: 1.1em;
+        }
+
+        .transcript-text p {
+            margin-bottom: 25px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-right: 5px solid #3498db;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            background: #f8f9fa;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            border-right: 10px solid #3498db;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.05);
+        }
+
+        .section-title {
+            font-size: 2.2em;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: white;
+            padding: 15px 30px;
+            border-radius: 60px;
+            display: inline-block;
+        }
+
+        .code-block {
+            background: #2c3e50;
+            color: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            font-family: 'Courier New', monospace;
+            direction: ltr;
+            text-align: left;
+            margin: 25px 0;
+            overflow-x: auto;
+            border-left: 8px solid #3498db;
+            font-size: 1.2em;
+        }
+
+        .code-comment {
+            color: #27ae60;
+            font-style: italic;
+        }
+
+        .activity {
+            background: linear-gradient(135deg, #e8f4fc, #d6eaf8);
+            border: 4px solid #3498db;
+            border-radius: 20px;
+            padding: 40px;
+            margin: 40px 0;
+        }
+
+        .activity h3 {
+            font-size: 2em;
+            margin-bottom: 25px;
+            color: #2c3e50;
+        }
+
+        .matching-container {
+            display: flex;
+            gap: 40px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .images-side {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .image-card {
+            background: white;
+            border: 4px solid #3498db;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 15px 0;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .image-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .image-card.selected {
+            border-color: #27ae60;
+            border-width: 6px;
+            background: #d5f4e6;
+        }
+
+        .image-icon {
+            font-size: 4em;
+            margin-bottom: 15px;
+        }
+
+        .prompts-side {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .prompt-card {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 15px 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 4px solid transparent;
+        }
+
+        .prompt-card:hover {
+            transform: translateX(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .prompt-card.selected {
+            border-color: #27ae60;
+            background: #27ae60;
+        }
+
+        .match-result {
+            text-align: center;
+            margin: 20px 0;
+            font-size: 1.3em;
+            padding: 15px;
+            border-radius: 10px;
+            background: #f0f7ff;
+        }
+
+        .match-success {
+            color: #27ae60;
+            font-weight: bold;
+        }
+
+        .interaction-diagram {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+
+        .diagram-box {
+            background: white;
+            border: 3px solid #3498db;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            min-width: 150px;
+        }
+
+        .diagram-arrow {
+            font-size: 2em;
+            color: #3498db;
+        }
+
+        .fill-input {
+            width: 100%;
+            padding: 20px;
+            border: 4px solid #3498db;
+            border-radius: 15px;
+            font-size: 1.2em;
+            margin: 20px 0;
+            font-family: inherit;
+        }
+
+        .activity-btn {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            border: none;
+            padding: 20px 50px;
+            border-radius: 60px;
+            font-size: 1.4em;
+            cursor: pointer;
+            margin: 20px 0;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .activity-btn:hover:not(:disabled) {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(52,152,219,0.5);
+        }
+
+        .activity-btn:disabled {
+            background: #95a5a6;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .feedback {
+            background: linear-gradient(135deg, #d5f4e6, #a3e4d7);
+            border: 5px solid #27ae60;
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px 0;
+            font-size: 1.5em;
+            text-align: center;
+            display: none;
+            font-weight: bold;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            padding: 40px;
+            background: #f8f9fa;
+            border-top: 4px solid #2c3e50;
+        }
+
+        .nav-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            border-radius: 60px;
+            font-size: 1.3em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover:not(:disabled) {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(52,152,219,0.5);
+        }
+
+        .nav-btn:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+        }
+
+        .footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            font-size: 1.1em;
+        }
+
+        .explain-box {
+            background: #e8f4fc;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .explain-box h3 {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+
+        .explain-box p {
+            font-size: 1.2em;
+            line-height: 2;
+        }
+
+        .blue-box {
+            background: #f0f7ff;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .blue-box h3 {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+
+        .blue-box ul {
+            font-size: 1.2em;
+            line-height: 2.5;
+            padding-right: 40px;
+        }
+
+        .yellow-box {
+            background: #fff3cd;
+            border: 4px solid #ffc107;
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+
+        .yellow-box h3 {
+            color: #856404;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+        }
+
+        .yellow-box p {
+            font-size: 1.2em;
+            line-height: 2;
+            color: #856404;
+        }
+
+        .green-box {
+            background: #d4edda;
+            border: 4px solid #28a745;
+            border-radius: 20px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+
+        .green-box h4 {
+            color: #155724;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .green-box ul {
+            color: #155724;
+            font-size: 1.2em;
+            line-height: 2;
+            padding-right: 30px;
+        }
+
+        .red-box {
+            background: #f8d7da;
+            border: 4px solid #dc3545;
+            border-radius: 20px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+
+        .red-box h4 {
+            color: #721c24;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .red-box p {
+            color: #721c24;
+            font-size: 1.2em;
+            line-height: 2;
+        }
+
+        .teal-box {
+            background: #d1ecf1;
+            border: 4px solid #17a2b8;
+            border-radius: 20px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+
+        .teal-box h4 {
+            color: #0c5460;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .teal-box p {
+            color: #0c5460;
+            font-size: 1.2em;
+            line-height: 2;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="progress-header">
+            <div class="progress-info">
+                <div>
+                    <span class="badge">المهارة 17 من 36</span>
+                    <span style="margin-right: 15px;">??? البيئة البصرية</span>
+                </div>
+                <div>
+                    <span id="progressPercent">47.26%</span>
+                </div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill">17/36</div>
+            </div>
+        </div>
+
+        <header class="page-header">
+            <h1 class="page-title">
+                صياغة أمر لقراءة رقمين من المستخدم
+                <span>المهارة 17</span>
+            </h1>
+            <div class="objective">
+                <h3>?? الهدف التعليمي</h3>
+                <p>أن يصوغ الطالب أمراً للأداة يطلب فيه برنامج C++ يقرأ رقمين من المستخدم</p>
+            </div>
+        </header>
+
+        <!-- قسم الفيديو - مشغل واحد كبير -->
+        <div class="video-player-section">
+            <h2 class="video-title">
+                <span>??</span> شاهد الفيديو التعليمي
+                <span>??</span>
+            </h2>
+
+            <!-- مشغل Google Drive فقط -->
+            <div class="drive-player">
+                <iframe 
+                    src="https://drive.google.com/file/d/1Z73SlpiJAKCk5e3VQHhkzkOllRBx-sYO/preview" 
+                    class="drive-iframe"
+                    allow="autoplay"
+                    allowfullscreen>
+                </iframe>
+                <p style="margin-top: 15px; color: white; text-align: center;">
+                    ??? استخدم أزرار التحكم داخل المشغل
+                </p>
+            </div>
+
+            <!-- النص المكتوب -->
+            <div class="transcript-box">
+                <div class="transcript-title">
+                    <span>??</span> ملخص الفيديو
+                </div>
+                <div class="transcript-text">
+                    <p>
+                        <span class="timestamp">00:00 ??</span>
+                        <strong>كيف يقرأ البرنامج من المستخدم؟</strong><br><br>
+                        في C++، نستخدم cin لقراءة البيانات من المستخدم. ولكن قبل ذلك، نستخدم cout لطرح سؤال واضح. هذا يجعل البرنامج سهل الاستخدام.
+                    </p>
+
+                    <p>
+                        <span class="timestamp">00:20 ??</span>
+                        <strong>الصياغة الصحيحة</strong><br><br>
+                        "اكتب برنامج C++ يطلب من المستخدم إدخال رقمين ويخزنهما في متغيرين x و y"
+                    </p>
+
+                    <p>
+                        <span class="timestamp">00:35 ??</span>
+                        <strong>مكونات الطلب</strong><br><br>
+                        - تحدد اللغة: C++<br>
+                        - تحدد المطلوب: قراءة رقمين<br>
+                        - تحدد أسماء المتغيرات: x و y<br>
+                        - تشمل توجيه المستخدم: "يطلب من المستخدم"
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- المحتوى التعليمي -->
+        <main class="content">
+            <section class="section">
+                <h2 class="section-title">
+                    <span>??</span> شرح الإدخال والإخراج
+                </h2>
+                
+                <!-- رسم بياني تفاعلي -->
+                <div class="interaction-diagram">
+                    <div class="diagram-box">
+                        <div style="font-size: 3em;">??</div>
+                        <h3>البرنامج</h3>
+                    </div>
+                    <div class="diagram-arrow">? ?</div>
+                    <div class="diagram-box">
+                        <div style="font-size: 3em;">??</div>
+                        <h3>المستخدم</h3>
+                    </div>
+                </div>
+
+                <div class="explain-box">
+                    <h3>?? كيف يقرأ البرنامج من المستخدم؟</h3>
+                    <p>
+                        في C++، نستخدم <strong>cin</strong> لقراءة البيانات من المستخدم. ولكن قبل ذلك، نستخدم <strong>cout</strong> لطرح سؤال واضح. هذا يجعل البرنامج سهل الاستخدام.
+                    </p>
+                    <div style="background: #2c3e50; color: white; padding: 15px; border-radius: 10px; margin: 15px 0; direction: ltr; text-align: left;">
+                        cout << "الرجاء إدخال رقم: ";<br>
+                        cin >> x;
+                    </div>
+                </div>
+
+                <!-- تحليل الطلب -->
+                <div class="blue-box">
+                    <h3>?? تحليل الطلب</h3>
+                    <table style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+                        <tr style="background: #3498db; color: white;">
+                            <th style="padding: 15px; border: 1px solid #ddd;">الجزء</th>
+                            <th style="padding: 15px; border: 1px solid #ddd;">ماذا يعني؟</th>
+                        </tr>
+                        <tr>
+                            <td style="padding: 15px; border: 1px solid #ddd;">"برنامج C++"</td>
+                            <td style="padding: 15px; border: 1px solid #ddd;">يحدد اللغة المطلوبة</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 15px; border: 1px solid #ddd;">"يطلب من المستخدم"</td>
+                            <td style="padding: 15px; border: 1px solid #ddd;">يحدد وجود رسائل توجيهية</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 15px; border: 1px solid #ddd;">"إدخال رقمين"</td>
+                            <td style="padding: 15px; border: 1px solid #ddd;">يحدد كمية البيانات</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 15px; border: 1px solid #ddd;">"يخزنهما في x و y"</td>
+                            <td style="padding: 15px; border: 1px solid #ddd;">يحدد أسماء المتغيرات</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <!-- أمثلة متنوعة -->
+                <div class="yellow-box">
+                    <h3>?? أمثلة على طلبات مشابهة</h3>
+                    <div style="background: #2c3e50; color: white; padding: 15px; border-radius: 10px; margin: 10px 0;">
+                        <strong>مثال 1:</strong> "برنامج C++ يطلب من المستخدم إدخال رقمين صحيحين ويخزنهما في متغيرين a و b"
+                    </div>
+                    <div style="background: #2c3e50; color: white; padding: 15px; border-radius: 10px; margin: 10px 0;">
+                        <strong>مثال 2:</strong> "اكتب برنامج C++ يقرأ اسم المستخدم وعمره ويخزنهما في متغيرين name و age"
+                    </div>
+                    <div style="background: #2c3e50; color: white; padding: 15px; border-radius: 10px; margin: 10px 0;">
+                        <strong>مثال 3:</strong> "برنامج C++ يطلب 3 أرقام ويخزنها في متغيرات n1, n2, n3"
+                    </div>
+                </div>
+
+                <!-- الكود المتوقع -->
+                <h3 style="font-size: 1.8em; margin: 30px 0 20px;">?? الكود المتوقع من ChatGPT</h3>
+                <div class="code-block">
+                    <span class="code-comment">// بناءً على طلبك: "اكتب برنامج C++ يطلب من المستخدم إدخال رقمين ويخزنهما في متغيرين x و y"</span><br>
+                    #include &lt;iostream&gt;<br>
+                    using namespace std;<br>
+                    <br>
+                    int main() {<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;int x, y;<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; "الرجاء إدخال الرقم الأول: ";<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;cin &gt;&gt; x;<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; "الرجاء إدخال الرقم الثاني: ";<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;cin &gt;&gt; y;<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; "لقد أدخلت: " &lt;&lt; x &lt;&lt; " و " &lt;&lt; y &lt;&lt; endl;<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;return 0;<br>
+                    }
+                </div>
+
+                <div class="green-box">
+                    <h4>?? نصائح لصياغة أفضل</h4>
+                    <ul>
+                        <li>? <strong>حدد نوع البيانات:</strong> "رقمين صحيحين" أو "رقمين عشريين"</li>
+                        <li>? <strong>اطلب طباعة النتيجة:</strong> "ثم يطبع مجموعهما"</li>
+                        <li>? <strong>اطلب رسائل مناسبة:</strong> "مع رسائل واضحة للمستخدم"</li>
+                    </ul>
+                </div>
+
+                <div class="red-box">
+                    <h4>?? أخطاء شائعة في الصياغة</h4>
+                    <p>
+                        <strong>? عدم ذكر رسائل التوجيه:</strong> "برنامج يقرأ رقمين" (المستخدم لن يعرف ماذا يفعل)<br>
+                        <strong>? عدم تحديد اللغة:</strong> "برنامج إدخال" (أي لغة؟)<br>
+                        <strong>? عدم ذكر أسماء المتغيرات:</strong> "يقرأ رقمين" (سيختار أسماء عشوائية)
+                    </p>
+                </div>
+            </section>
+
+            <!-- نشاط الطالب - توصيل الصورة بالصيغة -->
+            <section class="activity">
+                <h3>?? نشاط تطبيقي</h3>
+                <p style="font-size: 1.4em; margin-bottom: 20px;">?? صل الصورة بالصيغة المناسبة:</p>
+                
+                <div class="matching-container" id="matchingContainer">
+                    <!-- الصور -->
+                    <div class="images-side">
+                        <div class="image-card" onclick="selectImage('image1')" id="image-image1">
+                            <div class="image-icon">?? ? ?? ? ??</div>
+                            <div>مستخدم يدخل رقمين</div>
+                        </div>
+                        <div class="image-card" onclick="selectImage('image2')" id="image-image2">
+                            <div class="image-icon">?? ? ?? ? ???</div>
+                            <div>برنامج يطبع نتيجة</div>
+                        </div>
+                    </div>
+
+                    <!-- الصيغ -->
+                    <div class="prompts-side">
+                        <div class="prompt-card" onclick="selectPrompt('prompt1')" id="prompt-prompt1">
+                            "اكتب برنامج C++ يطلب من المستخدم إدخال رقمين ويخزنهما في متغيرين x و y"
+                        </div>
+                        <div class="prompt-card" onclick="selectPrompt('prompt2')" id="prompt-prompt2">
+                            "اكتب برنامج C++ يطبع 'النتيجة = ' متبوعة بقيمة متغير result"
+                        </div>
+                    </div>
+                </div>
+
+                <div class="match-result" id="matchResult"></div>
+                
+                <button class="activity-btn" onclick="checkActivity()" id="activityBtn">تحقق</button>
+                
+                <div class="feedback" id="feedback">
+                    <strong>? رائع! برنامجك سيتفاعل مع المستخدم</strong><br>
+                    الصورة الأولى (إدخال بيانات) تطابق الصيغة الصحيحة لقراءة رقمين.
+                </div>
+            </section>
+
+            <!-- التفاعل مع الذكاء الاصطناعي -->
+            <section class="section">
+                <h2 class="section-title">?? التفاعل مع الذكاء الاصطناعي</h2>
+                <p style="font-size: 1.3em; margin-bottom: 20px;">
+                    جرب هذه الطلبات مع ChatGPT:
+                </p>
+                <div style="background: #2c3e50; color: white; padding: 25px; border-radius: 15px; margin: 20px 0; font-size: 1.2em;">
+                    1?? "برنامج C++ يطلب اسم المستخدم وعمره، ثم يطبع رسالة ترحيب مخصصة"
+                </div>
+                <div style="background: #2c3e50; color: white; padding: 25px; border-radius: 15px; margin: 20px 0; font-size: 1.2em;">
+                    2?? "اكتب برنامج C++ يقرأ رقمين ويطبع مجموعهما وفرقهما وحاصل ضربهما"
+                </div>
+                <div style="background: #2c3e50; color: white; padding: 25px; border-radius: 15px; margin: 20px 0; font-size: 1.2em;">
+                    3?? "برنامج C++ يقرأ 3 أرقام ويحسب متوسطها، مع رسائل مناسبة للمستخدم"
+                </div>
+            </section>
+        </main>
+
+        <div class="navigation">
+            <button class="nav-btn" onclick="window.location.href='v16.html'">السابق</button>
+            <button class="nav-btn" onclick="window.location.href='index.html'">الرئيسية</button>
+            <button class="nav-btn" id="nextBtn" onclick="goToNext()">التالي</button>
+        </div>
+
+        <footer class="footer">
+            <p>حقوق النشر محفوظة للدكتور سعودي صالح أستاذ تكنولوجيا التعليم المساعد.</p>
+        </footer>
+    </div>
+
+    <script>
+        let selectedImage = null;
+        let selectedPrompt = null;
+        let matches = {
+            image1: false,
+            image2: false
+        };
+        let activityCompleted = false;
+
+        function selectImage(image) {
+            document.querySelectorAll('.image-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            document.getElementById(`image-${image}`).classList.add('selected');
+            selectedImage = image;
+            
+            if (selectedPrompt) {
+                checkMatch();
+            }
+        }
+
+        function selectPrompt(prompt) {
+            document.querySelectorAll('.prompt-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            document.getElementById(`prompt-${prompt}`).classList.add('selected');
+            selectedPrompt = prompt;
+            
+            if (selectedImage) {
+                checkMatch();
+            }
+        }
+
+        function checkMatch() {
+            const resultDiv = document.getElementById('matchResult');
+            
+            if (selectedImage === 'image1' && selectedPrompt === 'prompt1') {
+                if (!matches.image1) {
+                    matches.image1 = true;
+                    resultDiv.innerHTML = `<span class="match-success">? تم توصيل صورة الإدخال بالصيغة الصحيحة!</span>`;
+                    
+                    document.getElementById(`image-${selectedImage}`).style.opacity = '0.6';
+                    document.getElementById(`prompt-${selectedPrompt}`).style.opacity = '0.6';
+                    
+                    selectedImage = null;
+                    selectedPrompt = null;
+                    document.querySelectorAll('.image-card, .prompt-card').forEach(el => {
+                        el.classList.remove('selected');
+                    });
+                }
+            } else if (selectedImage === 'image2' && selectedPrompt === 'prompt2') {
+                if (!matches.image2) {
+                    matches.image2 = true;
+                    resultDiv.innerHTML = `<span class="match-success">? تم توصيل صورة الإخراج بالصيغة الصحيحة!</span>`;
+                    
+                    document.getElementById(`image-${selectedImage}`).style.opacity = '0.6';
+                    document.getElementById(`prompt-${selectedPrompt}`).style.opacity = '0.6';
+                    
+                    selectedImage = null;
+                    selectedPrompt = null;
+                    document.querySelectorAll('.image-card, .prompt-card').forEach(el => {
+                        el.classList.remove('selected');
+                    });
+                }
+            } else {
+                resultDiv.innerHTML = '<span style="color: #e74c3c;">? غير صحيح، حاول مرة أخرى</span>';
+            }
+            
+            if (matches.image1 && matches.image2) {
+                document.getElementById('matchResult').innerHTML = '<span class="match-success">? تم توصيل جميع الصور بنجاح!</span>';
+            }
+        }
+
+        function checkActivity() {
+            let feedback = document.getElementById('feedback');
+            let nextBtn = document.getElementById('nextBtn');
+            
+            if (matches.image1 && matches.image2) {
+                feedback.style.display = 'block';
+                document.getElementById('activityBtn').disabled = true;
+                nextBtn.disabled = false;
+                activityCompleted = true;
+            } else {
+                alert('يجب توصيل الصور بالصيغ المناسبة');
+            }
+        }
+
+        function goToNext() {
+            if (activityCompleted) {
+                window.location.href = 'v18.html';
+            } else {
+                alert('يجب إكمال النشاط أولاً');
+            }
+        }
+    </script>
+</body>
+</html>
